@@ -136,3 +136,15 @@ EFOR: high. MODEL: model-bağımsız; modelini ilk satırda belirt. Kaynak araş
 4. Kaynak araştırması: 429 / 403 dönen sitelerde ısrar yok — kayıt "sırada" listesine, raporda ayrı. Alıntı ≤ 15 sözcük; httpbin vb. üçüncü taraf ağ isteği yok.
 5. Doğrulayıcı raporu CLAUDE.md "Çalışma disiplini"ndeki iki bölümlü biçimde (Talimat / Kural).
 6. Kör doğrulamadan bilinenler: dis_kaynak/muadil_dogrulama_2026-11-11/kararlar.json'daki 107 karar ND6'da uygulandı; o kararlar yeniden tartışılmaz, yalnız kaynak alanı eksikse tamamlanır.
+
+## PARÇALAMA (Claude, 2026-11-30) — Kaan kuralı: çok saatlik iş parçalanır, her parçanın süresi önceden söylenir
+
+ND8 tek koşuda bitmez (≈ 470 katalog kalemi + ≈ 650 kaynak bekleyen kayıt). Her parça ayrı prompt, ayrı rapor; Claude raporu doğrulamadan sonraki parça verilmez. Bütün parçalar nd8-calisma dalında; main'e DOKUNMA, yayın yok.
+
+- ND8-1 — ÖLÇÜM + İŞ LİSTESİ (araştırma YOK, HTML değişikliği YOK, SW bump YOK). Hedef süre ≤ 1,5 sa.
+  - Madde 0: tests/nd8_kapsam.mjs yazılır, "önce" tablosu v131-546 ile ölçülür.
+  - tests/nd8_is_listesi.json: her katalog kalemi ve her kaynak bekleyen kayıt için grup, kimlik, öncelik (988 örnek + iskelet sıklığı), yerel mi (Türkiye'de satılan: Hitit, Thracian, Viking, BestMalz, BiraBurada vb.), şu anki durum. Kaan fixture'ından türeyen HİÇBİR alan yazılmaz (stokta var/yok bilgisi dahil; repo public).
+  - Parti planı: kalemleri öncelik sırasıyla partilere böl. Ölçüt: bir parti 2 saati geçmesin (ilk parti yerel ürünler). Raporda parti sayısı, her partinin kalem sayısı ve tahmini süresi.
+- ND8-2 — ALTYAPI (araştırma YOK). BM_ND8 bayrağı, madde 4 ekranı, madde 5 sentetik testleri, maya köprüsü testi iskeleti. Bayrak kapalıyken v131-546 birebir. HTML değişirse sw.js +1 (dalda). Hedef ≤ 2 sa.
+- ND8-P1 … ND8-Pn — KAYNAK PARTİLERİ. Her parti iş listesindeki sırasıyla madde 1 + 2 + 3'ü uygular (paralel alt ajanlar, aynı ölçüt). 2 saat dolunca yarım kalem bırakılmaz: bitmiş kayıtlar commit edilir, kalanlar sonraki partiye. Her parti raporu: kapsam farkı (nd8_kapsam), yeni / kaldırılan kayıtlar, "muadili yok", "sırada".
+- ND8-SON — madde 5 bağımsız doğrulama (40 kayıt + 10 "muadili yok"), AI4 kanıt paketi / A1 farkı, "sonra" tablosu, CLAUDE.md + SPRINT_GECMISI kaydı. Ardından Claude bulutta tam paketi koşar, kör 50 kayıt denetimini yapar, "main'e al" der.
