@@ -148,3 +148,17 @@ ND8 tek koşuda bitmez (≈ 470 katalog kalemi + ≈ 650 kaynak bekleyen kayıt)
 - ND8-2 — ALTYAPI (araştırma YOK). BM_ND8 bayrağı, madde 4 ekranı, madde 5 sentetik testleri, maya köprüsü testi iskeleti. Bayrak kapalıyken v131-546 birebir. HTML değişirse sw.js +1 (dalda). Hedef ≤ 2 sa.
 - ND8-P1 … ND8-Pn — KAYNAK PARTİLERİ. Her parti iş listesindeki sırasıyla madde 1 + 2 + 3'ü uygular (paralel alt ajanlar, aynı ölçüt). 2 saat dolunca yarım kalem bırakılmaz: bitmiş kayıtlar commit edilir, kalanlar sonraki partiye. Her parti raporu: kapsam farkı (nd8_kapsam), yeni / kaldırılan kayıtlar, "muadili yok", "sırada".
 - ND8-SON — madde 5 bağımsız doğrulama (40 kayıt + 10 "muadili yok"), AI4 kanıt paketi / A1 farkı, "sonra" tablosu, CLAUDE.md + SPRINT_GECMISI kaydı. Ardından Claude bulutta tam paketi koşar, kör 50 kayıt denetimini yapar, "main'e al" der.
+
+## ND8-1 SONRASI KARARLAR (Claude + Kaan, 2026-11-30) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması: nd8_kapsam bulutta a1bb4fc ile yeniden koşuldu; iş listesi bayt bayt aynı (md5 ecd360e9…), fixture'lı "Stoğumla oluştur" dağılımı aynı (169 = 1 + 11 + 128 + 29; miktarı bilinmeyen katkı 7 hariç 162). İş listesinde fixture'dan türeyen alan 0; diff'te HTML / sw.js 0; anahtar / Firebase / httpbin 0.
+
+1. KAPSAM (Kaan kararı): HEPSİ — 33 parti. Sıra planındaki gibi: P1–P5 yerel, sonra öncelik sırası. Her parti ayrı prompt, ayrı rapor.
+2. İKİ YÖN: bir eşleme çiftinin iki yönü aynı partide ele alınır (yerel kalem işlenirken karşı yönün kaydı da — ör. pilsner → best_pils — o partide denetlenir ya da kurulur). Sonraki parti, bitmiş kaydı yeniden işlemez; iş listesinde durum güncellenir.
+3. Kaynağı dolu kaydın fark metninde "(kaynak bekliyor)" kalmaz (wheat → torr_wh, thracian_wheat → torr_wh). ND8-2'de düzeltilir; aynı durumdaki her kayıt listelenir.
+4. ND6 "kaynak bulunamadı" kararlı 6 kayıt: veri silinmez (bayrak kapalı = eski). BM_ND8 açıkken kullanılmaz; kalemde "kaynaklı muadil bulunamadı" notu. Karar yeniden tartışılmaz (EK 6).
+5. 7 su tuzu anahtarı (cacl2, caco3, caso4, mgso4, nacl, nahco3, laktik): katalog kalemi değil, ND8 kapsamı dışı. Dokunulmaz; nd8_kapsam'da ayrı satırda gösterilir.
+6. Hem malt hem katkı kataloğunda olan 5 kimlik (lak, flaked_wheat, flaked_rye, buckwheat, treacle): veri değişmez; ND8-2'de ikame motorunun grup ayrımını sınayan test eklenir; sayımda grup başına sayılmaya devam eder.
+7. BM_ND8 AÇIKKEN: ikame motoru ve ekran yalnız kaynaklı ✅ / ⚠️, sınıf üyeliği ve "muadili yok" işaretini kullanır; kaynaksız ✅ / ⚠️ kullanılmaz (≈ aday ya da "alınacak"). KAPALIYKEN v131-546 birebir. Partiler sürerken canlı davranış değişmez; bayrak ND8-SON'dan sonra Claude'un "main'e al" kararıyla açılır.
+8. "Muadili yok" işaretinin alan adı ND8-2'de kesinleşir; nd8_kapsam ona göre güncellenir.
+9. Süre varsayımları P1'in gerçek süresiyle yeniden ayarlanır, parti planı güncellenir; hiçbir parti 2 saati geçmez.
