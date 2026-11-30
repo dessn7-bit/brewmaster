@@ -175,3 +175,17 @@ Claude doğrulaması: tam paket bulutta 7912446 (tek kol, 3738 sn): 622 / 622. �
 13. SW: dalda yayınlanmamış ara HTML değişiklikleri ayrı artırım istemez. main'e alma anında tek kontrol: dal sürümü canlıdakinden büyük (canlı v131-546).
 14. "muadili yok" ile "bulunamadı" ayrımı: 'yok' yalnız ürünün gerçekten yerine geçenin olmadığına dair gerekçe varsa (ör. tek üreticinin özgün karışımı, belirli bir suş ya da tütsü maltı) yazılır. Yalnızca kaynak bulunamadıysa not 'bulunamadi' olur; 'yok' yazılmaz.
 15. Süre (karar 9): P1 her kalem için gerçek süreyi ölçer; parti planı bu ölçümle yeniden hesaplanıp iş listesine yazılır.
+
+## P1 SONRASI KARARLAR (Claude, 2026-11-30) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması (97540de): diff yalnız 6 beklenen dosya; anahtar / Firebase / httpbin 0. Kendi kaynak kontrolüm: 7 rastgele kayıttan 4 sayfa açıldı (BEST Munich, Weyermann Melanoidin, BEST Caramel Pils, Weyermann CARAPILS); alıntıların hepsi sayfada birebir.
+
+16. Baz ↔ Vienna ❌ (ŞÜPHE 1): TALIMAT'ın harfi geçerli — Vienna "kilnli" sınıfta, baz değil → yeni kayıtlarda ❌. ND6'nın 107 kararındaki ⚠️ emsaller değişmez (EK 6). P1'deki 6 ❌ kayıt kalır.
+17. best_caramel_p ↔ carapils ⚠️ KABUL: katalogdaki carapils kaydı iki farklı sınıftan ürünü birleştiriyor (Weyermann CARAPILS = karamel malt sınıfı, Briess Carapils = dekstrin maltı). Fark metni ikisini de söylüyorsa ⚠️ doğru. Kaydın ayrılması katalog bulgusu (madde 20).
+18. best_acid ↔ acid (ŞÜPHE 2): ND6'nın ❌ kararı sıvı aside (ad "Asit (Laktik/Fosforik)") verilmiş, ama kayıt yanlış kimliğe bağlı: katalogda acid = Acidulated Malt. Karar yeniden tartışılmıyor; kimlik hatası düzeltiliyor. Bayrak açıkken bu ❌ kayıt Acidulated Malt yolunu engellemez (parti katmanında "yanlış kimlik" notuyla kaldırılır). best_acid ↔ acid (asitli malt) yolu P2'de iki üreticinin sayfasından kurulur; acid > best_acid ters yönü de P2'de.
+19. aloha / tnt "yok" KALIR (ŞÜPHE 4): Beer Maverick yetiştirici ya da tüccar ikame tablosu değil; TALIMAT'a göre tek başına ✅ / ⚠️ veremez. BarthHaas'ın kendi belgesinde "gizli tarif" ifadesi varsa ikinci kaynak olarak eklenir.
+20. Katalog yan bulguları (ŞÜPHE 5) muadil kaydı değil: her parti bunları tests/nd8_parti/katalog_bulgu.json'a ekler (kimlik, alan, katalog değeri, kaynak değeri, url + alıntı). Katalog düzeltmesi ND8 sonrası ayrı görev; ND8'de katalog değeri değişmez.
+21. HELD-OUT KORUMASI (ŞÜPHE 6, kural ihlali): P1'de bir alt ajan grep'i tests/ altında koşturdu, fixtures da tarandı. Bundan sonra:
+   a) Her alt ajan promptuna AYNEN eklenir: "tests/fixtures/ klasörünü ve adında heldout geçen hiçbir dosyayı okuma, arama, listeleme. grep / rg / find / Glob kullanırken bu yolları hariç tut."
+   b) Ana oturum da arama komutlarında tests/fixtures ve *heldout* yollarını hariç tutar.
+   c) Raporda "held-out / fixtures erişimi: 0" satırı zorunlu; doğrulayıcı bunu kontrol eder.
