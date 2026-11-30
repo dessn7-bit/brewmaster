@@ -1,0 +1,236 @@
+#!/usr/bin/env node
+// ═══════════════════════════════════════════════════════════════════════════
+// SPRINT ND8 (0) — MUADİL KAPSAM ÖLÇÜMÜ (ağ kapalı, gerçek API YOK, Firebase YOK)
+//
+//   node tests/nd8_kapsam.mjs                    → önce/sonra tablosu (uygulamanın varsayılan bayraklarıyla)
+//   node tests/nd8_kapsam.mjs --json             → yalnız JSON
+//   node tests/nd8_kapsam.mjs --liste=<dosya>    → iş listesi + parti planı yazılır (tests/nd8_is_listesi.json)
+//   node tests/nd8_kapsam.mjs --stoksuz          → fixture'lı ikinci sayfa açılmaz ("Stoğumla oluştur" bölümü atlanır)
+//
+// İKİ SAYFA: (1) TEMİZ sayfa (localStorage boş, fixture YOK) → katalog, MUADIL, sınıf, 988 örnek, iskelet, İŞ LİSTESİ.
+//            İş listesindeki hiçbir alan Kaan'ın fixture'ından türemez (stokta var / yok dahil).
+//            (2) FIXTURE'LI sayfa → yalnız "Stoğumla oluştur" dağılımı; çıktıya YALNIZ SAYILAR girer, dosyaya yazılmaz.
+//
+// Kalem durumu (en iyi yol; birbirini dışlar):
+//   ok        = en az bir KAYNAKLI ✅ kayıt (MUADIL[id], hedef aynı türde katalogda, kaynak.url dolu)
+//   uyari     = kaynaklı ✅ yok, en az bir KAYNAKLI ⚠️ kayıt
+//   yok_isaret= kaynaklı yol yok, "muadili yok" işareti (BM_ND8.muadilYok['tip:id'] — ND8-2'de gelir; bugün 0)
+//   bekliyor  = kaynaklı yol yok, kaynaksız ✅ / ⚠️ kaydı var (ND6 "(kaynak bekliyor)" ya da eski kaynaksız ⚠️)
+//   yolsuz    = hiçbir yolu yok (yalnız ❌ / tür dışı kayıt ya da hiç kayıt yok)
+// Sınıf kalemi: yol = üyelik kuralı (üye sayısı > 0); üyesi olmayan sınıf "yolsuz".
+// ═══════════════════════════════════════════════════════════════════════════
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import puppeteer from 'puppeteer';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const KOK = path.resolve(__dirname, '..'), HTML_AD = 'Brewmaster_v2_79_10.html', PORT = 8761, TABAN = 'http://127.0.0.1:' + PORT;
+const argv = process.argv.slice(2);
+const arg = ad => { const a = argv.find(x => x === '--' + ad || x.startsWith('--' + ad + '=')); return !a ? null : a.includes('=') ? a.split('=').slice(1).join('=') : true; };
+const JSON_CIKTI = !!arg('json'), LISTE = typeof arg('liste') === 'string' ? arg('liste') : null, STOKSUZ = !!arg('stoksuz');
+
+// ── parti planı varsayımları (VARSAYIM; ND8-P1'in gerçek süresiyle yeniden ayarlanır) ──
+const SURE = { kayitDk: 5, yeniYolDk: 10, sinifDk: 5, ajan: 4, birlesDk: 20, partiDk: 120 };
+const PARTI_IS_DK = (SURE.partiDk - SURE.birlesDk) * SURE.ajan; // bir partiye sığan tek iş parçacığı dakikası
+
+function fixtureYukle() {
+  for (const yol of [path.join(__dirname, 'fixtures', 'brewmaster_yedek_2026-06-26.json'), process.env.BM_FIXTURE || ''].filter(Boolean)) {
+    if (!fs.existsSync(yol)) continue;
+    const p = JSON.parse(fs.readFileSync(yol, 'utf8')); if (!p || !p.data) continue;
+    const ALLOW = /^(bm_|kabir_|_orig|acc_|KR$)/, DISLA = /^(bm_sync_v1|bm_sync_ts_v1|bm_push_sub|bm_draft_v1|bm_alarm_sentkeys_v1|bm_hata_log_v1)$/, seed = {};
+    for (const k of Object.keys(p.data)) if (ALLOW.test(k) && !DISLA.test(k) && typeof p.data[k] === 'string') seed[k] = p.data[k];
+    return seed;
+  }
+  return null;
+}
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json' };
+function sunucuKur() {
+  return new Promise((coz, hata) => {
+    const s = http.createServer((req, res) => {
+      try {
+        const u = decodeURIComponent(req.url.split('?')[0]);
+        if (u === '/sw.js') { res.writeHead(404); res.end(); return; }
+        const p = path.join(KOK, u === '/' ? HTML_AD : u);
+        if (!path.normalize(p).startsWith(path.normalize(KOK)) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); res.end(); return; }
+        const buf = fs.readFileSync(p);
+        res.writeHead(200, { 'Content-Type': MIME[path.extname(p).toLowerCase()] || 'application/octet-stream', 'Content-Length': buf.length, 'Cache-Control': 'no-store' }); res.end(buf);
+      } catch (e) { res.writeHead(500); res.end(); }
+    });
+    s.on('error', hata); s.listen(PORT, '127.0.0.1', () => coz(s));
+  });
+}
+
+// ── (1) TEMİZ sayfa: katalog + MUADIL + sınıf + örnek + iskelet ──
+function olcTemiz() {
+  const KAT = { malt: MALTLAR, hop: HOPLAR, maya: MAYALAR, katki: KATKILAR };
+  const idTip = {}; Object.keys(KAT).forEach(t => KAT[t].forEach(k => { if (k && k.id) (idTip[k.id] = idTip[k.id] || []).push(t); }));
+  const var_ = (t, id) => KAT[t].some(k => k && k.id === id);
+  const yokIsaret = (t, id) => !!(window.BM_ND8 && window.BM_ND8.muadilYok && window.BM_ND8.muadilYok[t + ':' + id]);
+  const kaynakli = m => !!(m && m.kaynak && m.kaynak.url);
+  const isaret = m => { const f = String(m && m.fark || '').trim(); return f.indexOf('✅') === 0 ? 'ok' : f.indexOf('⚠️') === 0 ? 'uyari' : f.indexOf('❌') === 0 ? 'yanlis' : 'diger'; };
+  // yerel = Türkiye'de satılan ürünün KENDİ kaydı (ad markayı taşır ya da üretici alanı yalnız bu markalar); yerelUretici = jenerik kayıt, üretici listesinde bu markalardan biri var
+  const MARKA = /hitit|thracian|viking|best ?malz|biraburada/i;
+  const yerelMi = (t, k) => {
+    if (t === 'maya') return /^bb_/.test(k.id) || MARKA.test(k.ad || '');
+    if (t === 'hop') return k.g === 'Türk' || /\(TR\)/.test(k.ad || '') || MARKA.test(k.ad || '');
+    if (MARKA.test(k.ad || '')) return true;
+    const mo = String(t === 'malt' ? (k.mo || '') : '').split(',').map(x => x.trim()).filter(Boolean);
+    return mo.length > 0 && mo.some(x => MARKA.test(x)) && mo.every(x => MARKA.test(x) || /özel üretim/i.test(x));
+  };
+  const yerelUreticiMi = (t, k) => t === 'malt' && !yerelMi(t, k) && MARKA.test(k.mo || '');
+  // örnek + iskelet sıklığı (öncelik)
+  const ornekSay = {}, iskSay = {}, artir = (o, a) => { o[a] = (o[a] || 0) + 1; };
+  const H = window._bmOrnekHepsi(), satirlar = [];
+  H.forEach(e => {
+    const r = window._bmOrnekKuru(e.kaynak, e.stil, e.idx); if (!r) return; const gor = {};
+    const it = (grup, k) => { satirlar.push([grup, k]); const a = k.id ? (k.tip + ':' + k.id) : k.sinif ? ('sinif:' + k.sinif) : null; if (a && !gor[a]) { gor[a] = 1; artir(ornekSay, a); } };
+    r.g.forEach(k => it('malt', k)); r.h.forEach(k => it('hop', k)); if (r.y) it('maya', r.y); (r.yEk || []).forEach(k => it('maya', k)); r.ek.forEach(k => it('ek', k));
+    satirlar.push(['__son']);
+  });
+  const stiller = Object.keys(BJCP).filter(st => window._bmIskeletVar(st)); let iskStil = 0;
+  stiller.forEach(st => {
+    const A = window._bmIskeletAl(st), I = A && A.isk; if (!I) return; iskStil++; const gor = {}, ek = a => { if (!gor[a]) { gor[a] = 1; artir(iskSay, a); } };
+    (I.grist || []).forEach(g => ek('malt:' + (Array.isArray(g) ? g[0] : g.id)));
+    (I.hop || []).forEach(h => ek('hop:' + h.id));
+    if (I.mayaId) ek('maya:' + I.mayaId); if (I.maya2Id) ek('maya:' + I.maya2Id);
+    (I.katki || []).forEach(k => { const id = Array.isArray(k) ? k[0] : k.id; const t = (idTip[id] || [])[0] === 'malt' ? 'malt' : 'katki'; ek(t + ':' + id); });
+  });
+  // kalemler
+  const kalemler = [], kayitlar = [], gizli = [], yetim = [];
+  let turDisi = 0;
+  Object.keys(KAT).forEach(t => KAT[t].forEach(k => {
+    if (!k || !k.id) return; if (k.birlesik) { gizli.push(t + ':' + k.id); return; }
+    const M = Array.isArray(MUADIL[k.id]) ? MUADIL[k.id] : [], c = { ok: 0, okK: 0, uy: 0, uyK: 0, yanlis: 0, bekliyor: 0, kaynaksiz: 0 };
+    M.forEach(m => {
+      if (!m || !m.id) return; if (!var_(t, m.id)) { turDisi++; return; }
+      const s = isaret(m), kk = kaynakli(m);
+      if (s === 'ok') { c.ok++; if (kk) c.okK++; } else if (s === 'uyari') { c.uy++; if (kk) c.uyK++; } else if (s === 'yanlis') c.yanlis++;
+      if ((s === 'ok' || s === 'uyari') && !kk) {
+        const f = String(m.fark || ''), alt = /\(kaynak bekliyor\)/.test(f) ? 'nd6_bekliyor' : /\(kaynak bulunamad[ıi]\)/.test(f) ? 'nd6_bulunamadi' : s === 'ok' ? 'kaynaksiz_ok' : 'kaynaksiz_uyari';
+        c.kaynaksiz++; if (alt === 'nd6_bekliyor') c.bekliyor++;
+        kayitlar.push({ tip: t, kaynak: k.id, hedef: m.id, isaret: s, alt });
+      }
+    });
+    const a = t + ':' + k.id, durum = c.okK ? 'ok' : c.uyK ? 'uyari' : yokIsaret(t, k.id) ? 'yok_isaret' : c.kaynaksiz ? 'bekliyor' : 'yolsuz';
+    kalemler.push({ grup: t, id: k.id, ad: k.ad, yerel: yerelMi(t, k), yerelUretici: yerelUreticiMi(t, k), nd7k: !!k.nd7k, ornek: ornekSay[a] || 0, isk: iskSay[a] || 0, durum, sayac: c });
+  }));
+  Object.keys(MUADIL).forEach(id => { if (!idTip[id]) yetim.push(id); });
+  // sınıf kalemleri
+  const N7 = window.BM_ND7, SN = N7.SINIF;
+  Object.keys(SN).forEach(sid => {
+    const u = N7.uyeler(sid) || [], a = 'sinif:' + sid;
+    kalemler.push({ grup: 'sinif', id: sid, ad: SN[sid].ad, sinifTip: SN[sid].tip, yerel: false, nd7k: false, ornek: ornekSay[a] || 0, isk: 0, durum: u.length ? 'uyelik' : 'yolsuz', uye: u.length, bekliyorSinif: !!SN[sid].bekliyor });
+  });
+  // 988 örnek satır düzeyi: stokta karşılığı aranan satır (ürün ya da sınıf; proses / artık hariç) → kaynaklı muadil yolu var mı
+  const kx = {}; kalemler.forEach(k => { kx[k.grup + ':' + k.id] = k; });
+  const yolMu = k => { if (k.id) { const q = kx[k.tip + ':' + k.id]; return !!q && (q.durum === 'ok' || q.durum === 'uyari' || q.durum === 'yok_isaret'); } if (k.sinif) { const q = kx['sinif:' + k.sinif]; return !!q && q.durum === 'uyelik'; } return false; };
+  const satir = {}, ornek = { n: 0, hepsiYollu: 0 }; ['malt', 'hop', 'maya', 'ek'].forEach(g => { satir[g] = { aranan: 0, yollu: 0, urun: 0, urunYollu: 0, sinif: 0, sinifYollu: 0, bekliyorSinif: 0, taninmayan: 0, proses: 0 }; });
+  let tum = true, bos = true;
+  satirlar.forEach(x => {
+    if (x[0] === '__son') { if (!bos) { ornek.n++; if (tum) ornek.hepsiYollu++; } tum = true; bos = true; return; }
+    const [g, k] = x, s = satir[g]; if (k.proses || k.nd7Proses || k.nd7Artik) { s.proses++; return; }
+    s.aranan++; bos = false; const y = yolMu(k); if (y) s.yollu++; else tum = false;
+    if (k.id) { s.urun++; if (y) s.urunYollu++; } else if (k.sinif) { s.sinif++; if (y) s.sinifYollu++; if (k.bekliyor) s.bekliyorSinif++; } else s.taninmayan++;
+  });
+  // MUADIL kayıt sayımı (tüm tablo)
+  const mu = { kayit: 0, ok: 0, okK: 0, uyari: 0, uyariK: 0, yanlis: 0, diger: 0 };
+  Object.keys(MUADIL).forEach(id => (MUADIL[id] || []).forEach(m => { if (!m) return; mu.kayit++; const s = isaret(m); if (s === 'ok') { mu.ok++; if (kaynakli(m)) mu.okK++; } else if (s === 'uyari') { mu.uyari++; if (kaynakli(m)) mu.uyariK++; } else mu[s]++; }));
+  return { stilIsk: iskStil, kalemler, kayitlar, gizli, yetim, turDisi, satir, ornek, muadil: mu, stokKalem: (typeof STOK !== 'undefined' ? STOK.filter(Boolean).length : null) };
+}
+
+// ── (2) FIXTURE'LI sayfa: "Stoğumla oluştur" dağılımı (yalnız sayı) ──
+function olcStok() {
+  const d = { gorunen: 0, plan: 0, planYok: 0, tamEski: 0, tam: 0, uyariIle: 0, yaklasikIle: 0, bilesikIle: 0, miktarYetmiyor: 0, yalnizMiktarsiz: 0, alinacak: {} };
+  window._bmOrnekHepsi().forEach(e => {
+    if (!window._bmOrnekMalzemeliMi(e.kaynak, e.stil, e.idx)) return; d.gorunen++;
+    const p = window._bmStokUyarla(e.kaynak, e.stil, e.idx); if (!p) { d.planYok++; return; } d.plan++;
+    const mk = p.miktarsiz || [], al = p.alinacak.filter(z => mk.indexOf(z) < 0).length;
+    if (al) { d.alinacak[al] = (d.alinacak[al] || 0) + 1; return; }
+    if ((p.yetersiz || []).length) { d.miktarYetmiyor++; return; }
+    d.tamEski++;
+    if (p.alinacak.length) d.yalnizMiktarsiz++; // tam sayılan ama alınacak listesinde yalnız miktarı kaynakta olmayan katkı (ND6B (1): reçeteye girmez)
+    let mx = 1; p.satirlar.forEach(z => { if (z.proses || mk.indexOf(z) >= 0 || !z.secilen) return; mx = Math.max(mx, z.secilen.derece); });
+    if (mx <= 2) d.tam++; else if (mx === 3) d.uyariIle++; else if (mx === 4) d.yaklasikIle++; else d.bilesikIle++;
+  });
+  return { stokKalem: STOK.filter(Boolean).length, d };
+}
+
+// ── iş listesi + parti planı (yalnız temiz sayfa verisinden) ──
+function isListesi(T) {
+  const kx = {}; T.kalemler.forEach(k => { kx[k.grup + ':' + k.id] = k; });
+  const bek = {}; T.kayitlar.forEach(r => { (bek[r.tip + ':' + r.kaynak] = bek[r.tip + ':' + r.kaynak] || []).push(r); });
+  const kalemler = T.kalemler.map(k => {
+    const a = k.grup + ':' + k.id, kb = bek[a] || [];
+    let dk = 0, is = 'yok';
+    if (k.grup === 'sinif') { if (k.uye) { dk = SURE.sinifDk; is = 'uyelik_denetimi'; } else { is = k.bekliyorSinif ? 'katalog_bekliyor_sinifi' : 'uyesiz_sinif'; } }
+    else { dk = kb.length * SURE.kayitDk + (k.durum === 'ok' || k.durum === 'uyari' || k.durum === 'yok_isaret' ? 0 : SURE.yeniYolDk);
+      is = kb.length && dk > kb.length * SURE.kayitDk ? 'yeniden_dogrula+yol_kur' : kb.length ? 'yeniden_dogrula' : dk ? 'yol_kur' : 'yok'; }
+    const o = { grup: k.grup, kimlik: k.id, ad: k.ad, oncelik: k.ornek + k.isk, ornek: k.ornek, isk: k.isk, yerel: k.yerel, durum: k.durum, is, tahminDk: dk };
+    if (k.nd7k) o.nd7k = true; if (k.yerelUretici) o.yerelUretici = true; if (k.grup === 'sinif') { o.sinifTip = k.sinifTip; o.uye = k.uye; }
+    else o.kayit = { okKaynakli: k.sayac.okK, uyariKaynakli: k.sayac.uyK, kaynakBekleyen: k.sayac.kaynaksiz, yanlis: k.sayac.yanlis };
+    return o;
+  });
+  const sira = (a, b) => (b.yerel - a.yerel) || (b.oncelik - a.oncelik) || (b.ornek - a.ornek) || (a.grup < b.grup ? -1 : a.grup > b.grup ? 1 : 0) || (a.kimlik < b.kimlik ? -1 : 1);
+  kalemler.sort(sira);
+  const kayitlar = T.kayitlar.map(r => {
+    const q = kx[r.tip + ':' + r.kaynak] || {}, h = kx[r.tip + ':' + r.hedef] || {};
+    return { grup: r.tip, kimlik: r.kaynak + '>' + r.hedef, kaynak: r.kaynak, hedef: r.hedef, oncelik: (q.ornek || 0) + (q.isk || 0), hedefOncelik: (h.ornek || 0) + (h.isk || 0), yerel: !!(q.yerel || h.yerel), durum: r.isaret === 'ok' ? '✅ kaynaksız' : '⚠️ kaynaksız', alt: r.alt };
+  }).sort((a, b) => (b.yerel - a.yerel) || (b.oncelik - a.oncelik) || (b.hedefOncelik - a.hedefOncelik) || (a.kimlik < b.kimlik ? -1 : 1));
+  // partiler: işi olan kalemler sırayla; ilk partiler yerel. Kalem bölünmez (kaynak bekleyen kayıtları kalemiyle aynı partide).
+  const isli = kalemler.filter(k => k.tahminDk > 0), partiler = []; let cur = null;
+  const yeni = yerel => { cur = { no: partiler.length + 1, yerel, kalem: 0, kayit: 0, isDk: 0, kalemler: [] }; partiler.push(cur); };
+  isli.forEach(k => {
+    if (!cur || cur.yerel !== k.yerel || cur.isDk + k.tahminDk > PARTI_IS_DK) yeni(k.yerel);
+    cur.kalem++; cur.kayit += (k.kayit ? k.kayit.kaynakBekleyen : 0); cur.isDk += k.tahminDk; cur.kalemler.push(k.grup + ':' + k.kimlik); k.parti = cur.no;
+  });
+  partiler.forEach(p => { p.tahminSa = Math.round(((p.isDk / SURE.ajan) + SURE.birlesDk) / 60 * 10) / 10; });
+  return { kalemler, kayitlar, partiler };
+}
+
+function tablo(T) {
+  const G = ['malt', 'hop', 'maya', 'katki', 'sinif'], t = {};
+  G.forEach(g => { t[g] = { kalem: 0, ok: 0, uyari: 0, yok_isaret: 0, bekliyor: 0, yolsuz: 0, uyelik: 0, nd7k: 0, yerel: 0, yerelUretici: 0, hicGecmeyen: 0, kayitOkK: 0, kayitUyK: 0, kayitBekleyen: 0 }; });
+  T.kalemler.forEach(k => { const x = t[k.grup]; x.kalem++; x[k.durum]++; if (k.nd7k) x.nd7k++; if (k.yerel) x.yerel++; if (k.yerelUretici) x.yerelUretici++; if (!k.ornek && !k.isk) x.hicGecmeyen++; if (k.sayac) { x.kayitOkK += k.sayac.okK; x.kayitUyK += k.sayac.uyK; x.kayitBekleyen += k.sayac.kaynaksiz; } });
+  return t;
+}
+
+async function sayfa(browser, seed) {
+  const page = await (await browser.createBrowserContext()).newPage();
+  page.on('dialog', d => d.accept().catch(() => {}));
+  await page.setRequestInterception(true);
+  page.on('request', r => { const u = r.url(); (u.startsWith(TABAN) || u.startsWith('data:') ? r.continue() : r.abort()).catch(() => {}); }); // dış ağ YASAK
+  if (seed) await page.evaluateOnNewDocument(v => { try { if (!localStorage.getItem('__bm_reg_seed')) { for (const k in v) { try { localStorage.setItem(k, v[k]); } catch (e) {} } localStorage.setItem('__bm_reg_seed', '1'); } } catch (e) {} }, seed);
+  await page.goto(TABAN + '/' + HTML_AD, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForFunction(() => typeof render === 'function' && Array.isArray(KR) && typeof window._bmOrnekHepsi === 'function' && window._ndVeriVar && window._ndVeriVar() && !!window._ISKELET_TURETILMIS && window.BM_ND7 && window.BM_ND7.SINIF, { timeout: 60000 });
+  return page;
+}
+
+async function main() {
+  const srv = await sunucuKur(), browser = await puppeteer.launch({ headless: true, args: ['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'] });
+  try {
+    const p1 = await sayfa(browser, null), T = await p1.evaluate(olcTemiz); await p1.close();
+    let S = null;
+    if (!STOKSUZ) { const seed = fixtureYukle(); if (seed) { const p2 = await sayfa(browser, seed); S = await p2.evaluate(olcStok); await p2.close(); } }
+    T.surum = (fs.readFileSync(path.join(KOK, 'sw.js'), 'utf8').match(/bm-cache-v131-\d+/) || [null])[0];
+    const tb = tablo(T), L = isListesi(T);
+    const sonuc = { surum: T.surum, tablo: tb, muadil: T.muadil, satir: T.satir, ornek: T.ornek, stilIsk: T.stilIsk, gizli: T.gizli, yetimAnahtar: T.yetim, turDisiKayit: T.turDisi, temizStok: T.stokKalem, stoklu: S, parti: { varsayim: SURE, partiIsDk: PARTI_IS_DK, sayi: L.partiler.length, liste: L.partiler.map(p => ({ no: p.no, yerel: p.yerel, kalem: p.kalem, kayit: p.kayit, isDk: p.isDk, tahminSa: p.tahminSa })) } };
+    if (LISTE) {
+      fs.writeFileSync(LISTE, JSON.stringify({ aciklama: 'SPRINT ND8-1 iş listesi — temiz sayfadan (fixture YOK) üretildi: node tests/nd8_kapsam.mjs --liste=tests/nd8_is_listesi.json. Öncelik = 988 örnekte geçtiği örnek sayısı + iskelette geçtiği stil sayısı. Yerel = Türkiye\'de satılan (Hitit, Thracian, Viking, BestMalz, BiraBurada, Türk hop). Durum: ok = kaynaklı ✅ · uyari = kaynaklı ⚠️ · yok_isaret = muadili yok · bekliyor = yalnız kaynaksız kayıt · yolsuz = yol yok · uyelik = sınıf üyelik kuralı. Tahmin süreleri VARSAYIM (parti.varsayim).', surum: T.surum, parti: { varsayim: SURE, partiIsDk: PARTI_IS_DK, liste: L.partiler }, kalemler: L.kalemler, kayitlar: L.kayitlar }, null, 1) + '\n');
+    }
+    if (JSON_CIKTI) { console.log(JSON.stringify(sonuc)); return 0; }
+    console.log('ND8 KAPSAM — ' + (T.surum || '?') + ' · iskeletli stil ' + T.stilIsk + ' · gizli takma kayıt ' + T.gizli.length + ' · MUADIL yetim anahtar ' + T.yetim.length + ' · tür dışı hedefli kayıt ' + T.turDisi + ' · temiz sayfa stok ' + T.stokKalem);
+    console.log('MUADIL kayıt ' + T.muadil.kayit + ' · ✅ ' + T.muadil.ok + ' (kaynaklı ' + T.muadil.okK + ') · ⚠️ ' + T.muadil.uyari + ' (kaynaklı ' + T.muadil.uyariK + ') · ❌ ' + T.muadil.yanlis + ' · diğer ' + T.muadil.diger);
+    console.log('grup   kalem | kaynaklı✅ kaynaklı⚠️ muadiliYok kaynakBekliyor yolsuz üyelik | yeni(ND7K) yerel yerelÜretici hiçGeçmeyen | kayıt: ✅K ⚠️K kaynaksız');
+    for (const g of Object.keys(tb)) { const x = tb[g]; console.log(g.padEnd(6) + String(x.kalem).padStart(5) + ' | ' + [x.ok, x.uyari, x.yok_isaret, x.bekliyor, x.yolsuz, x.uyelik].map(v => String(v).padStart(6)).join(' ') + ' | ' + String(x.nd7k).padStart(5) + String(x.yerel).padStart(6) + String(x.yerelUretici).padStart(6) + String(x.hicGecmeyen).padStart(6) + ' | ' + [x.kayitOkK, x.kayitUyK, x.kayitBekleyen].map(v => String(v).padStart(5)).join(' ')); }
+    const st = T.satir, top = { aranan: 0, yollu: 0 };
+    for (const g of Object.keys(st)) { const s = st[g]; top.aranan += s.aranan; top.yollu += s.yollu; console.log('örnek satır ' + g.padEnd(5) + ' aranan ' + s.aranan + ' · kaynaklı yollu ' + s.yollu + ' (%' + (s.aranan ? (100 * s.yollu / s.aranan).toFixed(1) : '-') + ') · ürün ' + s.urunYollu + '/' + s.urun + ' · sınıf ' + s.sinifYollu + '/' + s.sinif + ' (katalog bekleyen ' + s.bekliyorSinif + ') · tanınmayan ' + s.taninmayan + ' · proses/artık ' + s.proses); }
+    console.log('örnek satır TOPLAM aranan ' + top.aranan + ' · yollu ' + top.yollu + ' (%' + (100 * top.yollu / top.aranan).toFixed(1) + ') · tüm satırı yollu örnek ' + T.ornek.hepsiYollu + '/' + T.ornek.n);
+    if (S) { const d = S.d; console.log('Stoğumla oluştur (fixture stok ' + S.stokKalem + ' kalem): görünen ' + d.gorunen + ' · plan ' + d.plan + ' (plan yok ' + d.planYok + ') · alınacak 0 + miktar yeter ' + d.tamEski + ' = tam ' + d.tam + ' · ⚠️ ile tam ' + d.uyariIle + ' · ≈ ile tam ' + d.yaklasikIle + ' · bileşik ile tam ' + d.bilesikIle + ' (tam sayılanlardan alınacakta yalnız miktarsız katkı olan ' + d.yalnizMiktarsiz + ') | miktar yetmiyor ' + d.miktarYetmiyor + ' · alınacak dağılımı ' + JSON.stringify(d.alinacak)); }
+    console.log('Parti planı (VARSAYIM ' + JSON.stringify(SURE) + '): ' + L.partiler.length + ' parti');
+    L.partiler.forEach(p => console.log('  P' + p.no + (p.yerel ? ' [yerel]' : '') + ' kalem ' + p.kalem + ' · kaynak bekleyen kayıt ' + p.kayit + ' · iş ' + p.isDk + ' dk → ≈ ' + p.tahminSa + ' sa'));
+    return 0;
+  } finally { await browser.close().catch(() => {}); srv.close(); }
+}
+main().then(k => process.exit(k)).catch(e => { console.error(e); process.exit(1); });
