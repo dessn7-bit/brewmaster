@@ -12858,6 +12858,7 @@ BM_ND6.muadilUygula = function(){
     }
     if(dz){ if(dz.d) m.detay = dz.d; if(dz.dDeg) m.detay = String(m.detay || '').split(dz.dDeg[0]).join(dz.dDeg[1]); if(dz.fDeg) m.fark = String(m.fark || '').split(dz.fDeg[0]).join(dz.fDeg[1]);
       if(dz.k && !(m.kaynak && m.kaynak.url)) m.kaynak = ky(dz.k); say.duzeltme++; }
+    if(m.kaynak && m.kaynak.url && / \(kaynak bekliyor\)$/.test(String(m.fark || ''))) m.fark = String(m.fark).replace(/ \(kaynak bekliyor\)$/, ''); // SPRINT ND8 (karar 3): kaynağı dolu kayıtta "kaynak bekliyor" yazmaz
   }); });
   D.katalog.forEach(function(x){ var r = (L[x[0]] || []).find(function(a){ return a && a.id === x[1]; }); if(r){ r[x[2]] = x[3]; say.duzeltme++;
     if(x[2] === 'ad') Object.keys(MUADIL).forEach(function(a){ (MUADIL[a] || []).forEach(function(m){ if(m && m.id === x[1]) m.ad = x[3]; }); }); } });
@@ -12866,8 +12867,37 @@ BM_ND6.muadilUygula = function(){
 };
 // kaynaklı ✅ mi? (AI1 / AI4 kanıt paketi etiketi: 'kaynaklı muadil' yalnız kaynak alanı olan ✅ için)
 BM_ND6.kaynakliMi = function(mu){ return !!(mu && mu.kaynak && mu.kaynak.url); };
-BM_ND6.uygula = function(){ var r = BM_ND6.muadilUygula(); BM_ND6.muadilSay = r; if(window._nd6OnbSifirla) window._nd6OnbSifirla(); return r; };
+BM_ND6.uygula = function(){ var r = BM_ND6.muadilUygula(); BM_ND6.muadilSay = r; if(window.BM_ND8 && window.BM_ND8.suz) window.BM_ND8.suz(); /* SPRINT ND8: bayrak kapalıyken dokunmaz */ if(window._nd6OnbSifirla) window._nd6OnbSifirla(); return r; };
 BM_ND6.muadilSay = BM_ND6.muadilUygula();
+// ═══ SPRINT ND8 (2026-11-30) — KAYNAKLI MUADİL YOLU. Bayrak varsayılanı KAPALI (karar 7: kaynak partileri sürerken canlı davranış değişmez; Claude "main'e al" kararıyla açılır).
+//   muadil = AÇIKKEN ikame motoru ve ekran yalnız KAYNAKLI ✅ / ⚠️ kayıtları (kaynak.url dolu), sınıf üyeliğini ve kalem notunu ("muadili yok") kullanır.
+//            Kaynaksız ✅ / ⚠️ (ND6 "(kaynak bekliyor)", eski kaynaksız ⚠️, ND6 "(kaynak bulunamadı)" kararlı kayıtlar) çalışma anında tablodan SÜZÜLÜR — veri silinmez;
+//            bayrak kapanınca BM_ND8.uygula() → BM_ND6.uygula() tabloyu MUADIL_ESKI + ND6 yamasından yeniden kurar. ❌ kayıtlar kalır (≈ önerisini engelleyen bilgi).
+//            Maya köprüsü (stokYetersizMaya / _mayaKod / _mayaKodBilgi) ✅ zincirini tablodan okur → açıkken yalnız kaynaklı ✅ zinciri.
+//   KAPALIYKEN MUADIL, ikame motoru ve ekran v131-546 ile birebir (tek veri istisnası karar 3: kaynağı dolu kayıtta "(kaynak bekliyor)" yazmaz). Bayrak değişince BM_ND8.uygula().
+window.BM_ND8 = window.BM_ND8 || { muadil:false };
+// KALEM NOTU (karar 8) — anahtar 'tip:id' (tip = malt | hop | maya | katki):
+//   { durum:'yok', gerekce:'…', kaynak:[{ url, alinti }] } → "muadili yok — alınmalı": kapsamda YOL sayılır; ekranda "Bunun yerine geçen bir ürün bulunamadı — alınması gerekir"
+//   { durum:'bulunamadi', gerekce:'…' }                    → "kaynaklı muadil bulunamadı": yol DEĞİL, motor ≈ adayla devam eder
+// Kayıtları YALNIZ ND8 kaynak partileri yazar (gerekçe zorunlu; kaynak varsa url + ≤ 15 sözcük alıntı). Karar 4: ND6 "(kaynak bulunamadı)" kararlı kaydın kalemi için
+// 'bulunamadi' notu tablodan değil, süzülen kayıttan türetilir (BM_ND8.kalemNot).
+window._BM_ND8_KALEM = {};
+BM_ND8.kaynakliMi = function(mu){ return !!(mu && mu.kaynak && mu.kaynak.url); };
+BM_ND8._suzulen = [];
+BM_ND8.suz = function(){
+  BM_ND8._suzulen = []; if(!BM_ND8.muadil) return 0;
+  Object.keys(MUADIL).forEach(function(a){ var L = MUADIL[a]; if(!Array.isArray(L)) return;
+    var kal = L.filter(function(m){ var f = String((m && m.fark) || '').trim(); if(m && (f.indexOf('✅') === 0 || f.indexOf('⚠️') === 0) && !BM_ND8.kaynakliMi(m)){ BM_ND8._suzulen.push([a, m]); return false; } return true; });
+    if(kal.length !== L.length){ if(kal.length) MUADIL[a] = kal; else delete MUADIL[a]; } });
+  return BM_ND8._suzulen.length;
+};
+BM_ND8.kalemNot = function(tip, id){
+  if(!BM_ND8.muadil || !tip || !id) return null; var n = window._BM_ND8_KALEM[tip + ':' + id]; if(n) return n;
+  if(Array.isArray(MUADIL[id]) && MUADIL[id].some(function(m){ var f = String((m && m.fark) || '').trim(); return f.indexOf('✅') === 0 || f.indexOf('⚠️') === 0; })) return null; // kaynaklı yolu var
+  return BM_ND8._suzulen.some(function(x){ return x[0] === id && / \(kaynak bulunamadı\)$/.test(String(x[1].fark || '')); }) ? { durum:'bulunamadi', gerekce:'ND6 kör doğrulaması bu kalemin muadil kaydı için kaynak bulamadı' } : null;
+};
+BM_ND8.uygula = function(){ return BM_ND6.uygula(); };
+if(BM_ND8.muadil){ BM_ND8.suz(); if(window._nd6OnbSifirla) window._nd6OnbSifirla(); }
 
 // ── MUADİL ORAN TABLOSU ─────────────────────────────────────────────────
 // Kaynak → muadil için gerçek dönüşüm faktörleri.
@@ -30534,6 +30564,15 @@ window._brTamHTML = function(){
     return { skor:Math.abs(Math.log(r)) + (1 - ortak.length / bir.length), fark:'alfa %' + tr(t.aa, 1) + ' → %' + tr(c.aa, 1) + ' · aroma satırı, köken aynı (' + t.g + ') · ortak aroma: ' + ortak.join(', ') + ' (örnek: ' + at.join(', ') + ' → stok: ' + ac.join(', ') + '; katalog tanımından)' };
   }
   function bosluk(a, b){ return Math.max(0, Math.max(a[0], b[0]) - Math.min(a[1], b[1])); }
+  // SPRINT ND8 (4): ✅ / ⚠️ adayın katalogdan SAYISAL farkı (örnek → stok). Yalnız BM_ND8.muadil açıkken çağrılır.
+  window._bmNd8Sayisal = function(tip, t, c){
+    if(!t || !c) return ''; var p = [];
+    if(tip === 'malt'){ p.push('renk ' + tr(+t.r || 0, 1) + ' °L → ' + tr(+c.r || 0, 1) + ' °L'); if(t.gu > 0 && c.gu > 0) p.push('potansiyel GU ' + t.gu + ' → ' + c.gu); }
+    else if(tip === 'hop'){ if(t.aa > 0 && c.aa > 0) p.push('alfa %' + tr(t.aa, 1) + ' → %' + tr(c.aa, 1)); }
+    else if(tip === 'maya'){ if(Array.isArray(t.atu) && Array.isArray(c.atu)) p.push('zayıflama %' + t.atu[0] + '–' + t.atu[1] + ' → %' + c.atu[0] + '–' + c.atu[1]); if(Array.isArray(t.sc) && Array.isArray(c.sc)) p.push('sıcaklık ' + t.sc[0] + '–' + t.sc[1] + ' → ' + c.sc[0] + '–' + c.sc[1] + ' °C'); }
+    else if(tip === 'katki'){ if(t.srm != null && c.srm != null) p.push('renk ' + tr(+t.srm, 1) + ' → ' + tr(+c.srm, 1) + ' SRM'); }
+    return p.join(' · ');
+  };
   window._bmBenzerlik = function(tip, t, c, rol){ return tip === 'malt' ? benzerMalt(t, c) : tip === 'hop' ? benzerHop(t, c, rol || 'aci') : tip === 'maya' ? benzerMaya(t, c) : null; }; // SPRINT AI1: hüküm için (benzerMaya aşağıda, çağrı anında tanımlı)
   function benzerMaya(t, c){
     if(!t || !c || t.tip !== c.tip || !Array.isArray(t.atu) || !Array.isArray(c.atu)) return null;
@@ -30641,6 +30680,7 @@ window._brTamHTML = function(){
       var bl = !guclu ? window._bmBilesikMalt(sat.id, sat.gerek, gor) : null;
       if(bl){ out.push(bl); }
     }
+    if(window.BM_ND8 && window.BM_ND8.muadil){ var tN8 = kayit(sat.tip, sat.id); out.forEach(function(a){ if(a.derece === 2 || a.derece === 3){ var sN8 = window._bmNd8Sayisal(sat.tip, tN8, kayit(sat.tip, a.id)); if(sN8) a.sayisal = sN8; } }); } // SPRINT ND8 (4)
     return out;
   };
   // UYG2: varsayılan seçim — liste derece sırasında kalır; ancak yalnız ZAYIF özellik benzeri (renk farkı > %25) varsa ve bileşik
@@ -30855,12 +30895,15 @@ window._brTamHTML = function(){
         z.aday.forEach(function(a){
           var d = window._bmIkameDelta(kaynak, stil, idx, z.key, a.id), secili = c && c.id === a.id;
           h += '<button type="button" class="uyg-aday' + (secili ? ' uyg-secili' : '') + '" onclick="_bmUyarlaSec(\'' + z.key + '\',\'' + jsq_(a.id) + '\')"><b>' + D[a.derece].ik + ' ' + esc_(a.ad) + '</b> <small>' + esc_(D[a.derece].ad) + ' · stokta ' + (a.belirsiz ? 'miktar ?' : tr(a.stok.miktar, 3) + ' ' + esc_(a.stok.birim)) + (a.az ? ' · az var' : '') + (a.tip === 'hop' ? (a.stok.aa ? ' · alfa paketten %' + tr(a.stok.aa, 1) : ' · alfa katalogdan') : '') + '</small>'
-            + (a.fark ? '<small class="uyg-fark">' + esc_(a.fark) + '</small>' : '') + (a.tip === 'hop' && z.rol !== 'aci' && a.derece === 4 ? '<small class="uyg-uyari uyg-aroma-uyari">⚠️ doğrulanmamış — aroma farklı olabilir (varsayılan önerilmez)</small>' : '') + window._bmDeltaHTML(d) + '</button>' + window._bmKaynakHTML(a.kaynak) + window._bmKaynakHTML(a.kaynak2); /* ISK1 7: ikinci bağımsız kaynak */
+            + (a.fark ? '<small class="uyg-fark">' + esc_(a.fark) + '</small>' : '') + (a.sayisal ? '<small class="uyg-fark nd8-sayi">sayısal: ' + esc_(a.sayisal) + '</small>' : '') + (a.tip === 'hop' && z.rol !== 'aci' && a.derece === 4 ? '<small class="uyg-uyari uyg-aroma-uyari">⚠️ doğrulanmamış — aroma farklı olabilir (varsayılan önerilmez)</small>' : '') + window._bmDeltaHTML(d) + '</button>' + window._bmKaynakHTML(a.kaynak) + window._bmKaynakHTML(a.kaynak2); /* ISK1 7: ikinci bağımsız kaynak */
         });
         if(z.renkEsKat){ var mk2 = function(mod){ var m = Object.assign({}, window.__uygMiktar || {}); m[z.key] = mod; var q = window._bmStokUyarla(kaynak, stil, idx, { sec:window.__uygSec, miktar:m }); return q ? q.sonuc.srm : null; }, sA = mk2('ayni'), sR = mk2('renk');
           h += '<div class="uyg-miktar"><small>Miktar (' + esc_(c.ad) + ', ' + tr(z.rT, 0) + ' °L yerine ' + tr(z.rC, 0) + ' °L):</small>'
             + '<button type="button" class="uyg-aday uyg-mk' + (z.renkMod === 'ayni' ? ' uyg-secili' : '') + '" onclick="_bmUyarlaMiktar(\'' + z.key + '\',\'ayni\')"><b>Aynı miktar (' + Math.round(z.gerek * 1000) + ' g)</b> <small>renk SRM ' + (sA != null ? tr(sA, 1) : '?') + ' değerine kayar</small></button>'
             + '<button type="button" class="uyg-aday uyg-mk' + (z.renkMod === 'renk' ? ' uyg-secili' : '') + '" onclick="_bmUyarlaMiktar(\'' + z.key + '\',\'renk\')"><b>Renk eşdeğer miktar (' + Math.round(z.gerek * z.renkEsKat * 1000) + ' g)</b> <small>kg × °L eşit · SRM ' + (sR != null ? tr(sR, 1) : '?') + ' · varsayılan</small></button></div>'; }
+        { var n8 = (window.BM_ND8 && window.BM_ND8.muadil && window.BM_ND8.kalemNot) ? window.BM_ND8.kalemNot(z.tip, z.orijId) : null; // SPRINT ND8 (4) kalem notu
+          if(n8 && n8.durum === 'yok') h += '<div class="uyg-yok nd8-yok">Bunun yerine geçen bir ürün bulunamadı — alınması gerekir' + (n8.gerekce ? ' <small>(' + esc_(n8.gerekce) + ')</small>' : '') + '</div>' + (n8.kaynak || []).map(function(k){ return window._bmKaynakHTML(k); }).join('');
+          else if(n8 && n8.durum === 'bulunamadi') h += '<div class="uyg-yok nd8-bulunamadi">Kaynaklı muadil bulunamadı' + (n8.gerekce ? ' <small>(' + esc_(n8.gerekce) + ')</small>' : '') + ' — gösterilen ≈ adaylar doğrulanmış muadil değil.</div>'; }
         if(!z.aday.length) h += '<div class="uyg-yok">Stoğunda bu satıra karşılık yok — reçetede orijinal kalır, "alınacak" işaretli.</div>';
         h += '<button type="button" class="uyg-aday' + (z.aynenIstendi || (!c) ? ' uyg-secili' : '') + '" onclick="_bmUyarlaSec(\'' + z.key + '\',\'__aynen\')"><b>Aynen kalsın</b> <small>örnekteki ' + esc_(z.orijAd) + (z.aday[0] && z.aday[0].derece === 1 ? ' (stokta)' : ' — stokta yoksa alınacak') + '</small></button>';
         h += '</div>';

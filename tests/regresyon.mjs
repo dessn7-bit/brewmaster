@@ -18540,6 +18540,176 @@ const CASELER = [
       __REG.ok('yeniden açınca yeni kayıtlar katalogda ve satırlar yeniden bağlı', K.yeniIds().length > 0 && YK.every(x => { const z = N.coz(x[0], x[1]); return z && (z.tip + ':' + z.id) === x[2][1]; }));
       return __REG.al();
     })
+  },
+  // ── SPRINT ND8-2 (2026-11-30): BM_ND8 altyapısı — kaynaklı muadil yolu. Bayrak varsayılanı KAPALI (karar 7); vakalar bayrağı kendileri açıp kapatır, sonunda KAPALI bırakır. ──
+  {
+    kod: 'ND8-VERI', ad: 'ND8 VERİ (madde 5 + karar 3 / 4): tüm tabloda ✅ kayıtta kaynak boş olamaz (bayrak kapalı ve açık) · bayrak açıkken kaynaksız ✅ / ⚠️ tablodan süzülür (sayısı kapalı tablodan hesaplanır), kaynaklılar aynen kalır, ❌ kalır · kaynağı dolu kayıtta "(kaynak bekliyor)" yok (wheat → torr_wh, thracian_wheat → torr_wh) · ND6 "(kaynak bulunamadı)" kararlı kayıtlar açıkken kullanılmaz, kalemleri "bulunamadi" notu alır · _BM_ND8_KALEM şeması · varsayılan KAPALI',
+    calistir: (page) => page.evaluate(() => {
+      const B = window.BM_ND8, KAT = { malt: MALTLAR, hop: HOPLAR, maya: MAYALAR, katki: KATKILAR };
+      const bas = (m, i) => String((m && m.fark) || '').trim().indexOf(i) === 0, kk = m => !!(m && m.kaynak && m.kaynak.url);
+      const tum = () => { const L = []; Object.keys(MUADIL).forEach(a => (MUADIL[a] || []).forEach(m => { if (m) L.push([a, m]); })); return L; };
+      __REG.ok('BM_ND8 tanımlı, varsayılan KAPALI; suz / uygula / kalemNot / kaynakliMi fonksiyon; _BM_ND8_KALEM nesne', !!B && B.muadil === false && ['suz', 'uygula', 'kalemNot', 'kaynakliMi'].every(f => typeof B[f] === 'function') && !!window._BM_ND8_KALEM && typeof window._BM_ND8_KALEM === 'object');
+      const K0 = tum(), okKap = K0.filter(x => bas(x[1], '✅')), ksz = K0.filter(x => (bas(x[1], '✅') || bas(x[1], '⚠️')) && !kk(x[1])), kyn = K0.filter(x => (bas(x[1], '✅') || bas(x[1], '⚠️')) && kk(x[1])), yanlis = K0.filter(x => bas(x[1], '❌'));
+      __REG.ok('KAPALI: tüm tabloda ✅ kayıtların hepsi kaynaklı (✅ ' + okKap.length + ')', okKap.length > 0 && okKap.every(x => kk(x[1])), okKap.filter(x => !kk(x[1])).slice(0, 4).map(x => x[0] + '>' + x[1].id).join(' | '));
+      const bek = K0.filter(x => kk(x[1]) && / \(kaynak bekliyor\)$/.test(String(x[1].fark || '')));
+      __REG.ok('karar 3: kaynağı dolu kayıtta "(kaynak bekliyor)" yok (tüm tablo); wheat → torr_wh ve thracian_wheat → torr_wh kaynaklı ⚠️, metinsiz', bek.length === 0 && ['wheat', 'thracian_wheat'].every(a => { const m = (MUADIL[a] || []).find(z => z.id === 'torr_wh'); return m && kk(m) && bas(m, '⚠️') && !/kaynak bekliyor/.test(m.fark); }), bek.map(x => x[0] + '>' + x[1].id).join(' | '));
+      const bul = K0.filter(x => / \(kaynak bulunamadı\)$/.test(String(x[1].fark || '')));
+      __REG.ok('karar 4: ND6 "(kaynak bulunamadı)" kararlı kayıtlar veride duruyor (kapalı = eski), kaynaksız', bul.length > 0 && bul.every(x => !kk(x[1])), String(bul.length));
+      __REG.ok('KAPALI: kalemNot hep null (ekran notu yok)', bul.every(x => B.kalemNot('maya', x[0]) === null && B.kalemNot('hop', x[0]) === null));
+      B.muadil = true; B.uygula();
+      const K1 = tum();
+      __REG.ok('AÇIK: süzülen kayıt = kapalı tablodaki kaynaksız ✅ / ⚠️ sayısı (' + ksz.length + '); tabloda kaynaksız ✅ / ⚠️ 0', B._suzulen.length === ksz.length && !K1.some(x => (bas(x[1], '✅') || bas(x[1], '⚠️')) && !kk(x[1])), B._suzulen.length + ' / ' + ksz.length);
+      __REG.ok('AÇIK: kaynaklı ✅ / ⚠️ kayıtların hepsi (' + kyn.length + ') ve ❌ kayıtlar (' + yanlis.length + ') tabloda kalır; ✅ kayıtta kaynak boş 0', kyn.every(x => (MUADIL[x[0]] || []).some(m => m.id === x[1].id && m.fark === x[1].fark && kk(m))) && yanlis.every(x => (MUADIL[x[0]] || []).some(m => m.id === x[1].id && bas(m, '❌'))) && K1.filter(x => bas(x[1], '✅')).every(x => kk(x[1])));
+      __REG.ok('AÇIK: "(kaynak bulunamadı)" kayıtları tabloda yok; kaynaklı yolu kalmayan kalemleri "bulunamadi" notu alır', bul.every(x => !(MUADIL[x[0]] || []).some(m => m.id === x[1].id)) && bul.every(x => { const t = ['maya', 'hop', 'malt', 'katki'].find(t => KAT[t].some(k => k.id === x[0])), n = B.kalemNot(t, x[0]), yol = (MUADIL[x[0]] || []).some(m => bas(m, '✅') || bas(m, '⚠️')); return yol ? n === null : (n && n.durum === 'bulunamadi' && !!n.gerekce); }));
+      // _BM_ND8_KALEM şeması (partiler dolduracak): anahtar tip:id katalogda · durum yok | bulunamadi · gerekçe dolu · kaynak url https + alıntı ≤ 15 sözcük · 'yok' kalemin kaynaklı yolu olamaz
+      const KN = window._BM_ND8_KALEM, ks = Object.keys(KN), sema = ks.filter(a => { const p = a.split(':'), n = KN[a]; return !(KAT[p[0]] && KAT[p[0]].some(k => k.id === p[1])) || !/^(yok|bulunamadi)$/.test(n.durum) || !String(n.gerekce || '').trim() || (n.kaynak || []).some(k => !/^https:\/\//.test(k.url || '') || String(k.alinti || '').trim().split(/\s+/).length > 15) || (n.durum === 'yok' && (MUADIL[p[1]] || []).some(m => (bas(m, '✅') || bas(m, '⚠️')) && kk(m))); });
+      __REG.ok('_BM_ND8_KALEM şeması: ' + ks.length + ' kayıt, kurala aykırı 0', sema.length === 0, sema.slice(0, 4).join(' | '));
+      if (ks.length) { const a = ks.find(x => KN[x].durum === 'yok'); if (a) { const p = a.split(':'); __REG.ok('"muadili yok" kalemde kalemNot = yok', B.kalemNot(p[0], p[1]).durum === 'yok'); } }
+      B.muadil = false; B.uygula();
+      const K2 = tum();
+      __REG.ok('yeniden KAPALI: tablo kapalı hâline birebir döner (' + K0.length + ' kayıt)', K2.length === K0.length && JSON.stringify(K2.map(x => [x[0], x[1].id, x[1].fark, x[1].kaynak || null])) === JSON.stringify(K0.map(x => [x[0], x[1].id, x[1].fark, x[1].kaynak || null])) && B._suzulen.length === 0);
+      return __REG.al();
+    })
+  },
+  {
+    kod: 'ND8-MOTOR', ad: 'ND8 İKAME MOTORU (karar 7): AÇIKKEN kaynaksız ✅ / ⚠️ çiftinin hedefi stokta olsa da derece 2 / 3 aday OLMAZ (≈ ya da alınacak); kaynaklı çift derece 2 / 3, kaynak alanı ve SAYISAL fark (renk °L / alfa / zayıflama + sıcaklık) taşır · KAPALIYKEN kaynaksız ⚠️ derece 3 (eski), sayısal alan yok',
+    calistir: (page) => page.evaluate(() => {
+      const B = window.BM_ND8, KAT = { malt: MALTLAR, hop: HOPLAR, maya: MAYALAR }, GR = { malt: 'Malt', hop: 'Hop', maya: 'Maya' }, yedek = JSON.stringify(STOK);
+      const bas = (m, i) => String((m && m.fark) || '').trim().indexOf(i) === 0, kk = m => !!(m && m.kaynak && m.kaynak.url);
+      const tipi = id => ['malt', 'hop', 'maya'].find(t => KAT[t].some(k => k.id === id && !k.birlesik));
+      // maya: suş kodu köprüsü (aynı kod / satıcı beyanı) ve ters yön kaynaklı ✅ MUADIL'den bağımsız aday üretir → bu çiftler motor sınamasının dışında (köprüyü ND8-MAYA-KOPRU sınar)
+      const kopru = (t, a, b) => t === 'maya' && ((window._mayaKod(a) && window._mayaKod(a) === window._mayaKod(b)) || (MUADIL[b] || []).some(z => z && z.id === a && String(z.fark || '').trim().indexOf('✅') === 0));
+      const ciftler = []; Object.keys(MUADIL).forEach(a => { const t = tipi(a); if (!t) return; (MUADIL[a] || []).forEach(m => { if (m && m.id && m.id !== a && KAT[t].some(k => k.id === m.id) && (bas(m, '✅') || bas(m, '⚠️')) && !kopru(t, a, m.id)) ciftler.push({ t, a, b: m.id, kaynakli: kk(m), isaret: bas(m, '✅') ? 2 : 3 }); }); });
+      const ad = (t, id) => (KAT[t].find(k => k.id === id) || {}).ad || id;
+      const sor = c => { STOK.length = 0; STOK.push({ id: 'n8m', ad: ad(c.t, c.b), refId: c.b, g: GR[c.t], miktar: 500, birim: c.t === 'malt' ? 'kg' : c.t === 'maya' ? 'paket' : 'g' }); return window._bmIkameAday({ tip: c.t, id: c.a, gerek: 1, birim: c.t === 'malt' ? 'kg' : c.t === 'maya' ? 'pk' : 'g', rol: 'aci' }).find(z => z.id === c.b) || null; };
+      const ksz = ciftler.filter(c => !c.kaynakli), kyn = ciftler.filter(c => c.kaynakli);
+      __REG.ok('ön koşul: kaynaksız (' + ksz.length + ') ve kaynaklı (' + kyn.length + ') malt / hop / maya çiftleri var', ksz.length > 100 && kyn.length > 20);
+      // KAPALI: kaynaksız ⚠️ derece 3 (eski); sayısal alan yok
+      let eskiOk = 0; const eskiH = []; ksz.forEach(c => { const z = sor(c); if (z && z.derece === c.isaret && !('sayisal' in z)) eskiOk++; else eskiH.push(c.a + '>' + c.b + ':' + (z ? z.derece : '-')); });
+      __REG.ok('KAPALI: ' + ksz.length + ' kaynaksız çiftin hedefi stokta → derece ' + '2/3 (tablodaki işareti), sayısal alan yok', eskiOk === ksz.length, eskiH.slice(0, 5).join(' | '));
+      B.muadil = true; B.uygula();
+      let yeniOk = 0; const yeniH = []; ksz.forEach(c => { const z = sor(c); if (!z || z.derece >= 4) yeniOk++; else yeniH.push(c.a + '>' + c.b + ':' + z.derece); });
+      __REG.ok('AÇIK: ' + ksz.length + ' kaynaksız çiftin hiçbiri derece 2 / 3 aday değil (≈ ya da yok)', yeniOk === ksz.length, yeniH.slice(0, 5).join(' | '));
+      let kOk = 0, sOk = 0; const kH = []; kyn.forEach(c => { const z = sor(c); if (z && z.derece === c.isaret && z.kaynak && z.kaynak.url) { kOk++; const s = String(z.sayisal || ''), t0 = KAT[c.t].find(k => k.id === c.a), t1 = KAT[c.t].find(k => k.id === c.b), bekle = c.t === 'malt' ? true : c.t === 'hop' ? (t0.aa > 0 && t1.aa > 0) : (Array.isArray(t0.atu) && Array.isArray(t1.atu)); if (bekle ? (c.t === 'malt' ? /renk .* °L → .* °L/.test(s) : c.t === 'hop' ? /alfa %.* → %/.test(s) : /zayıflama %.* → %/.test(s)) : !s) sOk++; else kH.push('sayısal ' + c.a + '>' + c.b); } else kH.push(c.a + '>' + c.b + ':' + (z ? z.derece : '-')); });
+      __REG.ok('AÇIK: ' + kyn.length + ' kaynaklı çift derece 2 / 3 kalır, kaynak alanı dolu', kOk === kyn.length, kH.slice(0, 5).join(' | '));
+      __REG.ok('AÇIK: kaynaklı adayların hepsinde sayısal fark (malt renk °L · hop alfa · maya zayıflama)', sOk === kyn.length, kH.slice(0, 5).join(' | '));
+      B.muadil = false; B.uygula(); STOK.length = 0; JSON.parse(yedek).forEach(x => STOK.push(x));
+      return __REG.al();
+    })
+  },
+  {
+    kod: 'ND8-MAYA-KOPRU', ad: 'ND8 MAYA KÖPRÜSÜ (madde 3): stokYetersizMaya / _mayaKod / _mayaKodBilgi ✅ zincirini yalnız KAYNAKLI ✅ ile kurar (bayrak açık) — sentetik kaynaksız ✅ kaydı: kapalıyken köprü (eski), açıkken süzülür (kod yok, stokta sayılmaz, ikame adayı derece ≤ 2 değil); sentetik KAYNAKLI ✅ açıkken de köprü',
+    calistir: (page) => page.evaluate(() => {
+      const B = window.BM_ND8, KB = window._mayaKodBilgi, yedek = JSON.stringify(STOK);
+      const kodlu = MAYALAR.find(m => { const b = KB(m.id); return b && !b.beyan && !m.birlesik; });
+      const kodsuz = MAYALAR.find(m => !window._mayaKod(m.id) && !(MUADIL[m.id] || []).length && !Object.keys(MUADIL).some(a => (MUADIL[a] || []).some(z => z && z.id === m.id)) && m.id !== (kodlu && kodlu.id));
+      __REG.ok('ön koşul: kodu adında olan maya (' + (kodlu && kodlu.id) + ') ve kodsuz / kaydı olmayan maya (' + (kodsuz && kodsuz.id) + ')', !!kodlu && !!kodsuz);
+      if (!kodlu || !kodsuz) return __REG.al();
+      const kur = kaynak => { MUADIL[kodsuz.id] = [Object.assign({ id: kodlu.id, ad: kodlu.ad, fark: '✅ ND8 sentetik test kaydı', detay: '' }, kaynak ? { kaynak: { url: 'https://ornek.invalid/nd8', alinti: 'sentetik' } } : {})]; };
+      const stokla = () => { STOK.length = 0; STOK.push({ id: 'n8k', ad: kodlu.ad, refId: kodlu.id, g: 'Maya', miktar: 2, birim: 'paket' }); };
+      const olc = () => ({ kod: window._mayaKod(kodsuz.id), bilgi: KB(kodsuz.id), eksik: stokYetersizMaya({ mayaId: kodsuz.id }).eksik.length, aday: (window._bmIkameAday({ tip: 'maya', id: kodsuz.id, gerek: 1, birim: 'pk' }).find(z => z.id === kodlu.id) || {}).derece || null });
+      const kod0 = KB(kodlu.id).kod;
+      // KAPALI + kaynaksız ✅ → eski köprü
+      stokla(); kur(false); const a = olc();
+      __REG.ok('KAPALI, kaynaksız ✅: _mayaKod zinciri ' + kod0 + ', stokta sayılır, aday derece 2 (eski davranış)', a.kod === kod0 && a.bilgi && a.bilgi.kod === kod0 && a.eksik === 0 && a.aday === 2, JSON.stringify(a));
+      // AÇIK + kaynaksız ✅ → süzülür
+      B.muadil = true; B.suz(); const b = olc();
+      __REG.ok('AÇIK, kaynaksız ✅: kayıt süzüldü; _mayaKod / _mayaKodBilgi zincir YOK, stokYetersizMaya eksik, ikame adayı derece ≤ 2 değil', !(MUADIL[kodsuz.id] || []).length && b.kod === null && b.bilgi === null && b.eksik === 1 && !(b.aday && b.aday <= 2), JSON.stringify(b));
+      // AÇIK + kaynaklı ✅ → köprü
+      kur(true); B.suz(); const c = olc();
+      __REG.ok('AÇIK, KAYNAKLI ✅: zincir ' + kod0 + ', stokta sayılır, aday derece 2', c.kod === kod0 && c.eksik === 0 && c.aday === 2, JSON.stringify(c));
+      // gerçek tablo: açıkken stok köprüsünün kullandığı her ✅ kayıt kaynaklı
+      B.uygula(); const zin = []; MAYALAR.forEach(m => (MUADIL[m.id] || []).forEach(z => { if (z && String(z.fark || '').trim().indexOf('✅') === 0 && !(z.kaynak && z.kaynak.url)) zin.push(m.id + '>' + z.id); }));
+      __REG.ok('AÇIK, gerçek tablo: maya ✅ zincirindeki kaynaksız kayıt 0', zin.length === 0, zin.slice(0, 4).join(' | '));
+      B.muadil = false; B.uygula(); STOK.length = 0; JSON.parse(yedek).forEach(x => STOK.push(x));
+      __REG.ok('kapanınca sentetik kayıt yok (tablo yeniden kuruldu)', !(MUADIL[kodsuz.id] || []).some(z => /sentetik/.test(z.fark)));
+      return __REG.al();
+    })
+  },
+  {
+    kod: 'ND8-SINIF', ad: 'ND8 SINIF ÜYELİĞİ (madde 2 / 5): her üyeli sınıfın üyeleri katalogda, sınıfın türünde (candi / bal: malt ya da katkı), gizli takma kayıt yalnız kalan eşiyle · bayrak AÇIKKEN de stoktaki üye sınıf satırını karşılar (örnek stok analizi) · üyesiz sınıflar boş',
+    calistir: (page) => page.evaluate(() => {
+      const B = window.BM_ND8, N = window.BM_ND7, S7 = N.SINIF, KAT = { malt: MALTLAR, hop: HOPLAR, maya: MAYALAR, katki: KATKILAR }, GR = { malt: 'Malt', hop: 'Hop', maya: 'Maya', katki: 'Katkı' }, yedek = JSON.stringify(STOK);
+      const ids = Object.keys(S7), hata = [];
+      ids.forEach(sid => { const U = N.uyeler(sid); U.forEach(u => { const k = (KAT[u[0]] || []).find(x => x.id === u[1]); const tipOk = u[0] === S7[sid].tip || ((/^snf_(candi|bal)/.test(sid)) && (u[0] === 'malt' || u[0] === 'katki')); if (!k || (k.birlesik && !U.some(v => v[1] === k.birlesik)) || !tipOk) hata.push(sid + ':' + u.join('/')); }); });
+      __REG.ok(ids.length + ' sınıfın üyeleri katalogda, türü uygun; gizli takma kayıt (ND7K Ö5) yalnız kalan eşi de üyeyse', ids.length > 20 && hata.length === 0, hata.slice(0, 5).join(' | '));
+      __REG.ok('katalog bekleyen (snf_b_*) ve tanımı gereği üyesiz sınıflar boş', ids.filter(s => S7[s].bekliyor).every(s => N.uyeler(s).length === 0) && ['snf_hop_belirsiz', 'snf_maya_belirsiz', 'snf_maya_nitelikli', 'snf_maya_kodsuz', 'snf_maya_siseden'].every(s => N.uyeler(s).length === 0));
+      B.muadil = true; B.uygula();
+      const H = window._bmOrnekHepsi(); let e = null, r = null;
+      for (const x of H) { const k = window._bmOrnekKuru(x.kaynak, x.stil, x.idx); if (k && k.y && !k.y.id && k.y.sinif === 'snf_maya_ale' && !(k.yEk || []).length) { e = x; r = k; break; } }
+      const uye = N.uyeler('snf_maya_ale')[0];
+      __REG.ok('ön koşul: maya satırı snf_maya_ale olan örnek + sınıf üyesi', !!e && !!uye, e ? e.stil + ':' + e.idx : '-');
+      if (!e || !uye) { B.muadil = false; B.uygula(); return __REG.al(); }
+      STOK.length = 0; N.uygula(); const s0 = window._bmOrnekStok(e.kaynak, e.stil, e.idx);
+      STOK.push({ id: 'n8s', ad: KAT.maya.find(m => m.id === uye[1]).ad, refId: uye[1], g: GR.maya, miktar: 2, birim: 'paket' }); N.uygula(); if (window._nd6OnbSifirla) window._nd6OnbSifirla(); const s1 = window._bmOrnekStok(e.kaynak, e.stil, e.idx);
+      __REG.ok('AÇIK: boş stokta sınıf satırı karşılanmaz; üye (' + uye[1] + ') stokta → maya satırı karşılanır', !!s0 && !!s1 && (s0.y.d === 'yok' || s0.y.d === 'eslenemedi') && s1.y.d !== 'yok' && s1.y.d !== 'eslenemedi', (s0 && s0.y.d) + ' → ' + (s1 && s1.y.d));
+      B.muadil = false; B.uygula(); STOK.length = 0; JSON.parse(yedek).forEach(x => STOK.push(x)); N.uygula();
+      return __REG.al();
+    })
+  },
+  {
+    kod: 'ND8-GRUP', ad: 'ND8 GRUP AYRIMI (karar 6): hem malt hem katkı kataloğunda olan kimlikler (lak, flaked_wheat, flaked_rye, buckwheat, treacle) için ikame motoru yalnız SATIRIN türündeki katalog kayıtlarını aday yapar (MUADIL dizisi ortak); bayrak kapalı ve açık',
+    calistir: (page) => page.evaluate(() => {
+      const B = window.BM_ND8, KAT = { malt: MALTLAR, katki: KATKILAR }, GR = { malt: 'Malt', katki: 'Katkı' }, yedek = JSON.stringify(STOK);
+      const IDS = ['lak', 'flaked_wheat', 'flaked_rye', 'buckwheat', 'treacle'];
+      __REG.ok('ön koşul: 5 kimlik iki katalogda da var', IDS.every(id => MALTLAR.some(m => m.id === id) && KATKILAR.some(k => k.id === id)));
+      const dene = () => { const H = []; let n = 0;
+        IDS.forEach(id => { STOK.length = 0; (MUADIL[id] || []).forEach(m => { if (!m || !m.id) return; ['malt', 'katki'].forEach(t => { const k = KAT[t].find(x => x.id === m.id); if (k) STOK.push({ id: 'n8g' + STOK.length, ad: k.ad, refId: k.id, g: GR[t], miktar: 1000, birim: t === 'malt' ? 'kg' : 'g' }); }); });
+          ['malt', 'katki'].forEach(t => { const A = window._bmIkameAday({ tip: t, id, gerek: 0.1, birim: t === 'malt' ? 'kg' : 'g' }, 3); A.forEach(a => { n++; if (a.tip !== t || !KAT[t].some(k => k.id === a.id)) H.push(t + ':' + id + '→' + a.id); }); }); });
+        return { n, H }; };
+      const k = dene();
+      __REG.ok('KAPALI: ' + k.n + ' adayın hepsi satırın türünde ve o türün kataloğunda', k.H.length === 0, k.H.slice(0, 5).join(' | '));
+      B.muadil = true; B.uygula(); const a = dene();
+      __REG.ok('AÇIK: ' + a.n + ' adayın hepsi satırın türünde ve o türün kataloğunda', a.H.length === 0, a.H.slice(0, 5).join(' | '));
+      B.muadil = false; B.uygula(); STOK.length = 0; JSON.parse(yedek).forEach(x => STOK.push(x));
+      return __REG.al();
+    })
+  },
+  {
+    kod: 'ND8-EKRAN', ad: 'ND8 EKRAN (madde 4): AÇIKKEN Stoğumla oluştur satır değiştirme listesinde aday derecesi + MUADIL fark metni + "sayısal:" satırı + 🔗 kaynak; "muadili yok" kalemde "Bunun yerine geçen bir ürün bulunamadı — alınması gerekir"; "bulunamadi" notu metni · KAPALIYKEN sayısal satır ve not metinleri YOK (eski ekran)',
+    calistir: (page) => page.evaluate(() => {
+      const B = window.BM_ND8, KN = window._BM_ND8_KALEM, yedek = JSON.stringify(STOK), H = window._bmOrnekHepsi();
+      // kaynaklı ⚠️ / ✅ malt çifti (a → b) ve grist'inde a olan bir örnek
+      let ec = null; for (const a of Object.keys(MUADIL)) { if (!MALTLAR.some(m => m.id === a)) continue; const m = (MUADIL[a] || []).find(z => z && z.kaynak && z.kaynak.url && MALTLAR.some(x => x.id === z.id) && /^(✅|⚠️)/.test(String(z.fark).trim()));
+        if (!m) continue; const e = H.find(x => { const r = window._bmOrnekKuru(x.kaynak, x.stil, x.idx); return r && r.g.some(k => k.id === a) && window._bmOrnekMalzemeliMi(x.kaynak, x.stil, x.idx); }); if (e) { ec = { a, m, e }; break; } }
+      __REG.ok('ön koşul: kaynaklı malt muadil çifti + o malt grist\'inde olan kurulabilir örnek', !!ec, ec ? ec.a + '>' + ec.m.id + ' ' + ec.e.stil : '-');
+      if (!ec) return __REG.al();
+      const panel = () => { STOK.length = 0; STOK.push({ id: 'n8e', ad: MALTLAR.find(x => x.id === ec.m.id).ad, refId: ec.m.id, g: 'Malt', miktar: 50, birim: 'kg' }); if (window._nd6OnbSifirla) window._nd6OnbSifirla();
+        window._bmUyarlaSifirla(); window._bmUyarlaHTML(ec.e.kaynak, ec.e.stil, ec.e.idx); const p = window._bmStokUyarla(ec.e.kaynak, ec.e.stil, ec.e.idx), z = p.satirlar.find(s => s.orijId === ec.a);
+        window.__uygAcik = z.key; return window._bmUyarlaHTML(ec.e.kaynak, ec.e.stil, ec.e.idx); };
+      const h0 = panel();
+      __REG.ok('KAPALI: panelde aday + fark + 🔗 kaynak var (eski ekran), "sayısal:" satırı YOK', /uyg-panel/.test(h0) && h0.indexOf('🔗') >= 0 && h0.indexOf('nd8-sayi') < 0);
+      B.muadil = true; B.uygula(); const h1 = panel(), D = window._BM_IKAME_DERECE, der = /^✅/.test(String(ec.m.fark).trim()) ? 2 : 3;
+      __REG.ok('AÇIK: aday satırında derece (' + D[der].ad + '), MUADIL fark metni, "sayısal: renk … °L → … °L" ve 🔗 kaynak', h1.indexOf(D[der].ad) >= 0 && /class="uyg-fark nd8-sayi">sayısal: renk [\d,]+ °L → [\d,]+ °L/.test(h1) && h1.indexOf('href="' + ec.m.kaynak.url.replace(/&/g, '&amp;')) >= 0);
+      // "muadili yok" metni (sentetik kalem notu) + "bulunamadi" metni
+      KN['malt:' + ec.a] = { durum: 'yok', gerekce: 'ND8 sentetik test', kaynak: [{ url: 'https://ornek.invalid/nd8-yok', alinti: 'sentetik alıntı' }] };
+      const h2 = panel();
+      __REG.ok('AÇIK + "muadili yok" notu: "Bunun yerine geçen bir ürün bulunamadı — alınması gerekir" + gerekçe + 🔗 kaynak', h2.indexOf('Bunun yerine geçen bir ürün bulunamadı — alınması gerekir') >= 0 && h2.indexOf('ND8 sentetik test') >= 0 && h2.indexOf('https://ornek.invalid/nd8-yok') >= 0);
+      KN['malt:' + ec.a] = { durum: 'bulunamadi', gerekce: 'ND8 sentetik test 2' }; const h3 = panel();
+      __REG.ok('AÇIK + "bulunamadi" notu: "Kaynaklı muadil bulunamadı" metni', h3.indexOf('Kaynaklı muadil bulunamadı') >= 0 && h3.indexOf('ND8 sentetik test 2') >= 0);
+      B.muadil = false; B.uygula(); KN['malt:' + ec.a] = { durum: 'yok', gerekce: 'ND8 sentetik test' }; const h4 = panel();
+      __REG.ok('KAPALI + not: not metinleri ve "sayısal:" satırı YOK', h4.indexOf('Bunun yerine geçen') < 0 && h4.indexOf('nd8-sayi') < 0 && h4.indexOf('Kaynaklı muadil bulunamadı') < 0);
+      delete KN['malt:' + ec.a]; window._bmUyarlaSifirla(); STOK.length = 0; JSON.parse(yedek).forEach(x => STOK.push(x));
+      return __REG.al();
+    })
+  },
+  {
+    kod: 'ND8-KAPALI', ad: 'ND8 BAYRAK KAPALI = v131-546 (madde 5): varsayılan kapalı; aç-kapa sonrası MUADIL tablosu, ND6 sayacı ve fixture stoklu 239 iskelet planının seçilen adayları birebir aynı; kapalıyken hiçbir adayda sayısal alan yok, kalemNot null',
+    calistir: (page) => page.evaluate(() => {
+      const B = window.BM_ND8, st = Object.keys(BJCP).filter(s => window._bmIskeletVar(s));
+      const tablo = () => JSON.stringify(Object.keys(MUADIL).sort().map(a => [a, MUADIL[a]]));
+      const plan = () => JSON.stringify(st.map(s => { const p = window._bmStokUyarla('isk', s, 0); return p ? p.satirlar.map(z => [z.key, z.secilen ? z.secilen.id + ':' + z.secilen.derece : null, !!z.alinacak]) : null; }));
+      const sayisalYok = () => st.every(s => { const p = window._bmStokUyarla('isk', s, 0); return !p || p.satirlar.every(z => (z.aday || []).every(a => !('sayisal' in a))); });
+      __REG.ok('varsayılan KAPALI', B.muadil === false);
+      const t0 = tablo(), s0 = JSON.stringify(window.BM_ND6.muadilSay), p0 = plan(), y0 = sayisalYok();
+      B.muadil = true; B.uygula(); const p1 = plan(); B.muadil = false; B.uygula();
+      const t1 = tablo(), s1 = JSON.stringify(window.BM_ND6.muadilSay), p2 = plan();
+      __REG.ok('aç-kapa sonrası MUADIL tablosu birebir (' + Object.keys(MUADIL).length + ' anahtar) ve ND6 sayacı aynı', t0 === t1 && s0 === s1);
+      __REG.ok('aç-kapa sonrası 239 iskelet planının seçimleri birebir (kapalı)', p0 === p2);
+      __REG.ok('kapalıyken hiçbir adayda sayısal alan yok', y0 && sayisalYok());
+      __REG.ok('açıkken plan farklı olabilir (kaynaksız kayıt kullanılmaz) — bilgi: değişen plan ' + JSON.parse(p0).filter((x, i) => JSON.stringify(x) !== JSON.stringify(JSON.parse(p1)[i])).length + '/' + st.length, true);
+      return __REG.al();
+    })
   }
 ];
 
@@ -18747,6 +18917,13 @@ const ND7K_ONCESI = {
   "DOG4H-COZUM": ["DOG4D parmak izini (b3af54f6/11588) o günün kataloğuyla birebir bekler — ND7K (1) WLP530 kataloğa girdi, DOG4D'nin WLP530 maddeleri değişiyor"],
   "BUL2C-ISTEK": ["dondurulmuş BUL koşusunun istem görüntüsü (tests/fixtures/bul_istek_2026-10-14.json) o günün kataloğuyla alındı — ND7K (1) yeni katalog kalemleri U03'ün kod listesine (dolayısıyla bağlam ve şema enum'una) girdi"]
 };
+// SPRINT ND8-2 (madde 6): dondurulmuş AI geri oynatmaları (ND6_ONCESI 'ai' türü + ND7K_ONCESI soru / BUL setleri) BM_ND8 KAPALI koşar — o günün MUADIL tablosuyla kaydedildiler.
+//   BM_ND8 varsayılanı zaten kapalı (karar 7); liste, bayrak ND8-SON'dan sonra açıldığında da bu vakaların eski tabloyla koşmasını güvenceye alır. Yeni davranışı ND8-* vakaları sınar. ND8_YENI=1 → açık.
+const ND8_ONCESI = {
+  'AI2-TUZAK': 'ND6_ONCESI ai: tuzak seti mock koşusu (o günün tablosu)', 'AI4-ONKONTROL': 'ND6_ONCESI ai: ön kontrol mock koşusu', 'AI5B-YON': 'ND6_ONCESI ai: koşu #4 cümleleri', 'DOG4-K4': 'ND6_ONCESI ai: koşu #4 Opus cümleleri',
+  'DOG4D-COZUM': 'ND7K_ONCESI: dondurulmuş soru seti', 'DOG4E-COZUM': 'ND7K_ONCESI: DOG4D parmak izi', 'DOG4F-COZUM': 'ND7K_ONCESI: DOG4D parmak izi', 'DOG4G-COZUM': 'ND7K_ONCESI: DOG4D parmak izi', 'DOG4H-COZUM': 'ND7K_ONCESI: DOG4D parmak izi', 'BUL2C-ISTEK': 'ND7K_ONCESI: dondurulmuş BUL istem görüntüsü'
+};
+function nd8Kapat() { let v; Object.defineProperty(window, 'BM_ND8', { configurable: true, get() { return v; }, set(x) { v = x; if (x) x.muadil = false; } }); }
 // ND7 / ND7B öncesi koşup yeniden üretilen iskelet_veri.js planına bakan vakalar: dosya yeni katalog kimliklerine başvurur (bayrakla geri alınmaz) → ND7K kapalı ama katalog AÇIK
 const ND7K_KATALOG_ACIK = { 'ND6-KAPALI': 1, 'ND6-KAPALI-ND7': 1, 'ND7B-KATALOG': 1 }; // ND7B-KATALOG: CLAUDE KARARI 1e
 function nd7kKapat(katalogKalsin) { let v; Object.defineProperty(window, 'BM_ND7K', { configurable: true, get() { return v; }, set(x) { v = x; if (x) ['fark', 'tablo', 'ai', 'maya2', 'isk', 'katalog'].forEach(k => { if (!(katalogKalsin && k === 'katalog')) x[k] = false; }); } }); } // katalogKalsin: ND7 / ND7B öncesi koşan vakalar — yeniden üretilen iskelet_veri.js yeni katalog kimliklerine başvurur (dosya bayrakla geri alınmaz), katalog açık kalır
@@ -18769,6 +18946,7 @@ async function browserCaseKos(browser, seed, c) {
     if (ND7_ONCESI[c.kod] && process.env.ND7_YENI !== '1') await page.evaluateOnNewDocument(nd7Kapat); // SPRINT ND7: O GÜNÜN ayarı (ND7_YENI=1 → bayraklar açık; ne değiştiğini görmek için)
     if (ND7B_ONCESI[c.kod] && process.env.ND7B_YENI !== '1') await page.evaluateOnNewDocument(nd7bKapat); // SPRINT ND7B: O GÜNÜN ayarı
     if ((ND7K_ONCESI[c.kod] || ND7B_ONCESI[c.kod] || ND7_ONCESI[c.kod]) && process.env.ND7K_YENI !== '1') await page.evaluateOnNewDocument(nd7kKapat, !!ND7K_KATALOG_ACIK[c.kod]); // SPRINT ND7K: O GÜNÜN ayarı (ND7 / ND7B öncesi koşan vakalar da ND7K'sız)
+    if (ND8_ONCESI[c.kod] && process.env.ND8_YENI !== '1') { await page.evaluateOnNewDocument(nd8Kapat); process.env.BM_ND8_KAPALI = '1'; } else delete process.env.BM_ND8_KAPALI; // SPRINT ND8-2 (madde 6): O GÜNÜN tablosu (alt süreç koşucuları da okur)
     if (nd6Oncesi(c)) { await page.evaluateOnNewDocument(nd6Kapat); process.env.BM_ND6_KAPALI = "1"; } else delete process.env.BM_ND6_KAPALI; // SPRINT ND6: O GÜNÜN ayarı (alt süreç koşucuları da okur)
     await page.evaluateOnNewDocument((S0, H0) => { window.__cev1EskiKatalog = () => { Object.keys(S0).forEach(id => { const m = MAYALAR.find(x => x.id === id); if (m) { m.sc = [S0[id][0], S0[id][1]]; m.ideal = S0[id][2]; } }); const h = MAYALAR.find(x => x.id === 'ha18'); if (h) { h.atu = H0.slice(); delete h.enzim; } }; }, CEV1_ESKI_SC, CEV1_ESKI_HA18); // CEV1 (0)
     // 'load' DEĞİL: kesilen dış istekler (CDN abort) load'u ara sıra asıyor.
