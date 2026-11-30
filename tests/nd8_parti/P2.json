@@ -5,7 +5,9 @@
  "anaAjanKararlari": [
   "best_acid>acid: karar 18 — ND6 ❌ yanlış kimlik notuyla ✅ (iki üretici sayfası)",
   "bb_belc / bb_belc_neipa33 ↔ be256 (4 kayıt): ajanın sonradan koyduğu zayıflama eşiğiyle ❌ → ⚠️",
-  "la_cbc1>bb_sarap: ajanın VARSAYIMINA dayanan ❌ yazılmadı"
+  "la_cbc1>bb_sarap: ajanın VARSAYIMINA dayanan ❌ yazılmadı",
+  "bohem_choc ↔ best_choc / chateau_choc / crf2_kabuklu ⚠️: bohem_choc değeri yalnız satıcı (BiraBurada) sayfasında, üretici belirsiz → en çok ⚠️ (P1 viking_xpa emsali); fark metnindeki VARSAYIM meta cümleleri çıkarıldı",
+  "bb_new_lager ↔ mj_m54: ⚠️ → ❌ (farklı tür: S. pastorianus hibriti ↔ S. cerevisiae; ajanın hibrit istisnası kaynaksızdı — doğrulayıcı bulgusu)"
  ],
  "kayit": {
   "best_acid>acid": {
@@ -4441,7 +4443,7 @@
   "bohem_choc>best_choc": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ renk 800–1000 EBC ↔ 800–1000 EBC (BestMalz 300–380 °L), fark 0; aynı sınıf (kavrulmuş çikolata maltı); kullanım üst sınırı %10 ↔ %10. ✅ verilmedi: bohem_choc'un üreticisi belirtilmemiş, değeri yalnız satıcı (BiraBurada) sayfasında — ölçüt iki ürün için de üretici sayfası / teknik belge istiyor. VARSAYIM: TALIMAT malt ⚠️ tanımı bu durumu açıkça kapsamıyor; 'bulamadım' yerine ⚠️ seçildi (renk değeri bir sayfada var, yalnız üretici belgesi yok) — Claude kararı.",
+   "fark": "⚠️ renk 800–1000 EBC ↔ 800–1000 EBC (BestMalz 300–380 °L), fark 0; aynı sınıf (kavrulmuş çikolata maltı); kullanım üst sınırı %10 ↔ %10. ✅ verilmedi: bohem_choc'un üreticisi belirtilmemiş, değeri yalnız satıcı (BiraBurada) sayfasında — ölçüt iki ürün için de üretici sayfası / teknik belge istiyor.",
    "detay": "renk (EBC) ve kullanım oranı: bohem_choc — BiraBurada; best_choc — BestMalz 2026 malt broşürü (BEST Chocolate) + ürün sayfası.",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/chocolate-900-ebc",
@@ -4470,7 +4472,7 @@
   "best_choc>bohem_choc": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ renk 800–1000 EBC ↔ 800–1000 EBC, fark 0; kullanım %10 ↔ %10; bohem_choc değeri yalnız satıcı sayfasında (üretici belirsiz) → ✅ değil (VARSAYIM: ⚠️ seçimi, bkz. ters kayıt).",
+   "fark": "⚠️ renk 800–1000 EBC ↔ 800–1000 EBC, fark 0; kullanım %10 ↔ %10; bohem_choc değeri yalnız satıcı sayfasında (üretici belirsiz) → ✅ değil.",
    "detay": "renk (EBC): best_choc — BestMalz 2026 broşürü; bohem_choc — BiraBurada.",
    "kaynak": {
     "url": "https://bestmalz.de/wp-content/uploads/2026/01/BESTMALZ_Malz-Broschuere_ENG_A6_2026-01_WEB.pdf",
@@ -4495,7 +4497,7 @@
   "bohem_choc>chateau_choc": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ renk 800–1000 EBC ↔ 800–1000 EBC (Castle ürün sayfası, 300,6–375,6 °L), fark 0; 2023 spesifikasyonu 800–1100 EBC (orta 950 ↔ 900 = +%6); kullanım üst sınırı %10 ↔ %7. bohem_choc değeri yalnız satıcı sayfasında → ✅ değil (VARSAYIM: ⚠️ seçimi, Claude kararı).",
+   "fark": "⚠️ renk 800–1000 EBC ↔ 800–1000 EBC (Castle ürün sayfası, 300,6–375,6 °L), fark 0; 2023 spesifikasyonu 800–1100 EBC (orta 950 ↔ 900 = +%6); kullanım üst sınırı %10 ↔ %7. bohem_choc değeri yalnız satıcı sayfasında → ✅ değil.",
    "detay": "renk (EBC): bohem_choc — BiraBurada; chateau_choc — Castle Malting ürün sayfası + 2023 spesifikasyonu.",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/chocolate-900-ebc",
@@ -4524,7 +4526,7 @@
   "chateau_choc>bohem_choc": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ renk 800–1000 EBC ↔ 800–1000 EBC, fark 0 (Castle 2023 spes. 800–1100 EBC); kullanım %7 ↔ %10; bohem_choc üreticisi belirsiz → ✅ değil (VARSAYIM: ⚠️ seçimi, Claude kararı).",
+   "fark": "⚠️ renk 800–1000 EBC ↔ 800–1000 EBC, fark 0 (Castle 2023 spes. 800–1100 EBC); kullanım %7 ↔ %10; bohem_choc üreticisi belirsiz → ✅ değil.",
    "detay": "renk (EBC): chateau_choc — Castle Malting ürün sayfası; bohem_choc — BiraBurada.",
    "kaynak": {
     "url": "https://www.castlemalting.com/CastleMAltingMaltInfo.asp?Name=CHATEAU-CHOCOLAT=&Language=English",
@@ -4663,7 +4665,7 @@
   "bb_abbaye>wy3787": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ farklı suş (aynı suş kanıtı yok), ikisi de fenolik Belçika mayası; zayıflama %77–83 ↔ %74–78, sıcaklık 17–25 °C ↔ 18–26 °C, çökelme orta-yüksek ↔ orta, alkol toleransı %14 ↔ %11–12",
+   "fark": "⚠️ farklı suş (aynı suş kanıtı yok), ikisi de fenolik Belçika mayası; zayıflama %77–83 ↔ %74–78, sıcaklık 17–25 °C ↔ 18–26 °C, çökelme orta-yüksek ↔ orta, alkol toleransı %14 ↔ %11–12; fenol fenolik (BB: 'fenoliktir'; POF terimi yok) ↔ POF+ (Wyeast: Positive); flokülasyon orta-yüksek (BB: 'Orta ila Yüksek çökelme') ↔ orta (Wyeast: Medium)",
    "detay": "zayıflama, sıcaklık, çökelme, fenol (POF+) — BB Abbaye sayfası ↔ Wyeast 3787 ürün sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/abbaye",
@@ -4685,18 +4687,31 @@
     {
      "url": "https://wyeastlab.com/product/belgian-high-gravity/",
      "alinti": "This Abbey strain produces a nice balance of complex fruity esters and phenolics"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/abbaye",
+     "alinti": "Aroma ve lezzet, meyvemsi ve bir miktar alkol içeren fenoliktir."
+    },
+    {
+     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
+     "alinti": "Phenolic Off Flavor Positive"
+    },
+    {
+     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
+     "alinti": "Flocculation Medium"
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
     "alinti": "Apparent Attenuation 74 - 78%"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "wy3787>bb_abbaye": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ farklı suş, ikisi de fenolik Belçika mayası; zayıflama %74–78 ↔ %77–83 (BB biraz daha kuru bitirir), sıcaklık 18–26 °C ↔ 17–25 °C, çökelme orta ↔ orta-yüksek",
+   "fark": "⚠️ farklı suş, ikisi de fenolik Belçika mayası; zayıflama %74–78 ↔ %77–83 (BB biraz daha kuru bitirir), sıcaklık 18–26 °C ↔ 17–25 °C, çökelme orta ↔ orta-yüksek; fenol POF+ (Wyeast: Positive) ↔ fenolik (BB: 'fenoliktir'; POF terimi yok); flokülasyon orta (Wyeast: Medium) ↔ orta-yüksek (BB: 'Orta ila Yüksek çökelme')",
    "detay": "zayıflama, sıcaklık, çökelme, fenol — Wyeast 3787 sayfası ↔ BB Abbaye sayfası",
    "kaynak": {
     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
@@ -4714,18 +4729,27 @@
     {
      "url": "https://wyeastlab.com/product/belgian-high-gravity/",
      "alinti": "Phenolic Off Flavor Positive"
+    },
+    {
+     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
+     "alinti": "Flocculation Medium"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/abbaye",
+     "alinti": "Yüksek şeker tüketimi ve Orta ila Yüksek çökelme."
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/abbaye",
     "alinti": "Aroma ve lezzet, meyvemsi ve bir miktar alkol içeren fenoliktir."
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "la_abbaye>bb_abbaye": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ satıcı beyanı düzeyinde: BB sayfası ürünü 'Abbaye™' adıyla ve Lallemand sayfasıyla aynı değerlerle (zayıflama %77–83 ↔ %77–83, 17–25 °C ↔ 17–25 °C, alkol %14 ↔ %14, çökelme orta-yüksek ↔ medium-high) sunuyor ama üreticiyi adıyla anmıyor; Lallemand sayfası BB ürününü anmıyor → aynı suş üretici beyanıyla gösterilemedi, ✅ değil. (Mevcut fark metni Pekmez/Treacle'dan söz ediyor — ilgisiz.)",
+   "fark": "⚠️ satıcı beyanı düzeyinde: BB sayfası ürünü 'Abbaye™' adıyla ve Lallemand sayfasıyla aynı değerlerle (zayıflama %77–83 ↔ %77–83, 17–25 °C ↔ 17–25 °C, alkol %14 ↔ %14, çökelme orta-yüksek ↔ medium-high) sunuyor ama üreticiyi adıyla anmıyor; Lallemand sayfası BB ürününü anmıyor → aynı suş üretici beyanıyla gösterilemedi, ✅ değil. (Mevcut fark metni Pekmez/Treacle'dan söz ediyor — ilgisiz.); fenol POF+ (Lallemand teknik belgesi: POF Positive) ↔ fenolik (BB: 'fenoliktir'; POF terimi yok); flokülasyon orta-yüksek (Lallemand: Medium-High) ↔ orta-yüksek (BB: 'Orta ila Yüksek çökelme')",
    "detay": "zayıflama, sıcaklık, alkol toleransı, çökelme — Lallemand LalBrew Abbaye ürün sayfası ↔ BB Abbaye sayfası",
    "kaynak": {
     "url": "https://www.lallemandbrewing.com/en/asia/products/abbaye-belgian-ale-yeast/",
@@ -4739,18 +4763,35 @@
     {
      "url": "https://www.biraburada.com/urun/abbaye",
      "alinti": "Uygun sıcaklık aralığı 17°C(63°F) ila 25°C(77°F)'dir."
+    },
+    {
+     "url": "https://admin.lallemandbrewing.com/wp-content/uploads/2023/05/TDS_LPS_BREWINGYEAST_ABBAYE_ENG_A4-2.pdf",
+     "alinti": "This strain is POF Positive."
+    },
+    {
+     "url": "https://www.biraburada.com/urun/abbaye",
+     "alinti": "Aroma ve lezzet, meyvemsi ve bir miktar alkol içeren fenoliktir."
+    },
+    {
+     "url": "https://www.lallemandbrewing.com/en/asia/products/abbaye-belgian-ale-yeast/",
+     "alinti": "Flocculation Medium-High"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/abbaye",
+     "alinti": "Yüksek şeker tüketimi ve Orta ila Yüksek çökelme."
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/abbaye",
     "alinti": "Uygun sıcaklık aralığı 17°C(63°F) ila 25°C(77°F)'dir."
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_abbaye>la_abbaye": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ satıcı beyanı düzeyinde (ters yön): BB 'Abbaye™' adı ve değerleri Lallemand ile aynı (zayıflama %77–83, 17–25 °C, alkol %14), üretici BB ürününü anmıyor → ✅ değil",
+   "fark": "⚠️ satıcı beyanı düzeyinde (ters yön): BB 'Abbaye™' adı ve değerleri Lallemand ile aynı (zayıflama %77–83, 17–25 °C, alkol %14), üretici BB ürününü anmıyor → ✅ değil; fenol fenolik (BB: 'fenoliktir'; POF terimi yok) ↔ POF+ (Lallemand teknik belgesi: POF Positive); flokülasyon orta-yüksek (BB: 'Orta ila Yüksek çökelme') ↔ orta-yüksek (Lallemand: Medium-High)",
    "detay": "zayıflama, sıcaklık — BB Abbaye sayfası ↔ Lallemand LalBrew Abbaye sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/abbaye",
@@ -4764,18 +4805,35 @@
     {
      "url": "https://www.lallemandbrewing.com/en/asia/products/abbaye-belgian-ale-yeast/",
      "alinti": "Attenuation 77-83% Temperature range 17 - 25°C (63 - 77°F)"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/abbaye",
+     "alinti": "Aroma ve lezzet, meyvemsi ve bir miktar alkol içeren fenoliktir."
+    },
+    {
+     "url": "https://admin.lallemandbrewing.com/wp-content/uploads/2023/05/TDS_LPS_BREWINGYEAST_ABBAYE_ENG_A4-2.pdf",
+     "alinti": "This strain is POF Positive."
+    },
+    {
+     "url": "https://www.biraburada.com/urun/abbaye",
+     "alinti": "Yüksek şeker tüketimi ve Orta ila Yüksek çökelme."
+    },
+    {
+     "url": "https://www.lallemandbrewing.com/en/asia/products/abbaye-belgian-ale-yeast/",
+     "alinti": "Flocculation Medium-High"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.lallemandbrewing.com/en/asia/products/abbaye-belgian-ale-yeast/",
     "alinti": "Attenuation 77-83% Temperature range 17 - 25°C (63 - 77°F)"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_ale>us05": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ kimlik yalnız SATICI BEYANI: BB ürün sayfasındaki soru-cevapta satıcı 'Fermentis US05 olarak girebilirsiniz' diyor; Fermentis sayfası BB ürününü anmıyor → ✅ değil. Değerler: zayıflama %72–82 ↔ %78–82, sıcaklık 18–28 °C ↔ 18–26 °C, alkol toleransı %9–11 ↔ %9–11, çökelme orta ↔ medium, ester düşük ↔ low",
+   "fark": "⚠️ kimlik yalnız SATICI BEYANI: BB ürün sayfasındaki soru-cevapta satıcı 'Fermentis US05 olarak girebilirsiniz' diyor; Fermentis sayfası BB ürününü anmıyor → ✅ değil. Değerler: zayıflama %72–82 ↔ %78–82, sıcaklık 18–28 °C ↔ 18–26 °C, alkol toleransı %9–11 ↔ %9–11, çökelme orta ↔ medium, ester düşük ↔ low; fenol belirtilmemiş (BB sayfası) ↔ belirtilmemiş (Fermentis sayfasında POF alanı boş, İngilizce teknik belgede POF yok); flokülasyon orta (BB çökelme: Orta) ↔ orta (Fermentis sedimentation time: Medium)",
    "detay": "zayıflama, sıcaklık, alkol toleransı, çökelme, ester — BB 'Maya Amerikan Ale' sayfası ↔ Fermentis SafAle US-05 sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-usa",
@@ -4793,18 +4851,27 @@
     {
      "url": "https://www.biraburada.com/urun/maya-usa",
      "alinti": "Şıra Kullanımı : %72-82."
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-usa",
+     "alinti": "Çökelmesi : Orta"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-us-05/",
+     "alinti": "Sedimentation time Medium"
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://fermentis.com/en/product/safale-us-05/",
     "alinti": "Apparent attenuation 78-82%"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "us05>bb_ale": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ SATICI BEYANI (ters yön): yalnız BB satıcısı US-05 diyor, üretici beyanı yok. Zayıflama %78–82 ↔ %72–82, sıcaklık 18–26 °C ↔ 18–28 °C, alkol %9–11 ↔ %9–11",
+   "fark": "⚠️ SATICI BEYANI (ters yön): yalnız BB satıcısı US-05 diyor, üretici beyanı yok. Zayıflama %78–82 ↔ %72–82, sıcaklık 18–26 °C ↔ 18–28 °C, alkol %9–11 ↔ %9–11; fenol belirtilmemiş (Fermentis sayfasında POF alanı boş, İngilizce teknik belgede POF yok) ↔ belirtilmemiş (BB sayfası); flokülasyon orta (Fermentis sedimentation time: Medium) ↔ orta (BB çökelme: Orta)",
    "detay": "zayıflama, sıcaklık, alkol toleransı — Fermentis US-05 sayfası ↔ BB 'Maya Amerikan Ale' sayfası",
    "kaynak": {
     "url": "https://fermentis.com/en/product/safale-us-05/",
@@ -4822,18 +4889,27 @@
     {
      "url": "https://www.biraburada.com/urun/maya-usa",
      "alinti": "Fermentis US05 olarak girebilirsiniz programa."
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-us-05/",
+     "alinti": "Sedimentation time Medium"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-usa",
+     "alinti": "Çökelmesi : Orta"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/maya-usa",
     "alinti": "Şıra Kullanımı : %72-82."
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_ale>wy1056": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ aynı suş kanıtı yok ('yeniden paket; orijinali WY1056' iddiasını gösteren sayfa bulunmadı; BB satıcısı US-05 diyor). İkisi de temiz, düşük esterli ale: zayıflama %72–82 ↔ %73–77, sıcaklık 18–28 °C ↔ 16–22 °C, çökelme orta ↔ düşük-orta, alkol %9–11 ↔ %11",
+   "fark": "⚠️ aynı suş kanıtı yok ('yeniden paket; orijinali WY1056' iddiasını gösteren sayfa bulunmadı; BB satıcısı US-05 diyor). İkisi de temiz, düşük esterli ale: zayıflama %72–82 ↔ %73–77, sıcaklık 18–28 °C ↔ 16–22 °C, çökelme orta ↔ düşük-orta, alkol %9–11 ↔ %11; fenol belirtilmemiş (BB sayfası) ↔ belirtilmemiş (Wyeast sayfası); flokülasyon orta (BB çökelme: Orta) ↔ düşük-orta (Wyeast: Low Medium)",
    "detay": "zayıflama, sıcaklık, çökelme, alkol toleransı — BB 'Maya Amerikan Ale' sayfası ↔ Wyeast 1056 ürün sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-usa",
@@ -4851,18 +4927,27 @@
     {
      "url": "https://wyeastlab.com/product/american-ale/",
      "alinti": "Apparent Attenuation 73 - 77%"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-usa",
+     "alinti": "Çökelmesi : Orta"
+    },
+    {
+     "url": "https://wyeastlab.com/product/american-ale/",
+     "alinti": "Flocculation Low Medium"
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://wyeastlab.com/product/american-ale/",
     "alinti": "Very clean, crisp flavor characteristics with low fruitness and mild ester production."
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "wy1056>bb_ale": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ farklı suş (aynı suş kanıtı yok), ikisi de temiz/düşük esterli: zayıflama %73–77 ↔ %72–82, sıcaklık 16–22 °C ↔ 18–28 °C, çökelme düşük-orta ↔ orta",
+   "fark": "⚠️ farklı suş (aynı suş kanıtı yok), ikisi de temiz/düşük esterli: zayıflama %73–77 ↔ %72–82, sıcaklık 16–22 °C ↔ 18–28 °C, çökelme düşük-orta ↔ orta; fenol belirtilmemiş (Wyeast sayfası) ↔ belirtilmemiş (BB sayfası); flokülasyon düşük-orta (Wyeast: Low Medium) ↔ orta (BB çökelme: Orta)",
    "detay": "zayıflama, sıcaklık, çökelme — Wyeast 1056 sayfası ↔ BB 'Maya Amerikan Ale' sayfası",
    "kaynak": {
     "url": "https://wyeastlab.com/product/american-ale/",
@@ -4880,13 +4965,22 @@
     {
      "url": "https://www.biraburada.com/urun/maya-usa",
      "alinti": "Ester Tatları : Düşük."
+    },
+    {
+     "url": "https://wyeastlab.com/product/american-ale/",
+     "alinti": "Flocculation Low Medium"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-usa",
+     "alinti": "Çökelmesi : Orta"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/maya-usa",
     "alinti": "Şıra Kullanımı : %72-82."
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_alman_bugday1>wb06": {
    "k": "sil",
@@ -4931,7 +5025,7 @@
   "bb_belc>be256": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ zayıflama %68–72 ↔ %82–86 (≈14 puan; OG 1.060'ta FG ≈1.017–1.019 ↔ ≈1.008–1.011), sıcaklık 15–20 °C ↔ 18–26 °C, ester orta ↔ yüksek. BB sayfasında BE-256 ile aynılık beyanı YOK (satıcı beyanı bile yok); katalogdaki '(=BE-256)' sayfayla desteklenmiyor — farklı suş, aynı stil (TALIMAT maya ❌ örneği tür / fenol farkı; zayıflama için sayısal eşik yok)",
+   "fark": "⚠️ zayıflama %68–72 ↔ %82–86 (≈14 puan; OG 1.060'ta FG ≈1.017–1.019 ↔ ≈1.008–1.011), sıcaklık 15–20 °C ↔ 18–26 °C, ester orta ↔ yüksek. BB sayfasında BE-256 ile aynılık beyanı YOK (satıcı beyanı bile yok); katalogdaki '(=BE-256)' sayfayla desteklenmiyor — farklı suş, aynı stil (TALIMAT maya ❌ örneği tür / fenol farkı; zayıflama için sayısal eşik yok); fenol belirtilmemiş (BB sayfası) ↔ POF− (Fermentis: '–'); flokülasyon orta (BB çökelme: Orta) ↔ hızlı (Fermentis sedimentation time: Fast)",
    "detay": "zayıflama, sıcaklık, ester — BB 'Maya Belçika Tipi' sayfası ↔ Fermentis SafAle BE-256 sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
@@ -4949,6 +5043,18 @@
     {
      "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
      "alinti": "0.5-0.8 g/L (Gravite Yoğunluğuna Göre) İdeal Sıcaklık 15-20℃"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-be-256/",
+     "alinti": "Phenolic Off-Flavor –"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
+     "alinti": "Çökelmesi : Orta"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-be-256/",
+     "alinti": "Sedimentation time Fast"
     }
    ],
    "yeni": false,
@@ -4956,12 +5062,13 @@
     "url": "https://fermentis.com/en/product/safale-be-256/",
     "alinti": "Apparent attenuation 82-86%"
    },
-   "anaAjanKarari": "❌ → ⚠️: ajanın zayıflama eşiği verilere bakıldıktan sonra kondu"
+   "anaAjanKarari": "❌ → ⚠️: ajanın zayıflama eşiği verilere bakıldıktan sonra kondu",
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "be256>bb_belc": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ zayıflama %82–86 ↔ %68–72 (≈14 puan; BB ile bira belirgin tatlı/ağır kalır), sıcaklık 18–26 °C ↔ 15–20 °C, ester yüksek ↔ orta; aynı suş beyanı yok — farklı suş, aynı stil (TALIMAT maya ❌ örneği tür / fenol farkı; zayıflama için sayısal eşik yok)",
+   "fark": "⚠️ zayıflama %82–86 ↔ %68–72 (≈14 puan; BB ile bira belirgin tatlı/ağır kalır), sıcaklık 18–26 °C ↔ 15–20 °C, ester yüksek ↔ orta; aynı suş beyanı yok — farklı suş, aynı stil (TALIMAT maya ❌ örneği tür / fenol farkı; zayıflama için sayısal eşik yok); fenol POF− (Fermentis: '–') ↔ belirtilmemiş (BB sayfası); flokülasyon hızlı (Fermentis sedimentation time: Fast) ↔ orta (BB çökelme: Orta)",
    "detay": "zayıflama, sıcaklık, ester — Fermentis BE-256 sayfası ↔ BB 'Maya Belçika Tipi' sayfası",
    "kaynak": {
     "url": "https://fermentis.com/en/product/safale-be-256/",
@@ -4975,6 +5082,18 @@
     {
      "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
      "alinti": "Şıra Kullanımı : %68-72"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-be-256/",
+     "alinti": "Phenolic Off-Flavor –"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-be-256/",
+     "alinti": "Sedimentation time Fast"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
+     "alinti": "Çökelmesi : Orta"
     }
    ],
    "yeni": true,
@@ -4982,12 +5101,13 @@
     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
     "alinti": "Şıra Kullanımı : %68-72"
    },
-   "anaAjanKarari": "❌ → ⚠️: ajanın zayıflama eşiği verilere bakıldıktan sonra kondu"
+   "anaAjanKarari": "❌ → ⚠️: ajanın zayıflama eşiği verilere bakıldıktan sonra kondu",
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_belc>t58": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ farklı suş (aynı suş kanıtı yok): zayıflama %68–72 ↔ %72–78, sıcaklık 15–20 °C ↔ 18–26 °C, çökelme orta ↔ medium, ester orta ↔ yüksek; T-58 POF+ (fenolik: karanfil/biber), BB sayfası fenol belirtmiyor → fenol farkı doğrulanamadı",
+   "fark": "⚠️ farklı suş (aynı suş kanıtı yok): zayıflama %68–72 ↔ %72–78, sıcaklık 15–20 °C ↔ 18–26 °C, çökelme orta ↔ medium, ester orta ↔ yüksek; T-58 POF+ (fenolik: karanfil/biber), BB sayfası fenol belirtmiyor → fenol farkı doğrulanamadı; fenol belirtilmemiş (BB sayfası) ↔ POF+ (Fermentis: '+'); flokülasyon orta (BB çökelme: Orta) ↔ orta (Fermentis sedimentation time: Medium)",
    "detay": "zayıflama, sıcaklık, çökelme, ester, fenol — BB 'Maya Belçika Tipi' sayfası ↔ Fermentis SafAle T-58 sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
@@ -5005,18 +5125,31 @@
     {
      "url": "https://fermentis.com/en/product/safale-t-58/",
      "alinti": "intense fruity and phenolic flavors – especially banana, clove and peppery notes"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-t-58/",
+     "alinti": "Phenolic Off-Flavor +"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
+     "alinti": "Çökelmesi : Orta"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-t-58/",
+     "alinti": "Sedimentation time Medium"
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://fermentis.com/en/product/safale-t-58/",
     "alinti": "Apparent attenuation 72-78%"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "t58>bb_belc": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ farklı suş: zayıflama %72–78 ↔ %68–72, sıcaklık 18–26 °C ↔ 15–20 °C; T-58 POF+ fenolik, BB sayfası fenol belirtmiyor (fenolik karakter kaybolabilir — doğrulanamadı)",
+   "fark": "⚠️ farklı suş: zayıflama %72–78 ↔ %68–72, sıcaklık 18–26 °C ↔ 15–20 °C; T-58 POF+ fenolik, BB sayfası fenol belirtmiyor (fenolik karakter kaybolabilir — doğrulanamadı); fenol POF+ (Fermentis: '+') ↔ belirtilmemiş (BB sayfası); flokülasyon orta (Fermentis sedimentation time: Medium) ↔ orta (BB çökelme: Orta)",
    "detay": "zayıflama, sıcaklık, fenol — Fermentis T-58 sayfası ↔ BB 'Maya Belçika Tipi' sayfası",
    "kaynak": {
     "url": "https://fermentis.com/en/product/safale-t-58/",
@@ -5034,13 +5167,22 @@
     {
      "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
      "alinti": "Ester Tatları : Orta"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-t-58/",
+     "alinti": "Sedimentation time Medium"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
+     "alinti": "Çökelmesi : Orta"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
     "alinti": "Şıra Kullanımı : %68-72"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_belc2>be256": {
    "k": "sil",
@@ -5075,7 +5217,7 @@
   "bb_belc_neipa33>be256": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ zayıflama %68–72 ↔ %82–86 (≈14 puan), sıcaklık 15–20 °C ↔ 18–26 °C, ester orta ↔ yüksek — farklı suş, aynı stil (TALIMAT maya ❌ örneği tür / fenol farkı; zayıflama için sayısal eşik yok)",
+   "fark": "⚠️ zayıflama %68–72 ↔ %82–86 (≈14 puan), sıcaklık 15–20 °C ↔ 18–26 °C, ester orta ↔ yüksek — farklı suş, aynı stil (TALIMAT maya ❌ örneği tür / fenol farkı; zayıflama için sayısal eşik yok); fenol belirtilmemiş (BB sayfası) ↔ POF− (Fermentis: '–'); flokülasyon orta (BB çökelme: Orta) ↔ hızlı (Fermentis sedimentation time: Fast)",
    "detay": "zayıflama, sıcaklık, ester — BB 'Maya Belçika - NEIPA No33' sayfası ↔ Fermentis SafAle BE-256 sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
@@ -5089,6 +5231,18 @@
     {
      "url": "https://fermentis.com/en/product/safale-be-256/",
      "alinti": "Apparent attenuation 82-86%"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-be-256/",
+     "alinti": "Phenolic Off-Flavor –"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
+     "alinti": "Çökelmesi : Orta"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-be-256/",
+     "alinti": "Sedimentation time Fast"
     }
    ],
    "yeni": false,
@@ -5096,12 +5250,13 @@
     "url": "https://fermentis.com/en/product/safale-be-256/",
     "alinti": "Apparent attenuation 82-86%"
    },
-   "anaAjanKarari": "❌ → ⚠️: ajanın zayıflama eşiği verilere bakıldıktan sonra kondu"
+   "anaAjanKarari": "❌ → ⚠️: ajanın zayıflama eşiği verilere bakıldıktan sonra kondu",
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "be256>bb_belc_neipa33": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ zayıflama %82–86 ↔ %68–72 (≈14 puan), sıcaklık 18–26 °C ↔ 15–20 °C, ester yüksek ↔ orta — farklı suş, aynı stil (TALIMAT maya ❌ örneği tür / fenol farkı; zayıflama için sayısal eşik yok)",
+   "fark": "⚠️ zayıflama %82–86 ↔ %68–72 (≈14 puan), sıcaklık 18–26 °C ↔ 15–20 °C, ester yüksek ↔ orta — farklı suş, aynı stil (TALIMAT maya ❌ örneği tür / fenol farkı; zayıflama için sayısal eşik yok); fenol POF− (Fermentis: '–') ↔ belirtilmemiş (BB sayfası); flokülasyon hızlı (Fermentis sedimentation time: Fast) ↔ orta (BB çökelme: Orta)",
    "detay": "zayıflama, sıcaklık, ester — Fermentis BE-256 sayfası ↔ BB No33 sayfası",
    "kaynak": {
     "url": "https://fermentis.com/en/product/safale-be-256/",
@@ -5115,6 +5270,18 @@
     {
      "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
      "alinti": "Şıra Kullanımı : %68-72"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-be-256/",
+     "alinti": "Phenolic Off-Flavor –"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-be-256/",
+     "alinti": "Sedimentation time Fast"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
+     "alinti": "Çökelmesi : Orta"
     }
    ],
    "yeni": true,
@@ -5122,12 +5289,13 @@
     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
     "alinti": "Şıra Kullanımı : %68-72"
    },
-   "anaAjanKarari": "❌ → ⚠️: ajanın zayıflama eşiği verilere bakıldıktan sonra kondu"
+   "anaAjanKarari": "❌ → ⚠️: ajanın zayıflama eşiği verilere bakıldıktan sonra kondu",
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_belc_neipa33>wy3787": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ farklı suş (aynı suş kanıtı yok): zayıflama %68–72 ↔ %74–78, sıcaklık 15–20 °C ↔ 18–26 °C, çökelme orta ↔ medium, alkol %9–11 ↔ %11–12; WY3787 POF+ (ester + fenol), BB sayfası fenol belirtmiyor → fenol farkı doğrulanamadı",
+   "fark": "⚠️ farklı suş (aynı suş kanıtı yok): zayıflama %68–72 ↔ %74–78, sıcaklık 15–20 °C ↔ 18–26 °C, çökelme orta ↔ medium, alkol %9–11 ↔ %11–12; WY3787 POF+ (ester + fenol), BB sayfası fenol belirtmiyor → fenol farkı doğrulanamadı; fenol belirtilmemiş (BB sayfası) ↔ POF+ (Wyeast: Positive); flokülasyon orta (BB çökelme: Orta) ↔ orta (Wyeast: Medium)",
    "detay": "zayıflama, sıcaklık, çökelme, alkol toleransı, fenol — BB No33 sayfası ↔ Wyeast 3787 sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
@@ -5145,18 +5313,27 @@
     {
      "url": "https://wyeastlab.com/product/belgian-high-gravity/",
      "alinti": "Phenolic Off Flavor Positive"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
+     "alinti": "Çökelmesi : Orta"
+    },
+    {
+     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
+     "alinti": "Flocculation Medium"
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
     "alinti": "Apparent Attenuation 74 - 78%"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "wy3787>bb_belc_neipa33": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ farklı suş: zayıflama %74–78 ↔ %68–72, sıcaklık 18–26 °C ↔ 15–20 °C; WY3787 fenolik (POF+), BB No33 sayfası fenol belirtmiyor",
+   "fark": "⚠️ farklı suş: zayıflama %74–78 ↔ %68–72, sıcaklık 18–26 °C ↔ 15–20 °C; WY3787 fenolik (POF+), BB No33 sayfası fenol belirtmiyor; fenol POF+ (Wyeast: Positive) ↔ belirtilmemiş (BB sayfası); flokülasyon orta (Wyeast: Medium) ↔ orta (BB çökelme: Orta)",
    "detay": "zayıflama, sıcaklık, fenol — Wyeast 3787 sayfası ↔ BB No33 sayfası",
    "kaynak": {
     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
@@ -5174,18 +5351,31 @@
     {
      "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
      "alinti": "Ester Tatları : Orta"
+    },
+    {
+     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
+     "alinti": "Phenolic Off Flavor Positive"
+    },
+    {
+     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
+     "alinti": "Flocculation Medium"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
+     "alinti": "Çökelmesi : Orta"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
     "alinti": "Şıra Kullanımı : %68-72"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_belc_neipa33>bb_belc": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ iki BB sayfasının açıklaması ve değerleri birebir aynı (zayıflama %68–72 ↔ %68–72, 15–20 °C ↔ 15–20 °C, çökelme orta ↔ orta, alkol %9–11 ↔ %9–11, ester orta ↔ orta) ama satıcı aynı ürün/suş olduğunu SÖYLEMİYOR → aynı suş kanıtı yok, ✅ değil",
+   "fark": "⚠️ iki BB sayfasının açıklaması ve değerleri birebir aynı (zayıflama %68–72 ↔ %68–72, 15–20 °C ↔ 15–20 °C, çökelme orta ↔ orta, alkol %9–11 ↔ %9–11, ester orta ↔ orta) ama satıcı aynı ürün/suş olduğunu SÖYLEMİYOR → aynı suş kanıtı yok, ✅ değil; fenol belirtilmemiş (BB sayfası) ↔ belirtilmemiş (BB sayfası); flokülasyon orta (BB çökelme: Orta) ↔ orta (BB çökelme: Orta)",
    "detay": "zayıflama, sıcaklık, çökelme, alkol, ester — BB No33 sayfası ↔ BB 'Maya Belçika Tipi' sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
@@ -5199,18 +5389,27 @@
     {
      "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
      "alinti": "Şıra Kullanımı : %68-72"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
+     "alinti": "Çökelmesi : Orta"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
+     "alinti": "Çökelmesi : Orta"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
     "alinti": "Şıra Kullanımı : %68-72"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_belc>bb_belc_neipa33": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ (ters yön) iki BB sayfasında değerler aynı: zayıflama %68–72, 15–20 °C, çökelme orta, alkol %9–11; aynılık beyanı yok",
+   "fark": "⚠️ (ters yön) iki BB sayfasında değerler aynı: zayıflama %68–72, 15–20 °C, çökelme orta, alkol %9–11; aynılık beyanı yok; fenol belirtilmemiş (BB sayfası) ↔ belirtilmemiş (BB sayfası); flokülasyon orta (BB çökelme: Orta) ↔ orta (BB çökelme: Orta)",
    "detay": "zayıflama, sıcaklık — BB 'Maya Belçika Tipi' sayfası ↔ BB No33 sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
@@ -5224,13 +5423,22 @@
     {
      "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
      "alinti": "İdeal Sıcaklık 15-20℃"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
+     "alinti": "Çökelmesi : Orta"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
+     "alinti": "Çökelmesi : Orta"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
     "alinti": "İdeal Sıcaklık 15-20℃"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_eng_ale>us05": {
    "k": "sil",
@@ -5250,7 +5458,7 @@
   "bb_ing04>wy1968": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ aynı suş kanıtı yok ('yeniden paket; orijinali WY1968' iddiasını gösteren sayfa bulunmadı; satıcı soru-cevapta S-04 diyor). Zayıflama %74–82 ↔ %67–71 (WY1968 belirgin tatlı/maltlı bitirir), sıcaklık 15–20 °C ↔ 18–22 °C, çökelme hızlı ↔ yüksek, alkol %9–11 ↔ %9, ester düşük ↔ meyveli",
+   "fark": "⚠️ aynı suş kanıtı yok ('yeniden paket; orijinali WY1968' iddiasını gösteren sayfa bulunmadı; satıcı soru-cevapta S-04 diyor). Zayıflama %74–82 ↔ %67–71 (WY1968 belirgin tatlı/maltlı bitirir), sıcaklık 15–20 °C ↔ 18–22 °C, çökelme hızlı ↔ yüksek, alkol %9–11 ↔ %9, ester düşük ↔ meyveli; fenol belirtilmemiş (BB sayfası) ↔ belirtilmemiş (Wyeast sayfası); flokülasyon hızlı (BB çökelme: Hızlı) ↔ yüksek (Wyeast: High)",
    "detay": "zayıflama, sıcaklık, çökelme, alkol toleransı, ester — BB 'Maya İngiliz - NEIPA No04' sayfası ↔ Wyeast 1968 London ESB ürün sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-ingiliz-neipa-no04",
@@ -5272,18 +5480,27 @@
     {
      "url": "https://wyeastlab.com/product/london-esb-ale/",
      "alinti": "Attenuation levels are typically less than most other yeast strains"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-ingiliz-neipa-no04",
+     "alinti": "Çökelmesi : Hızlı"
+    },
+    {
+     "url": "https://wyeastlab.com/product/london-esb-ale/",
+     "alinti": "Flocculation High"
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://wyeastlab.com/product/london-esb-ale/",
     "alinti": "Apparent Attenuation 67 - 71%"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "wy1968>bb_ing04": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ farklı suş: zayıflama %67–71 ↔ %74–82 (BB ile bira daha kuru ve daha az maltlı biter), sıcaklık 18–22 °C ↔ 15–20 °C, çökelme yüksek ↔ hızlı, ester meyveli ↔ düşük",
+   "fark": "⚠️ farklı suş: zayıflama %67–71 ↔ %74–82 (BB ile bira daha kuru ve daha az maltlı biter), sıcaklık 18–22 °C ↔ 15–20 °C, çökelme yüksek ↔ hızlı, ester meyveli ↔ düşük; fenol belirtilmemiş (Wyeast sayfası) ↔ belirtilmemiş (BB sayfası); flokülasyon yüksek (Wyeast: High) ↔ hızlı (BB çökelme: Hızlı)",
    "detay": "zayıflama, sıcaklık, çökelme, ester — Wyeast 1968 sayfası ↔ BB No04 sayfası",
    "kaynak": {
     "url": "https://wyeastlab.com/product/london-esb-ale/",
@@ -5297,13 +5514,22 @@
     {
      "url": "https://www.biraburada.com/urun/maya-ingiliz-neipa-no04",
      "alinti": "Şıra Kullanımı : %74-82"
+    },
+    {
+     "url": "https://wyeastlab.com/product/london-esb-ale/",
+     "alinti": "Flocculation High"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-ingiliz-neipa-no04",
+     "alinti": "Çökelmesi : Hızlı"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/maya-ingiliz-neipa-no04",
     "alinti": "Şıra Kullanımı : %74-82"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_ipa>us05": {
    "k": "sil",
@@ -5323,7 +5549,7 @@
   "bb_lager>w3470": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ aynı suş kanıtı yok: BB sayfası 'W-34/70 ile aynı' demiyor, Fermentis BB'yi anmıyor; yalnız satıcının bir cevabında 'W34/70 için' sıcaklık önerisi geçiyor (dolaylı satıcı beyanı). Değerler W-34/70 ile birebir: zayıflama %80-84 ↔ 80-84%, ester düşük ↔ Low, çökelme hızlı ↔ Fast, alkol %9-11 ↔ 9-11%, doz 0,8-1,2 g/L ↔ 80-120 g/hl; sıcaklık BB 12-15 °C ↔ Fermentis 12-18 °C; POF Fermentis '–', BB sayfası fenol bilgisi vermiyor.",
+   "fark": "⚠️ aynı suş kanıtı yok: BB sayfası 'W-34/70 ile aynı' demiyor, Fermentis BB'yi anmıyor; yalnız satıcının bir cevabında 'W34/70 için' sıcaklık önerisi geçiyor (dolaylı satıcı beyanı). Değerler W-34/70 ile birebir: zayıflama %80-84 ↔ 80-84%, ester düşük ↔ Low, çökelme hızlı ↔ Fast, alkol %9-11 ↔ 9-11%, doz 0,8-1,2 g/L ↔ 80-120 g/hl; sıcaklık BB 12-15 °C ↔ Fermentis 12-18 °C; POF Fermentis '–', BB sayfası fenol bilgisi vermiyor.; fenol belirtilmemiş (BB sayfası) ↔ POF− (Fermentis: '–'); flokülasyon hızlı (BB çökelme: Hızlı) ↔ hızlı (Fermentis sedimentation time: Fast)",
    "detay": "zayıflama, ester, çökelme, alkol toleransı, doz, sıcaklık — BB ürün sayfası ↔ Fermentis SafLager W-34/70 ürün sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-lager-tipi",
@@ -5349,18 +5575,31 @@
     {
      "url": "https://www.biraburada.com/urun/maya-lager-tipi",
      "alinti": "Örneğin 10 - 16 derece arasında W34/70 için."
+    },
+    {
+     "url": "https://fermentis.com/en/product/saflager-w-34-70/",
+     "alinti": "Phenolic Off-Flavor –"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-lager-tipi",
+     "alinti": "Çökelmesi : Hızlı"
+    },
+    {
+     "url": "https://fermentis.com/en/product/saflager-w-34-70/",
+     "alinti": "Sedimentation time Fast"
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://fermentis.com/en/product/saflager-w-34-70/",
     "alinti": "80 to 120 g/hl at ideally 12°C – 18°C (53.6-64.4°F)."
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "w3470>bb_lager": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ ters yön, aynı kanıt: değerler birebir (zayıflama 80-84% ↔ %80-84, alkol 9-11% ↔ %9-11, doz 80-120 g/hl ↔ 0,8-1,2 g/L, sedimantasyon Fast ↔ çökelme hızlı), sıcaklık 12-18 °C ↔ 12-15 °C; fenol: POF '–' ↔ BB belirtmiyor. Kimlik yalnız dolaylı satıcı beyanı ('W34/70 için' cevabı), üretici beyanı yok.",
+   "fark": "⚠️ ters yön, aynı kanıt: değerler birebir (zayıflama 80-84% ↔ %80-84, alkol 9-11% ↔ %9-11, doz 80-120 g/hl ↔ 0,8-1,2 g/L, sedimantasyon Fast ↔ çökelme hızlı), sıcaklık 12-18 °C ↔ 12-15 °C; fenol: POF '–' ↔ BB belirtmiyor. Kimlik yalnız dolaylı satıcı beyanı ('W34/70 için' cevabı), üretici beyanı yok.; flokülasyon hızlı (Fermentis sedimentation time: Fast) ↔ hızlı (BB çökelme: Hızlı)",
    "detay": "zayıflama, alkol, doz, sıcaklık — Fermentis W-34/70 sayfası ↔ BB ürün sayfası",
    "kaynak": {
     "url": "https://fermentis.com/en/product/saflager-w-34-70/",
@@ -5378,13 +5617,22 @@
     {
      "url": "https://www.biraburada.com/urun/maya-lager-tipi",
      "alinti": "Örneğin 10 - 16 derece arasında W34/70 için."
+    },
+    {
+     "url": "https://fermentis.com/en/product/saflager-w-34-70/",
+     "alinti": "Sedimentation time Fast"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-lager-tipi",
+     "alinti": "Çökelmesi : Hızlı"
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/maya-lager-tipi",
     "alinti": "Şıra Kullanımı : %80-84."
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_lager>la_diamond": {
    "k": "uyari",
@@ -5422,7 +5670,7 @@
   "la_diamond>bb_lager": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ ters yön: farklı suş, aynı kullanım (temiz lager). Zayıflama 77-83% ↔ %80-84, sıcaklık 10-15 °C ↔ 12-15 °C, alkol %13 ↔ %9-11 (BB tavanı düşük), flokülasyon High ↔ çökelme hızlı.",
+   "fark": "⚠️ ters yön: farklı suş, aynı kullanım (temiz lager). Zayıflama 77-83% ↔ %80-84, sıcaklık 10-15 °C ↔ 12-15 °C, alkol %13 ↔ %9-11 (BB tavanı düşük), flokülasyon High ↔ çökelme hızlı.; fenol POF− (Lallemand teknik belgesi: POF Negative) ↔ belirtilmemiş (BB sayfası)",
    "detay": "zayıflama, sıcaklık, alkol — Lallemand Diamond sayfası ↔ BB ürün sayfası",
    "kaynak": {
     "url": "https://lallemandbrewing.com/en/asia/products/diamond-lager-yeast",
@@ -5436,18 +5684,23 @@
     {
      "url": "https://www.biraburada.com/urun/maya-lager-tipi",
      "alinti": "0.8-1.2 g/L (Gravite Yoğunluğuna Göre) İdeal Sıcaklık 12-15℃"
+    },
+    {
+     "url": "https://admin.lallemandbrewing.com/wp-content/uploads/2023/05/TDS_LPS_BREWINGYEAST_DIAMOND_ENG_A4-5.pdf",
+     "alinti": "This strain is POF Negative."
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/maya-lager-tipi",
     "alinti": "0.8-1.2 g/L (Gravite Yoğunluğuna Göre) İdeal Sıcaklık 12-15℃"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_new_lager>w3470": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ farklı suş ve soy: BB NewLager Grup III hibrit (S. cerevisiae × S. eubayanus), W-34/70 S. pastorianus (Weihenstephan). Zayıflama %78-84 ↔ 80-84%, sıcaklık 10-20 °C (metinde 10-22 °C) ↔ 12-18 °C, çökelme orta ↔ Fast, ester orta-az ↔ Low, alkol %13 ↔ 9-11%, fenol: BB 'fenolik tatlar içermez' ↔ POF '–'. W-34/70 için 19-20 °C önerilen aralığın dışında.",
+   "fark": "⚠️ farklı suş ve soy: BB NewLager Grup III hibrit (S. cerevisiae × S. eubayanus), W-34/70 S. pastorianus (Weihenstephan). Zayıflama %78-84 ↔ 80-84%, sıcaklık 10-20 °C (metinde 10-22 °C) ↔ 12-18 °C, çökelme orta ↔ Fast, ester orta-az ↔ Low, alkol %13 ↔ 9-11%, fenol: BB 'fenolik tatlar içermez' ↔ POF '–'. W-34/70 için 19-20 °C önerilen aralığın dışında.; flokülasyon orta (BB çökelme oranı: Orta) ↔ hızlı (Fermentis sedimentation time: Fast)",
    "detay": "tür/soy, zayıflama, sıcaklık, çökelme, alkol — BB ürün sayfası ↔ Fermentis W-34/70 sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/newlager-10g",
@@ -5469,18 +5722,27 @@
     {
      "url": "https://fermentis.com/en/product/saflager-w-34-70/",
      "alinti": "Apparent attenuation 80-84%"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/newlager-10g",
+     "alinti": "Çökelme Oranı: Orta"
+    },
+    {
+     "url": "https://fermentis.com/en/product/saflager-w-34-70/",
+     "alinti": "Sedimentation time Fast"
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://fermentis.com/en/product/saflager-w-34-70/",
     "alinti": "80 to 120 g/hl at ideally 12°C – 18°C (53.6-64.4°F)."
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "w3470>bb_new_lager": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ ters yön: farklı suş. Zayıflama 80-84% ↔ %78-84, sıcaklık 12-18 °C ↔ 10-20 °C, sedimantasyon Fast ↔ orta, alkol 9-11% ↔ %13.",
+   "fark": "⚠️ ters yön: farklı suş. Zayıflama 80-84% ↔ %78-84, sıcaklık 12-18 °C ↔ 10-20 °C, sedimantasyon Fast ↔ orta, alkol 9-11% ↔ %13.; fenol POF− (Fermentis: '–') ↔ fenolsüz (BB: 'Fenolik tatlar içermez'; POF terimi yok); flokülasyon hızlı (Fermentis sedimentation time: Fast) ↔ orta (BB çökelme oranı: Orta)",
    "detay": "zayıflama, sıcaklık, çökelme, alkol — Fermentis W-34/70 ↔ BB ürün sayfası",
    "kaynak": {
     "url": "https://fermentis.com/en/product/saflager-w-34-70/",
@@ -5494,24 +5756,52 @@
     {
      "url": "https://www.biraburada.com/urun/newlager-10g",
      "alinti": "Şıra Kullanımı: %78 - 84"
+    },
+    {
+     "url": "https://fermentis.com/en/product/saflager-w-34-70/",
+     "alinti": "Phenolic Off-Flavor –"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/newlager-10g",
+     "alinti": "Fenolik tatlar içermez."
+    },
+    {
+     "url": "https://fermentis.com/en/product/saflager-w-34-70/",
+     "alinti": "Sedimentation time Fast"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/newlager-10g",
+     "alinti": "Çökelme Oranı: Orta"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/newlager-10g",
     "alinti": "Şıra Kullanımı: %78 - 84"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_new_lager>mj_m54": {
-   "k": "uyari",
+   "k": "yanlis",
    "parti": "P2",
-   "fark": "⚠️ farklı suş; ikisi de ale sıcaklığında lager karakteri için. Zayıflama %78-84 ↔ 77-82%, sıcaklık 10-20 °C ↔ 18-20 °C, çökelme orta ↔ flokülasyon 4/5, alkol %13 ↔ %9; fenol: BB 'fenolik tatlar içermez' ↔ MJ kitapçığı belirtmiyor. Tür: BB 'S. cerevisiae × S. eubayanus hibriti' (sayfada ayrıca 'S. pastorianus hibriti') ↔ MJ 'Saccharomyces cerevisiae' sınıflaması — hibrit cerevisiae genomu taşıdığı için 'farklı tür' (❌) sayılmadı. M54 için önerilen aralık yalnız 18-20 °C; BB'nin 10-17 °C kullanımı bu aralığın dışında.",
+   "fark": "❌ farklı tür: BB New Lager S. cerevisiae × S. eubayanus hibriti (S. pastorianus) ↔ Mangrove Jack's M54 Saccharomyces cerevisiae; ikisi de ale sıcaklığında lager karakteri için. Zayıflama %78-84 ↔ 77-82%, sıcaklık 10-20 °C ↔ 18-20 °C, çökelme orta ↔ flokülasyon 4/5, alkol %13 ↔ %9; fenol: BB 'fenolik tatlar içermez' ↔ MJ kitapçığı belirtmiyor. Tür: BB 'S. cerevisiae × S. eubayanus hibriti' (sayfada ayrıca 'S. pastorianus hibriti') ↔ MJ 'Saccharomyces cerevisiae' sınıflaması — hibrit cerevisiae genomu taşıdığı için 'farklı tür' (❌) sayılmadı. M54 için önerilen aralık yalnız 18-20 °C; BB'nin 10-17 °C kullanımı bu aralığın dışında.",
    "detay": "tür, zayıflama, sıcaklık, flokülasyon, alkol — BB ürün sayfası ↔ Mangrove Jack's Craft Series maya kitapçığı (MJ'nin kendi belgesi; bir mağazanın Shopify CDN'inde barındırılıyor)",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/newlager-10g",
-    "alinti": "Uygun sıcaklık aralığı 10°C(50°F) ila 22°C(68°F)'dir."
+    "alinti": "seçilmiş bir Saccharomyces cerevisiae x Saccharomyces eubayanus hibritidir",
+    "not": "Aynı sayfada ayrıca: 'gerçek bir alt fermantasyonlu Saccharomyces pastorianus hibritidir' (Grup III soyu)."
    },
    "kaynaklar": [
+    {
+     "url": "https://www.biraburada.com/urun/newlager-10g",
+     "alinti": "seçilmiş bir Saccharomyces cerevisiae x Saccharomyces eubayanus hibritidir",
+     "not": "Aynı sayfada ayrıca: 'gerçek bir alt fermantasyonlu Saccharomyces pastorianus hibritidir' (Grup III soyu)."
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0195/8620/files/72539_V6_MJ_CS_YEAST_Bk_WEB.pdf",
+     "alinti": "YEAST CLASSIFICATION: Saccharomyces cerevisiae",
+     "not": "Mangrove Jack's Craft Series maya kitapçığı (V6), M54 Californian Lager sayfası (kitapçık s. 13). mangrovejacks.com M54 ürün sayfası 2026-11-30'da 403 ('Verifying your connection') döndü → ürün sayfasından teyit SIRADA."
+    },
     {
      "url": "https://www.biraburada.com/urun/newlager-10g",
      "alinti": "Uygun sıcaklık aralığı 10°C(50°F) ila 22°C(68°F)'dir."
@@ -5532,19 +5822,32 @@
    "yeni": false,
    "kaynak2": {
     "url": "https://cdn.shopify.com/s/files/1/0195/8620/files/72539_V6_MJ_CS_YEAST_Bk_WEB.pdf",
-    "alinti": "RECOMMENDED TEMPERATURE RANGE: 18 - 20°C (64 - 68°F)"
-   }
+    "alinti": "YEAST CLASSIFICATION: Saccharomyces cerevisiae",
+    "not": "Mangrove Jack's Craft Series maya kitapçığı (V6), M54 Californian Lager sayfası (kitapçık s. 13). mangrovejacks.com M54 ürün sayfası 2026-11-30'da 403 ('Verifying your connection') döndü → ürün sayfasından teyit SIRADA."
+   },
+   "anaAjanKarari": "⚠️ → ❌: TALIMAT maya — farklı tür (doğrulayıcı bulgusu)"
   },
   "mj_m54>bb_new_lager": {
-   "k": "uyari",
+   "k": "yanlis",
    "parti": "P2",
-   "fark": "⚠️ ters yön: farklı suş. Zayıflama 77-82% ↔ %78-84, sıcaklık 18-20 °C (BB aralığı 10-20 °C içinde), flokülasyon 4/5 ↔ çökelme orta, alkol %9 ↔ %13; fenol: MJ belirtmiyor ↔ BB 'fenolik tatlar içermez'.",
+   "fark": "❌ farklı tür: Mangrove Jack's M54 Saccharomyces cerevisiae ↔ BB New Lager S. cerevisiae × S. eubayanus hibriti (S. pastorianus); Zayıflama 77-82% ↔ %78-84, sıcaklık 18-20 °C (BB aralığı 10-20 °C içinde), flokülasyon 4/5 ↔ çökelme orta, alkol %9 ↔ %13; fenol: MJ belirtmiyor ↔ BB 'fenolik tatlar içermez'.",
    "detay": "zayıflama, sıcaklık, alkol — MJ kitapçığı ↔ BB ürün sayfası",
    "kaynak": {
     "url": "https://cdn.shopify.com/s/files/1/0195/8620/files/72539_V6_MJ_CS_YEAST_Bk_WEB.pdf",
-    "alinti": "ATTENUATION: 77 - 82%"
+    "alinti": "YEAST CLASSIFICATION: Saccharomyces cerevisiae",
+    "not": "Mangrove Jack's Craft Series maya kitapçığı (V6), M54 Californian Lager sayfası (kitapçık s. 13). mangrovejacks.com M54 ürün sayfası 2026-11-30'da 403 ('Verifying your connection') döndü → ürün sayfasından teyit SIRADA."
    },
    "kaynaklar": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0195/8620/files/72539_V6_MJ_CS_YEAST_Bk_WEB.pdf",
+     "alinti": "YEAST CLASSIFICATION: Saccharomyces cerevisiae",
+     "not": "Mangrove Jack's Craft Series maya kitapçığı (V6), M54 Californian Lager sayfası (kitapçık s. 13). mangrovejacks.com M54 ürün sayfası 2026-11-30'da 403 ('Verifying your connection') döndü → ürün sayfasından teyit SIRADA."
+    },
+    {
+     "url": "https://www.biraburada.com/urun/newlager-10g",
+     "alinti": "seçilmiş bir Saccharomyces cerevisiae x Saccharomyces eubayanus hibritidir",
+     "not": "Aynı sayfada ayrıca: 'gerçek bir alt fermantasyonlu Saccharomyces pastorianus hibritidir' (Grup III soyu)."
+    },
     {
      "url": "https://cdn.shopify.com/s/files/1/0195/8620/files/72539_V6_MJ_CS_YEAST_Bk_WEB.pdf",
      "alinti": "ATTENUATION: 77 - 82%"
@@ -5557,13 +5860,15 @@
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/newlager-10g",
-    "alinti": "Şıra Kullanımı: %78 - 84"
-   }
+    "alinti": "seçilmiş bir Saccharomyces cerevisiae x Saccharomyces eubayanus hibritidir",
+    "not": "Aynı sayfada ayrıca: 'gerçek bir alt fermantasyonlu Saccharomyces pastorianus hibritidir' (Grup III soyu)."
+   },
+   "anaAjanKarari": "⚠️ → ❌: TALIMAT maya — farklı tür (doğrulayıcı bulgusu)"
   },
   "bb_pamona>us05": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ farklı suş, aynı kullanım (Amerikan IPA / pale ale) ama aroma farklı: BB Pomona şeftali-narenciye-tropik meyve esterli hibrit ↔ US-05 nötr, ester Low. Zayıflama %78-84 ↔ 78-82%, sıcaklık 18-22 °C ↔ 18-26 °C, çökelme orta ↔ Medium, alkol %14 ↔ 9-11%; fenol: ikisinin sayfasında da metin olarak yok. Meyveli maya karakteri US-05 ile gelmez; ester farkı fenolik/fenoliksiz düzeyinde bir 'davranış farkı' sayılmadı (aynı stiller: American IPA / Pale Ale), sınırda ⚠️.",
+   "fark": "⚠️ farklı suş, aynı kullanım (Amerikan IPA / pale ale) ama aroma farklı: BB Pomona şeftali-narenciye-tropik meyve esterli hibrit ↔ US-05 nötr, ester Low. Zayıflama %78-84 ↔ 78-82%, sıcaklık 18-22 °C ↔ 18-26 °C, çökelme orta ↔ Medium, alkol %14 ↔ 9-11%; fenol: ikisinin sayfasında da metin olarak yok. Meyveli maya karakteri US-05 ile gelmez; ester farkı fenolik/fenoliksiz düzeyinde bir 'davranış farkı' sayılmadı (aynı stiller: American IPA / Pale Ale), sınırda ⚠️.; fenol belirtilmemiş (BB sayfası) ↔ belirtilmemiş (Fermentis sayfasında POF alanı boş, İngilizce teknik belgede POF yok); flokülasyon orta (BB çökelme oranı: Orta) ↔ orta (Fermentis sedimentation time: Medium)",
    "detay": "aroma/ester, zayıflama, sıcaklık, çökelme, alkol — BB ürün sayfası ↔ Fermentis US-05 sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/pomona-maya-ale",
@@ -5585,18 +5890,27 @@
     {
      "url": "https://fermentis.com/en/product/safale-us-05/",
      "alinti": "50 to 80 g/hl at ideally 18-26°C (64.4-78.8°F)."
+    },
+    {
+     "url": "https://www.biraburada.com/urun/pomona-maya-ale",
+     "alinti": "Çökelme Oranı: Orta"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-us-05/",
+     "alinti": "Sedimentation time Medium"
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://fermentis.com/en/product/safale-us-05/",
     "alinti": "American ale brewer’s yeast producing neutral and well-balanced ales, clean and crispy."
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "us05>bb_pamona": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ ters yön: tarif nötr US-05 istiyor, BB Pomona şeftali-narenciye-tropik ester ekler. Zayıflama 78-82% ↔ %78-84, sıcaklık 18-26 °C ↔ 18-22 °C, sedimantasyon Medium ↔ çökelme orta, alkol 9-11% ↔ %14; fenol: US-05 POF değeri sayfada metin olarak yok ('neutral yeast strain'), BB belirtmiyor.",
+   "fark": "⚠️ ters yön: tarif nötr US-05 istiyor, BB Pomona şeftali-narenciye-tropik ester ekler. Zayıflama 78-82% ↔ %78-84, sıcaklık 18-26 °C ↔ 18-22 °C, sedimantasyon Medium ↔ çökelme orta, alkol 9-11% ↔ %14; fenol: US-05 POF değeri sayfada metin olarak yok ('neutral yeast strain'), BB belirtmiyor.; fenol belirtilmemiş (Fermentis sayfasında POF alanı boş, İngilizce teknik belgede POF yok) ↔ belirtilmemiş (BB sayfası); flokülasyon orta (Fermentis sedimentation time: Medium) ↔ orta (BB çökelme oranı: Orta)",
    "detay": "aroma, zayıflama, sıcaklık — Fermentis US-05 ↔ BB ürün sayfası",
    "kaynak": {
     "url": "https://fermentis.com/en/product/safale-us-05/",
@@ -5610,13 +5924,22 @@
     {
      "url": "https://www.biraburada.com/urun/pomona-maya-ale",
      "alinti": "Kendine has tat profili. Şeftali, narenciye ve tropik meyveler."
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-us-05/",
+     "alinti": "Sedimentation time Medium"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/pomona-maya-ale",
+     "alinti": "Çökelme Oranı: Orta"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/pomona-maya-ale",
     "alinti": "Kendine has tat profili. Şeftali, narenciye ve tropik meyveler."
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_pamona>bb_sarap": {
    "k": "yanlis",
@@ -5782,7 +6105,7 @@
   "bb_sarap>la_cbc1": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ YOL (yeni): farklı suş, ortak kullanım hard seltzer / mead / elma şarabı. Alkol toleransı %14,5 ↔ %18 (elma şarabı/mead/seltzer), sıcaklık 18-22 °C ↔ 20-30 °C, ester düşük ↔ nötr, çökelme hızlı ↔ 'sıkı tortu' (sayı yok), fenol: BB belirtmiyor ↔ CBC-1 POF Negative, doz 0,2 g/L ↔ seltzer 100-250 g/hL; zayıflama: BB yalnız 16,3 g/L şeker / %1 alkol, CBC-1 basit şekerde 'high attenuation' (sayı yok). CBC-1 belgesi üzüm şarabı kullanımı anmıyor; şarap için kanıt yok.",
+   "fark": "⚠️ YOL (yeni): farklı suş, ortak kullanım hard seltzer / mead / elma şarabı. Alkol toleransı %14,5 ↔ %18 (elma şarabı/mead/seltzer), sıcaklık 18-22 °C ↔ 20-30 °C, ester düşük ↔ nötr, çökelme hızlı ↔ 'sıkı tortu' (sayı yok), fenol: BB belirtmiyor ↔ CBC-1 POF Negative, doz 0,2 g/L ↔ seltzer 100-250 g/hL; zayıflama: BB yalnız 16,3 g/L şeker / %1 alkol, CBC-1 basit şekerde 'high attenuation' (sayı yok). CBC-1 belgesi üzüm şarabı kullanımı anmıyor; şarap için kanıt yok.; flokülasyon hızlı (BB çökelme: Hızlı) ↔ belirtilmemiş (teknik belge yalnız şişe/fıçı dibinde 'tight mat' tortu diyor, ölçek yok)",
    "detay": "kullanım, alkol toleransı, sıcaklık, aroma — BB ürün sayfası ↔ Lallemand CBC-1 TDS",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/hard-seltzer-sarap-mayasi",
@@ -5804,18 +6127,27 @@
     {
      "url": "https://admin.lallemandbrewing.com/wp-content/uploads/2023/05/TDS_LPS_BREWINGYEAST_CBC-1_ENG_A4-5.pdf",
      "alinti": "18% ABV for cider, mead and hard seltzer"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/hard-seltzer-sarap-mayasi",
+     "alinti": "Çökelmesi : Hızlı"
+    },
+    {
+     "url": "https://admin.lallemandbrewing.com/wp-content/uploads/2023/05/TDS_LPS_BREWINGYEAST_CBC-1_ENG_A4-5.pdf",
+     "alinti": "The yeast will settle and form a tight mat at the bottom"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://admin.lallemandbrewing.com/wp-content/uploads/2023/05/TDS_LPS_BREWINGYEAST_CBC-1_ENG_A4-5.pdf",
     "alinti": "ideal strain for primary fermentation of dry ciders, mead and hard-seltzer"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_tripel>be256": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ aynı suş kanıtı yok: BB sayfası metinde BE-256 / Fermentis adını vermiyor, yalnız stok kodu 'DFJBE256' (dolaylı satıcı beyanı; açık 'aynı / muadil' ifadesi yok); Fermentis BB'yi anmıyor. Değerler ve açıklama metni BE-256 ile örtüşüyor: ester yüksek ↔ High, zayıflama %82-86 ↔ 82-86%, çökelme hızlı ↔ Fast, alkol %9-11 ↔ 9-11%, sıcaklık 18-26 °C ↔ 18-26 °C; doz 0,2-0,8 g/L ↔ 50-80 g/hl (alt sınır farklı). POF: Fermentis '–', BB belirtmiyor.",
+   "fark": "⚠️ aynı suş kanıtı yok: BB sayfası metinde BE-256 / Fermentis adını vermiyor, yalnız stok kodu 'DFJBE256' (dolaylı satıcı beyanı; açık 'aynı / muadil' ifadesi yok); Fermentis BB'yi anmıyor. Değerler ve açıklama metni BE-256 ile örtüşüyor: ester yüksek ↔ High, zayıflama %82-86 ↔ 82-86%, çökelme hızlı ↔ Fast, alkol %9-11 ↔ 9-11%, sıcaklık 18-26 °C ↔ 18-26 °C; doz 0,2-0,8 g/L ↔ 50-80 g/hl (alt sınır farklı). POF: Fermentis '–', BB belirtmiyor.; fenol belirtilmemiş (BB sayfası) ↔ POF− (Fermentis: '–'); flokülasyon hızlı (BB çökelme: Hızlı) ↔ hızlı (Fermentis sedimentation time: Fast)",
    "detay": "ester, zayıflama, çökelme, alkol, sıcaklık, doz — BB ürün sayfası ↔ Fermentis SafAle BE-256 sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/tripel-maya",
@@ -5841,18 +6173,31 @@
     {
      "url": "https://www.biraburada.com/urun/tripel-maya",
      "alinti": "Stok Kodu DFJBE256"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-be-256/",
+     "alinti": "Phenolic Off-Flavor –"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/tripel-maya",
+     "alinti": "Çökelmesi : Hızlı"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-be-256/",
+     "alinti": "Sedimentation time Fast"
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://fermentis.com/en/product/safale-be-256/",
     "alinti": "50 to 80 g/hl at ideally 18-26°C (64.4-78.8°F)"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "be256>bb_tripel": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ ters yön, aynı kanıt: değerler örtüşüyor (82-86% ↔ %82-86, 9-11% ↔ %9-11, 18-26 °C ↔ 18-26 °C, High ↔ yüksek ester, sedimantasyon Fast ↔ çökelme hızlı); fenol: POF '–' ↔ BB belirtmiyor. Kimlik: yalnız dolaylı satıcı beyanı (stok kodu DFJBE256), üretici beyanı yok.",
+   "fark": "⚠️ ters yön, aynı kanıt: değerler örtüşüyor (82-86% ↔ %82-86, 9-11% ↔ %9-11, 18-26 °C ↔ 18-26 °C, High ↔ yüksek ester, sedimantasyon Fast ↔ çökelme hızlı); fenol: POF '–' ↔ BB belirtmiyor. Kimlik: yalnız dolaylı satıcı beyanı (stok kodu DFJBE256), üretici beyanı yok.; flokülasyon hızlı (Fermentis sedimentation time: Fast) ↔ hızlı (BB çökelme: Hızlı)",
    "detay": "Fermentis BE-256 ↔ BB ürün sayfası",
    "kaynak": {
     "url": "https://fermentis.com/en/product/safale-be-256/",
@@ -5866,13 +6211,22 @@
     {
      "url": "https://www.biraburada.com/urun/tripel-maya",
      "alinti": "Şıra Kullanımı : %82 - %86"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-be-256/",
+     "alinti": "Sedimentation time Fast"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/tripel-maya",
+     "alinti": "Çökelmesi : Hızlı"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/tripel-maya",
     "alinti": "Şıra Kullanımı : %82 - %86"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_tripel>wy3787": {
    "k": "uyari",
@@ -5906,7 +6260,7 @@
   "wy3787>bb_tripel": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ ters yön: tarif fenolik WY3787 istiyor; BB Tripel %82-86 ile ≈8 puan daha kuru, fenol bilgisi yok. Sıcaklık ikisi de 18-26 °C.",
+   "fark": "⚠️ ters yön: tarif fenolik WY3787 istiyor; BB Tripel %82-86 ile ≈8 puan daha kuru, fenol bilgisi yok. Sıcaklık ikisi de 18-26 °C.; fenol POF+ (Wyeast: Positive) ↔ belirtilmemiş (BB sayfası); flokülasyon orta (Wyeast: Medium) ↔ hızlı (BB çökelme: Hızlı)",
    "detay": "Wyeast 3787 sayfası ↔ BB ürün sayfası",
    "kaynak": {
     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
@@ -5920,13 +6274,26 @@
     {
      "url": "https://www.biraburada.com/urun/tripel-maya",
      "alinti": "Şıra Kullanımı : %82 - %86"
+    },
+    {
+     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
+     "alinti": "Phenolic Off Flavor Positive"
+    },
+    {
+     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
+     "alinti": "Flocculation Medium"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/tripel-maya",
+     "alinti": "Çökelmesi : Hızlı"
     }
    ],
    "yeni": true,
    "kaynak2": {
     "url": "https://www.biraburada.com/urun/tripel-maya",
     "alinti": "Şıra Kullanımı : %82 - %86"
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   },
   "bb_weissbier>wb06": {
    "k": "sil",
@@ -5941,7 +6308,7 @@
   "bb_wheat>wb06": {
    "k": "uyari",
    "parti": "P2",
-   "fark": "⚠️ aynı suş kanıtı yok: BB sayfası WB-06 / Fermentis adını vermiyor, 01/04/2020 tarihli 'wb 06 dan mı' sorusu cevapsız (satıcı beyanı yok). Değerler WB-06 ile örtüşüyor: ester orta ↔ Medium, zayıflama %86-90 ↔ 86-90%, çökelme yavaş ↔ Slow, alkol %9-11 ↔ 9-11%, doz 0,5-0,8 g/L ↔ 50-80 g/hl; sıcaklık 18-24 °C ↔ 18-26 °C. WB-06 POF + ve var. diastaticus; BB sayfası fenol ve diastaticus bilgisi vermiyor.",
+   "fark": "⚠️ aynı suş kanıtı yok: BB sayfası WB-06 / Fermentis adını vermiyor, 01/04/2020 tarihli 'wb 06 dan mı' sorusu cevapsız (satıcı beyanı yok). Değerler WB-06 ile örtüşüyor: ester orta ↔ Medium, zayıflama %86-90 ↔ 86-90%, çökelme yavaş ↔ Slow, alkol %9-11 ↔ 9-11%, doz 0,5-0,8 g/L ↔ 50-80 g/hl; sıcaklık 18-24 °C ↔ 18-26 °C. WB-06 POF + ve var. diastaticus; BB sayfası fenol ve diastaticus bilgisi vermiyor.; fenol belirtilmemiş (BB sayfası) ↔ POF+ (Fermentis: '+'); flokülasyon yavaş (BB çökelme: Yavaş) ↔ yavaş (Fermentis sedimentation time: Slow)",
    "detay": "ester, zayıflama, çökelme, alkol, doz, sıcaklık, fenol — BB ürün sayfası ↔ Fermentis SafAle WB-06 sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-alman-weisbier-bugday-birasi",
@@ -5963,13 +6330,26 @@
     {
      "url": "https://fermentis.com/en/product/safale-wb-06/",
      "alinti": "Brewer’s yeast providing fruity and phenolic character, varying with the fermentation conditions."
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-wb-06/",
+     "alinti": "Phenolic Off-Flavor +"
+    },
+    {
+     "url": "https://www.biraburada.com/urun/maya-alman-weisbier-bugday-birasi",
+     "alinti": "Çökelmesi : Yavaş"
+    },
+    {
+     "url": "https://fermentis.com/en/product/safale-wb-06/",
+     "alinti": "Sedimentation time Slow"
     }
    ],
    "yeni": false,
    "kaynak2": {
     "url": "https://fermentis.com/en/product/safale-wb-06/",
     "alinti": "50 to 80 g/hl at ideally 18-26°C (64.4-78.8°F)."
-   }
+   },
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
   }
  },
  "kalem": {
@@ -6205,6 +6585,11 @@
   {
    "kalem": "bb_new_lager",
    "neden": "https://mangrovejacks.com/products/… (M54 ürün sayfası ve site araması) — 429 Too Many Requests (Retry-After 60)"
+  },
+  {
+   "kalem": "bb_new_lager",
+   "cift": "(tür teyidi)",
+   "neden": "mangrovejacks.com M54 ürün sayfası 403 (Verifying your connection) — tür kitapçıktan alındı"
   }
  ],
  "sure": {

@@ -40,7 +40,7 @@ const SU_TUZU = ['cacl2', 'caco3', 'caso4', 'mgso4', 'nacl', 'nahco3', 'laktik']
 //   araştırma duvar saati 21 dk). P1'in eski tahmini 325 dk işti → gerçek ≈ 0,165 katı. Yeni varsayım: kayıt 1 dk · yeni yol 2 dk · sınıf 1 dk (sınıf ölçülmedi, aynı oranla).
 //   Birleştirme (derleme + test + bağımsız doğrulama + commit) ölçülen P1 değeriyle 45 dk; 15 dk pay. P2'nin gerçek süresiyle yeniden bakılır.
 // ND8 P2 ÖLÇÜMÜ (2026-11-30): 58 kalem, 6 paralel alt ajan; ajan süreleri 1331 / 1848 / 1108 / 655 / 891 / 1247 sn (toplam 7080 sn = 118 dk, kalem başına ≈ 2,0 dk;
-//   araştırma duvar saati ≈ 31 dk). P2 planı (kayıt 1 · yol 2) 195 dk iş öngörmüştü → gerçek ≈ 0,6 katı; P1 aynı varsayımla ≈ 1,1 katıydı.
+//   araştırma duvar saati ≈ 31 dk). P2 planı (kayıt 1 · yol 2) 195 dk iş öngörmüştü → gerçek ≈ 0,6 katı; P1 aynı varsayımla ≈ 0,83 katıydı (plan 65 dk, gerçek 53,6 dk; doğrulayıcı düzeltmesi). Birlikte (54 + 118) / (65 + 195) ≈ 0,66.
 //   P1 + P2 birlikte: kayıt 0,7 dk · yeni yol 1,4 dk (P2 için ≈ 136 dk öngörür, gerçek 118; P1 için ≈ 47, gerçek 54). Sınıf 0,7 dk (ölçülmedi, aynı oranla).
 //   Ajan sayısı 6 (P2 gibi); birleştirme 45 dk (P1 ölçümü ≈ 34 dk + P2 daha büyük parti); 15 dk pay.
 const SURE = { kayitDk: 0.7, yeniYolDk: 1.4, sinifDk: 0.7, ajan: 6, birlesDk: 45, payDk: 15, partiDk: 120, olcum: 'P1 + P2 2026-11-30' };
