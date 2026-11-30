@@ -189,3 +189,16 @@ Claude doğrulaması (97540de): diff yalnız 6 beklenen dosya; anahtar / Firebas
    a) Her alt ajan promptuna AYNEN eklenir: "tests/fixtures/ klasörünü ve adında heldout geçen hiçbir dosyayı okuma, arama, listeleme. grep / rg / find / Glob kullanırken bu yolları hariç tut."
    b) Ana oturum da arama komutlarında tests/fixtures ve *heldout* yollarını hariç tutar.
    c) Raporda "held-out / fixtures erişimi: 0" satırı zorunlu; doğrulayıcı bunu kontrol eder.
+
+## P2 SONRASI KARARLAR (Claude, 2026-12-01) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması (746b9b4): diff yalnız 7 beklenen dosya; anahtar / Firebase / httpbin 0; doğrulayıcıya gösterilmeyen son düzeltme tek bir fark metni (bb_new_lager > mj_m54), içeriği kontrol edildi. Fermentis BE-256 sayfası açıldı: "Apparent attenuation 82-86%" birebir.
+
+22. MAYA "DAVRANIŞ BELİRGİN FARKLI" ÖLÇÜTÜ (ŞÜPHE 1; TALIMAT'taki "belirgin" sözcüğünün sayısal karşılığı, Claude kararı): üreticilerin verdiği görünür zayıflama aralıklarının orta değerleri arasındaki fark ≥ 10 puan → ❌. < 10 puan → ⚠️, fark metninde iki aralık. Fenol: birinin üreticisi POF+ / fenolik, öbürününki POF− / fenolsüz diyorsa → ❌ (TALIMAT örneği); bir tarafta belirtilmemişse fenol karar ölçütü olmaz, fark metnine "belirtilmemiş" yazılır.
+   - Bu ölçüt P1 ve P2'deki BÜTÜN maya kayıtlarına geriye dönük uygulanır; değişen kayıtlar raporda listelenir. BE-256 ↔ bb_belc / bb_belc_neipa33 (4 kayıt, orta fark 14 puan) → ❌.
+23. wy3787 > bb_tripel (ŞÜPHE 2): bb_tripel'in kimliği yalnız satıcı stok koduna (DFJBE256) dayanıyor. Karar 22 ile yeniden değerlendir: fenol iki üreticide de açıkça belirtilmişse ve farklıysa ❌; değilse zayıflama orta farkına göre.
+24. crf3 > bitter_roast ❌ ile ND6'nın ters yön ⚠️'sü arasındaki asimetri kabul (EK 6, ND6 kararları değişmez).
+25. RENK KARŞILAŞTIRMASI orta değerlerle yapılır (P1'den beri uygulanan). Aralıklar örtüşmüyorsa fark metnine yazılır; karar değişmez. kristal_arpa ↔ best_caramel_p ✅ kabul.
+26. Kimlik soruları (best_aromatic, emmer, bb_weissbier ↔ bb_wheat) katalog bulgusu; ND8 dışında.
+27. BELLEK KAPISI: her test / ölçüm komutu, boş bellek < 2 GB ise çalışmadan çıkış koduyla durur (yazdırıp devam etmek yetmez). Bellek açılmazsa koşmadan commit + rapor.
+28. P3 (hitit_bg'nin 2 kaydı) P4 ile aynı promptta işlenir; parti numaraları kaydırılmaz.
