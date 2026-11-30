@@ -36,7 +36,10 @@ if (LISTE && ND8 === 'acik') { console.error('--liste yalnız BM_ND8 KAPALI üre
 const SU_TUZU = ['cacl2', 'caco3', 'caso4', 'mgso4', 'nacl', 'nahco3', 'laktik'];
 
 // ── parti planı varsayımları (VARSAYIM; ND8-P1'in gerçek süresiyle yeniden ayarlanır) ──
-const SURE = { kayitDk: 5, yeniYolDk: 10, sinifDk: 5, ajan: 4, birlesDk: 20, payDk: 15, partiDk: 120 };
+// Karar 9 / 15 — ND8 P1 ÖLÇÜMÜ (2026-11-30): 19 kalem, 4 paralel alt ajan; ajan süreleri 672 / 1245 / 499 / 799 sn (toplam 3215 sn = 53,6 dk, kalem başına ≈ 2,8 dk;
+//   araştırma duvar saati 21 dk). P1'in eski tahmini 325 dk işti → gerçek ≈ 0,165 katı. Yeni varsayım: kayıt 1 dk · yeni yol 2 dk · sınıf 1 dk (sınıf ölçülmedi, aynı oranla).
+//   Birleştirme (derleme + test + bağımsız doğrulama + commit) ölçülen P1 değeriyle 45 dk; 15 dk pay. P2'nin gerçek süresiyle yeniden bakılır.
+const SURE = { kayitDk: 1, yeniYolDk: 2, sinifDk: 1, ajan: 4, birlesDk: 45, payDk: 15, partiDk: 120, olcum: 'P1 2026-11-30' };
 const PARTI_IS_DK = (SURE.partiDk - SURE.birlesDk - SURE.payDk) * SURE.ajan; // bir partiye sığan tek iş parçacığı dakikası (15 dk tahmin payı bırakılır)
 
 function fixtureYukle() {
@@ -123,7 +126,7 @@ function olcTemiz(SU_TUZU) {
       if ((s === 'ok' || s === 'uyari') && !kk) c.kaynaksiz++;
     });
     const a = t + ':' + k.id, durum = c.okK ? 'ok' : c.uyK ? 'uyari' : yokIsaret(t, k.id) ? 'yok_isaret' : c.kaynaksiz ? 'bekliyor' : 'yolsuz';
-    kalemler.push({ grup: t, id: k.id, ad: k.ad, yerel: yerelMi(t, k), yerelUretici: yerelUreticiMi(t, k), nd7k: !!k.nd7k, bulunamadi: bulunamadiMi(t, k.id), ornek: ornekSay[a] || 0, isk: iskSay[a] || 0, durum, sayac: c });
+    kalemler.push({ grup: t, id: k.id, ad: k.ad, yerel: yerelMi(t, k), yerelUretici: yerelUreticiMi(t, k), nd7k: !!k.nd7k, bulunamadi: bulunamadiMi(t, k.id), not8: KN[t + ':' + k.id] ? KN[t + ':' + k.id].durum : null, ornek: ornekSay[a] || 0, isk: iskSay[a] || 0, durum, sayac: c });
   }));
   Object.keys(MUADIL).forEach(id => { if (!idTip[id]) yetim.push(id); });
   // kaynak bekleyen KAYITLAR: tablodaki TÜM kaynaksız ✅ / ⚠️ kayıtlar (anahtar + hedef çifti bir kez).
@@ -182,15 +185,16 @@ function isListesi(T) {
   const kx = {}; T.kalemler.forEach(k => { kx[k.grup + ':' + k.id] = k; });
   // her kaynaksız kayıt TEK bir iş birimine bağlanır: anahtarının kalemi (aynı tür önce) · kalemi yoksa (yetim / gizli anahtar) "kayıt grubu" birimi
   const sahip = r => { if (r.kapsam !== 'yetim' && r.kapsam !== 'gizli_kaynak') { if (r.tip && kx[r.tip + ':' + r.kaynak]) return r.tip + ':' + r.kaynak; const t = ['malt', 'hop', 'maya', 'katki'].find(t => kx[t + ':' + r.kaynak]); if (t) return t + ':' + r.kaynak; } return 'kayit:' + r.kaynak; };
-  const bek = {}; T.kayitlar.forEach(r => { r.sahip = sahip(r); (bek[r.sahip] = bek[r.sahip] || []).push(r); });
+  const bek = {}; T.kayitlar.forEach(r => { r.sahip = sahip(r); if (r.alt === 'nd6_bulunamadi') return; /* karar 4: ND6 'kaynak bulunamadı' kararı yeniden tartışılmaz — iş değil */ (bek[r.sahip] = bek[r.sahip] || []).push(r); });
   const birim = T.kalemler.map(k => {
     const a = k.grup + ':' + k.id, kb = bek[a] || [];
     let dk = 0, is;
     if (k.grup === 'sinif') { dk = SURE.sinifDk; is = k.uye ? 'uyelik_denetimi' : k.bekliyorSinif ? 'katalog_bekliyor_karar' : 'uyesiz_karar'; }
-    else { const yol = k.durum === 'ok' || k.durum === 'uyari' || k.durum === 'yok_isaret'; dk = kb.length * SURE.kayitDk + (yol ? 0 : SURE.yeniYolDk);
+    else { const yol = k.durum === 'ok' || k.durum === 'uyari' || k.durum === 'yok_isaret' || k.not8 === 'bulunamadi'; // parti kararıyla 'bulunamadi' notu yazılan kalemde yeni yol aranmaz (karar 2: bitmiş iş yeniden işlenmez)
+      dk = kb.length * SURE.kayitDk + (yol ? 0 : SURE.yeniYolDk);
       is = kb.length && !yol ? 'yeniden_dogrula+yol_kur' : kb.length ? 'yeniden_dogrula' : !yol ? 'yol_kur' : 'yok'; }
     const o = { grup: k.grup, kimlik: k.id, ad: k.ad, oncelik: k.ornek + k.isk, ornek: k.ornek, isk: k.isk, yerel: k.yerel, durum: k.durum, is, tahminDk: dk };
-    if (k.nd7k) o.nd7k = true; if (k.yerelUretici) o.yerelUretici = true; if (k.bulunamadi) o.bulunamadi = true; if (k.grup === 'sinif') { o.sinifTip = k.sinifTip; o.uye = k.uye; }
+    if (k.nd7k) o.nd7k = true; if (k.yerelUretici) o.yerelUretici = true; if (k.bulunamadi) o.bulunamadi = true; if (k.not8) o.not8 = k.not8; if (k.grup === 'sinif') { o.sinifTip = k.sinifTip; o.uye = k.uye; }
     else o.kayit = { okKaynakli: k.sayac.okK, uyariKaynakli: k.sayac.uyK, kaynakBekleyen: kb.length, yanlis: k.sayac.yanlis };
     return o;
   });
@@ -201,7 +205,8 @@ function isListesi(T) {
   birim.sort(sira);
   // partiler: işi olan birimler sırayla; ilk partiler yerel. Birim bölünmez (kaynak bekleyen kayıtları kalemiyle aynı partide). Parti işi ≤ PARTI_IS_DK (pay dahil).
   const isli = birim.filter(k => k.tahminDk > 0), partiler = []; let cur = null;
-  const yeni = yerel => { cur = { no: partiler.length + 1, yerel, kalem: 0, kayit: 0, isDk: 0, kalemler: [] }; partiler.push(cur); };
+  const ilk = 1 + fs.readdirSync(path.join(__dirname, 'nd8_parti')).filter(f => /^P\d+\.json$/.test(f)).length; // tamamlanan partilerden sonra numaralanır
+  const yeni = yerel => { cur = { no: ilk + partiler.length, yerel, kalem: 0, kayit: 0, isDk: 0, kalemler: [] }; partiler.push(cur); };
   isli.forEach(k => {
     if (!cur || cur.yerel !== k.yerel || cur.isDk + k.tahminDk > PARTI_IS_DK) yeni(k.yerel);
     cur.kalem++; cur.kayit += k.kayit ? k.kayit.kaynakBekleyen : 0; cur.isDk += k.tahminDk; cur.kalemler.push(k.grup + ':' + k.kimlik); k.parti = cur.no;
@@ -210,7 +215,7 @@ function isListesi(T) {
   const px = {}; birim.forEach(k => { px[k.grup === 'kayit_grubu' ? 'kayit:' + k.kimlik : k.grup + ':' + k.kimlik] = k; });
   const kayitlar = T.kayitlar.map(r => {
     const q = kx[r.sahip] || {}, h = kx[(r.hedefTip || '') + ':' + r.hedef] || {};
-    return { grup: r.tip || 'yetim', kimlik: r.kaynak + '>' + r.hedef, kaynak: r.kaynak, hedef: r.hedef, hedefGrup: r.hedefTip, kapsam: r.kapsam, oncelik: (q.ornek || 0) + (q.isk || 0), hedefOncelik: (h.ornek || 0) + (h.isk || 0), yerel: !!(q.yerel || h.yerel), durum: r.isaret === 'ok' ? '✅ kaynaksız' : '⚠️ kaynaksız', alt: r.alt, parti: (px[r.sahip] || {}).parti || null };
+    return { grup: r.tip || 'yetim', kimlik: r.kaynak + '>' + r.hedef, kaynak: r.kaynak, hedef: r.hedef, hedefGrup: r.hedefTip, kapsam: r.kapsam, oncelik: (q.ornek || 0) + (q.isk || 0), hedefOncelik: (h.ornek || 0) + (h.isk || 0), yerel: !!(q.yerel || h.yerel), durum: r.isaret === 'ok' ? '✅ kaynaksız' : '⚠️ kaynaksız', alt: r.alt, parti: r.alt === 'nd6_bulunamadi' ? null : ((px[r.sahip] || {}).parti || null) };
   }).sort((a, b) => (a.parti || 1e9) - (b.parti || 1e9) || (b.oncelik - a.oncelik) || (b.hedefOncelik - a.hedefOncelik) || (a.kimlik < b.kimlik ? -1 : 1));
   return { kalemler: birim, kayitlar, partiler };
 }
@@ -237,7 +242,9 @@ async function main() {
   const srv = await sunucuKur(), browser = await puppeteer.launch({ headless: true, args: ['--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1'] });
   try {
     const nd8Kur = b => { if (b && window.BM_ND8) { window.BM_ND8.muadil = b === 'acik'; window.BM_ND8.uygula(); } };
-    const p1 = await sayfa(browser, null); await p1.evaluate(nd8Kur, ND8); const T = await p1.evaluate(olcTemiz, SU_TUZU); await p1.close();
+    const p1 = await sayfa(browser, null); await p1.evaluate(nd8Kur, ND8);
+    if (LISTE) await p1.evaluate(() => { if (window.BM_ND8 && window.BM_ND8.yama) window.BM_ND8.yama(); }); // iş listesi: parti kayıtları (_BM_ND8_MUADIL) VERİ düzeyinde uygulanır, süzgeç yok — kalan iş = hâlâ kaynaksız kayıtlar
+    const T = await p1.evaluate(olcTemiz, SU_TUZU); await p1.close();
     let S = null;
     if (!STOKSUZ) { const seed = fixtureYukle(); if (seed) { const p2 = await sayfa(browser, seed); await p2.evaluate(nd8Kur, ND8); S = await p2.evaluate(olcStok); await p2.close(); } }
     T.surum = (fs.readFileSync(path.join(KOK, 'sw.js'), 'utf8').match(/bm-cache-v131-\d+/) || [null])[0];
