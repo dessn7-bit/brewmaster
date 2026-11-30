@@ -162,3 +162,16 @@ Claude doğrulaması: nd8_kapsam bulutta a1bb4fc ile yeniden koşuldu; iş liste
 7. BM_ND8 AÇIKKEN: ikame motoru ve ekran yalnız kaynaklı ✅ / ⚠️, sınıf üyeliği ve "muadili yok" işaretini kullanır; kaynaksız ✅ / ⚠️ kullanılmaz (≈ aday ya da "alınacak"). KAPALIYKEN v131-546 birebir. Partiler sürerken canlı davranış değişmez; bayrak ND8-SON'dan sonra Claude'un "main'e al" kararıyla açılır.
 8. "Muadili yok" işaretinin alan adı ND8-2'de kesinleşir; nd8_kapsam ona göre güncellenir.
 9. Süre varsayımları P1'in gerçek süresiyle yeniden ayarlanır, parti planı güncellenir; hiçbir parti 2 saati geçmez.
+
+## ND8-2 SONRASI KARARLAR (Claude, 2026-11-30) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması: tam paket bulutta 7912446 (tek kol, 3738 sn): 622 / 622. İlk koşuda kırmızı çıkan BUL2-SET, DOG1-SET ve AI4B-DONDUR bulut kopyasının sığ (geçmişsiz) olmasından; geçmiş indirilince üçü de yeşil. ND8_ONCESI'ndeki 10 dondurulmuş AI vakası ve 7 yeni ND8 vakası yeşil. Diff yalnız 6 beklenen dosya; anahtar / Firebase / httpbin 0.
+
+10. Suş kodu köprüleri (ŞÜPHE 1):
+   a) Ürün adında aynı suş kodu → ürün kimliği, muadil değil. BM_ND8 açıkken de kalır.
+   b) ND6B "(=KOD)" satıcı beyanı → BM_ND8 açıkken YALNIZ o kalem için kaynaklı satıcı beyanı kaydı varsa kullanılır: satıcının ürün sayfası url + ≤ 15 sözcük alıntı, kayıt ⚠️, fark metninde "satıcı beyanı". Kaynak yoksa kullanılmaz. Kod değişikliği P1'in 0. adımında; kaynaklar ilgili partilerde.
+11. stokYetersizMaya, bayrak açıkken "muadili yok" notunu okur (ŞÜPHE 2). Kod P1'in 0. adımında.
+12. ND8-SINIF takma kayıt kuralı ("takma kayıt yalnız kalan eşi de üyeyse kabul") KABUL: ND7K Ö5 "stokta biri öbürünü karşılar" ile tutarlı (ŞÜPHE 3).
+13. SW: dalda yayınlanmamış ara HTML değişiklikleri ayrı artırım istemez. main'e alma anında tek kontrol: dal sürümü canlıdakinden büyük (canlı v131-546).
+14. "muadili yok" ile "bulunamadı" ayrımı: 'yok' yalnız ürünün gerçekten yerine geçenin olmadığına dair gerekçe varsa (ör. tek üreticinin özgün karışımı, belirli bir suş ya da tütsü maltı) yazılır. Yalnızca kaynak bulunamadıysa not 'bulunamadi' olur; 'yok' yazılmaz.
+15. Süre (karar 9): P1 her kalem için gerçek süreyi ölçer; parti planı bu ölçümle yeniden hesaplanıp iş listesine yazılır.
