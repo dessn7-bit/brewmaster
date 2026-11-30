@@ -18549,16 +18549,18 @@ const CASELER = [
       const bas = (m, i) => String((m && m.fark) || '').trim().indexOf(i) === 0, kk = m => !!(m && m.kaynak && m.kaynak.url);
       const tum = () => { const L = []; Object.keys(MUADIL).forEach(a => (MUADIL[a] || []).forEach(m => { if (m) L.push([a, m]); })); return L; };
       __REG.ok('BM_ND8 tanımlı, varsayılan KAPALI; suz / uygula / kalemNot / kaynakliMi fonksiyon; _BM_ND8_KALEM nesne', !!B && B.muadil === false && ['suz', 'uygula', 'kalemNot', 'kaynakliMi'].every(f => typeof B[f] === 'function') && !!window._BM_ND8_KALEM && typeof window._BM_ND8_KALEM === 'object');
-      const K0 = tum(), okKap = K0.filter(x => bas(x[1], '✅')), ksz = K0.filter(x => (bas(x[1], '✅') || bas(x[1], '⚠️')) && !kk(x[1])), kyn = K0.filter(x => (bas(x[1], '✅') || bas(x[1], '⚠️')) && kk(x[1])), yanlis = K0.filter(x => bas(x[1], '❌'));
+      const DIS = ['cacl2', 'caco3', 'caso4', 'mgso4', 'nacl', 'nahco3', 'laktik'], K0 = tum(), okKap = K0.filter(x => bas(x[1], '✅')), ksz = K0.filter(x => (bas(x[1], '✅') || bas(x[1], '⚠️')) && !kk(x[1]) && DIS.indexOf(x[0]) < 0), suTuzu0 = JSON.stringify(DIS.map(a => MUADIL[a] || null)), kyn = K0.filter(x => (bas(x[1], '✅') || bas(x[1], '⚠️')) && kk(x[1])), yanlis = K0.filter(x => bas(x[1], '❌'));
       __REG.ok('KAPALI: tüm tabloda ✅ kayıtların hepsi kaynaklı (✅ ' + okKap.length + ')', okKap.length > 0 && okKap.every(x => kk(x[1])), okKap.filter(x => !kk(x[1])).slice(0, 4).map(x => x[0] + '>' + x[1].id).join(' | '));
       const bek = K0.filter(x => kk(x[1]) && / \(kaynak bekliyor\)$/.test(String(x[1].fark || '')));
       __REG.ok('karar 3: kaynağı dolu kayıtta "(kaynak bekliyor)" yok (tüm tablo); wheat → torr_wh ve thracian_wheat → torr_wh kaynaklı ⚠️, metinsiz', bek.length === 0 && ['wheat', 'thracian_wheat'].every(a => { const m = (MUADIL[a] || []).find(z => z.id === 'torr_wh'); return m && kk(m) && bas(m, '⚠️') && !/kaynak bekliyor/.test(m.fark); }), bek.map(x => x[0] + '>' + x[1].id).join(' | '));
       const bul = K0.filter(x => / \(kaynak bulunamadı\)$/.test(String(x[1].fark || '')));
-      __REG.ok('karar 4: ND6 "(kaynak bulunamadı)" kararlı kayıtlar veride duruyor (kapalı = eski), kaynaksız', bul.length > 0 && bul.every(x => !kk(x[1])), String(bul.length));
+      const ALTI = ['bb22a>kveikv', 'bb22b>kveikv', 'bb34>s04', 'bb_belc3>be256', 'bb_philly>la_philly', 'mittelf>hrtau'];
+      __REG.ok('karar 4: ND6 "(kaynak bulunamadı)" kararlı kayıtlar tam 6 (' + ALTI.join(', ') + '), veride duruyor (kapalı = eski), kaynaksız', bul.length === 6 && JSON.stringify(bul.map(x => x[0] + '>' + x[1].id).sort()) === JSON.stringify(ALTI.slice().sort()) && bul.every(x => !kk(x[1])), bul.map(x => x[0] + '>' + x[1].id).join(', '));
       __REG.ok('KAPALI: kalemNot hep null (ekran notu yok)', bul.every(x => B.kalemNot('maya', x[0]) === null && B.kalemNot('hop', x[0]) === null));
       B.muadil = true; B.uygula();
       const K1 = tum();
-      __REG.ok('AÇIK: süzülen kayıt = kapalı tablodaki kaynaksız ✅ / ⚠️ sayısı (' + ksz.length + '); tabloda kaynaksız ✅ / ⚠️ 0', B._suzulen.length === ksz.length && !K1.some(x => (bas(x[1], '✅') || bas(x[1], '⚠️')) && !kk(x[1])), B._suzulen.length + ' / ' + ksz.length);
+      __REG.ok('AÇIK: süzülen kayıt = kapalı tablodaki kaynaksız ✅ / ⚠️ sayısı, su tuzu anahtarları hariç (' + ksz.length + '); tabloda (su tuzu dışında) kaynaksız ✅ / ⚠️ 0', B._suzulen.length === ksz.length && !K1.some(x => DIS.indexOf(x[0]) < 0 && (bas(x[1], '✅') || bas(x[1], '⚠️')) && !kk(x[1])), B._suzulen.length + ' / ' + ksz.length);
+      __REG.ok('karar 5: su tuzu / asit anahtarlarının (' + DIS.join(', ') + ') kayıtları AÇIKKEN de birebir (süzgeç dokunmaz)', JSON.stringify(DIS.map(a => MUADIL[a] || null)) === suTuzu0 && DIS.every(a => Array.isArray(MUADIL[a]) && MUADIL[a].length > 0));
       __REG.ok('AÇIK: kaynaklı ✅ / ⚠️ kayıtların hepsi (' + kyn.length + ') ve ❌ kayıtlar (' + yanlis.length + ') tabloda kalır; ✅ kayıtta kaynak boş 0', kyn.every(x => (MUADIL[x[0]] || []).some(m => m.id === x[1].id && m.fark === x[1].fark && kk(m))) && yanlis.every(x => (MUADIL[x[0]] || []).some(m => m.id === x[1].id && bas(m, '❌'))) && K1.filter(x => bas(x[1], '✅')).every(x => kk(x[1])));
       __REG.ok('AÇIK: "(kaynak bulunamadı)" kayıtları tabloda yok; kaynaklı yolu kalmayan kalemleri "bulunamadi" notu alır', bul.every(x => !(MUADIL[x[0]] || []).some(m => m.id === x[1].id)) && bul.every(x => { const t = ['maya', 'hop', 'malt', 'katki'].find(t => KAT[t].some(k => k.id === x[0])), n = B.kalemNot(t, x[0]), yol = (MUADIL[x[0]] || []).some(m => bas(m, '✅') || bas(m, '⚠️')); return yol ? n === null : (n && n.durum === 'bulunamadi' && !!n.gerekce); }));
       // _BM_ND8_KALEM şeması (partiler dolduracak): anahtar tip:id katalogda · durum yok | bulunamadi · gerekçe dolu · kaynak url https + alıntı ≤ 15 sözcük · 'yok' kalemin kaynaklı yolu olamaz
@@ -18684,6 +18686,8 @@ const CASELER = [
       // "muadili yok" metni (sentetik kalem notu) + "bulunamadi" metni
       KN['malt:' + ec.a] = { durum: 'yok', gerekce: 'ND8 sentetik test', kaynak: [{ url: 'https://ornek.invalid/nd8-yok', alinti: 'sentetik alıntı' }] };
       const h2 = panel();
+      { const pY = window._bmStokUyarla(ec.e.kaynak, ec.e.stil, ec.e.idx), zY = pY.satirlar.find(s => s.orijId === ec.a), aY = window._bmIkameAday({ tip: 'malt', id: ec.a, gerek: 1, birim: 'kg' });
+        __REG.ok('AÇIK + "muadili yok": motor yalnız aynen bırakır (stoktaki aday derece 2–5 önerilmez), satır alınacak', aY.every(a => a.derece === 1) && !!zY && !!zY.alinacak && !zY.secilen, JSON.stringify(aY.map(a => a.derece)) + ' ' + (zY && zY.alinacak)); }
       __REG.ok('AÇIK + "muadili yok" notu: "Bunun yerine geçen bir ürün bulunamadı — alınması gerekir" + gerekçe + 🔗 kaynak', h2.indexOf('Bunun yerine geçen bir ürün bulunamadı — alınması gerekir') >= 0 && h2.indexOf('ND8 sentetik test') >= 0 && h2.indexOf('https://ornek.invalid/nd8-yok') >= 0);
       KN['malt:' + ec.a] = { durum: 'bulunamadi', gerekce: 'ND8 sentetik test 2' }; const h3 = panel();
       __REG.ok('AÇIK + "bulunamadi" notu: "Kaynaklı muadil bulunamadı" metni', h3.indexOf('Kaynaklı muadil bulunamadı') >= 0 && h3.indexOf('ND8 sentetik test 2') >= 0);
@@ -18694,7 +18698,7 @@ const CASELER = [
     })
   },
   {
-    kod: 'ND8-KAPALI', ad: 'ND8 BAYRAK KAPALI = v131-546 (madde 5): varsayılan kapalı; aç-kapa sonrası MUADIL tablosu, ND6 sayacı ve fixture stoklu 239 iskelet planının seçilen adayları birebir aynı; kapalıyken hiçbir adayda sayısal alan yok, kalemNot null',
+    kod: 'ND8-KAPALI', ad: 'ND8 BAYRAK KAPALI = ESKİ (madde 5; v131-546 ile kıyas ND3 / ND6 / UYG / ISK gruplarında): varsayılan kapalı; aç-kapa sonrası MUADIL tablosu, ND6 sayacı ve fixture stoklu 239 iskelet planının seçilen adayları birebir aynı; kapalıyken hiçbir adayda sayısal alan yok, kalemNot null',
     calistir: (page) => page.evaluate(() => {
       const B = window.BM_ND8, st = Object.keys(BJCP).filter(s => window._bmIskeletVar(s));
       const tablo = () => JSON.stringify(Object.keys(MUADIL).sort().map(a => [a, MUADIL[a]]));
@@ -18707,6 +18711,7 @@ const CASELER = [
       __REG.ok('aç-kapa sonrası MUADIL tablosu birebir (' + Object.keys(MUADIL).length + ' anahtar) ve ND6 sayacı aynı', t0 === t1 && s0 === s1);
       __REG.ok('aç-kapa sonrası 239 iskelet planının seçimleri birebir (kapalı)', p0 === p2);
       __REG.ok('kapalıyken hiçbir adayda sayısal alan yok', y0 && sayisalYok());
+      { const KT = { malt: MALTLAR, hop: HOPLAR, maya: MAYALAR, katki: KATKILAR }; __REG.ok('kapalıyken kalemNot her katalog kaleminde null', Object.keys(KT).every(t => KT[t].every(k => B.kalemNot(t, k.id) === null))); }
       __REG.ok('açıkken plan farklı olabilir (kaynaksız kayıt kullanılmaz) — bilgi: değişen plan ' + JSON.parse(p0).filter((x, i) => JSON.stringify(x) !== JSON.stringify(JSON.parse(p1)[i])).length + '/' + st.length, true);
       return __REG.al();
     })

@@ -12884,9 +12884,10 @@ window.BM_ND8 = window.BM_ND8 || { muadil:false };
 window._BM_ND8_KALEM = {};
 BM_ND8.kaynakliMi = function(mu){ return !!(mu && mu.kaynak && mu.kaynak.url); };
 BM_ND8._suzulen = [];
+BM_ND8.KAPSAM_DISI = ['cacl2', 'caco3', 'caso4', 'mgso4', 'nacl', 'nahco3', 'laktik']; // karar 5: su tuzu / asit anahtarları katalog kalemi değil, ND8 kapsamı dışı → süzgeç dokunmaz
 BM_ND8.suz = function(){
   BM_ND8._suzulen = []; if(!BM_ND8.muadil) return 0;
-  Object.keys(MUADIL).forEach(function(a){ var L = MUADIL[a]; if(!Array.isArray(L)) return;
+  Object.keys(MUADIL).forEach(function(a){ var L = MUADIL[a]; if(!Array.isArray(L) || BM_ND8.KAPSAM_DISI.indexOf(a) >= 0) return;
     var kal = L.filter(function(m){ var f = String((m && m.fark) || '').trim(); if(m && (f.indexOf('✅') === 0 || f.indexOf('⚠️') === 0) && !BM_ND8.kaynakliMi(m)){ BM_ND8._suzulen.push([a, m]); return false; } return true; });
     if(kal.length !== L.length){ if(kal.length) MUADIL[a] = kal; else delete MUADIL[a]; } });
   return BM_ND8._suzulen.length;
@@ -30680,7 +30681,7 @@ window._brTamHTML = function(){
       var bl = !guclu ? window._bmBilesikMalt(sat.id, sat.gerek, gor) : null;
       if(bl){ out.push(bl); }
     }
-    if(window.BM_ND8 && window.BM_ND8.muadil){ var tN8 = kayit(sat.tip, sat.id); out.forEach(function(a){ if(a.derece === 2 || a.derece === 3){ var sN8 = window._bmNd8Sayisal(sat.tip, tN8, kayit(sat.tip, a.id)); if(sN8) a.sayisal = sN8; } }); } // SPRINT ND8 (4)
+    if(window.BM_ND8 && window.BM_ND8.muadil){ var n8k = window.BM_ND8.kalemNot(sat.tip, sat.id); if(n8k && n8k.durum === 'yok') out = out.filter(function(a){ return a.derece === 1; }); /* muadili yok — alınmalı */ var tN8 = kayit(sat.tip, sat.id); out.forEach(function(a){ if(a.derece === 2 || a.derece === 3){ var sN8 = window._bmNd8Sayisal(sat.tip, tN8, kayit(sat.tip, a.id)); if(sN8) a.sayisal = sN8; } }); } // SPRINT ND8 (4)
     return out;
   };
   // UYG2: varsayılan seçim — liste derece sırasında kalır; ancak yalnız ZAYIF özellik benzeri (renk farkı > %25) varsa ve bileşik
