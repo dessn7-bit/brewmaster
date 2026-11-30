@@ -39,7 +39,11 @@ const SU_TUZU = ['cacl2', 'caco3', 'caso4', 'mgso4', 'nacl', 'nahco3', 'laktik']
 // Karar 9 / 15 — ND8 P1 ÖLÇÜMÜ (2026-11-30): 19 kalem, 4 paralel alt ajan; ajan süreleri 672 / 1245 / 499 / 799 sn (toplam 3215 sn = 53,6 dk, kalem başına ≈ 2,8 dk;
 //   araştırma duvar saati 21 dk). P1'in eski tahmini 325 dk işti → gerçek ≈ 0,165 katı. Yeni varsayım: kayıt 1 dk · yeni yol 2 dk · sınıf 1 dk (sınıf ölçülmedi, aynı oranla).
 //   Birleştirme (derleme + test + bağımsız doğrulama + commit) ölçülen P1 değeriyle 45 dk; 15 dk pay. P2'nin gerçek süresiyle yeniden bakılır.
-const SURE = { kayitDk: 1, yeniYolDk: 2, sinifDk: 1, ajan: 4, birlesDk: 45, payDk: 15, partiDk: 120, olcum: 'P1 2026-11-30' };
+// ND8 P2 ÖLÇÜMÜ (2026-11-30): 58 kalem, 6 paralel alt ajan; ajan süreleri 1331 / 1848 / 1108 / 655 / 891 / 1247 sn (toplam 7080 sn = 118 dk, kalem başına ≈ 2,0 dk;
+//   araştırma duvar saati ≈ 31 dk). P2 planı (kayıt 1 · yol 2) 195 dk iş öngörmüştü → gerçek ≈ 0,6 katı; P1 aynı varsayımla ≈ 1,1 katıydı.
+//   P1 + P2 birlikte: kayıt 0,7 dk · yeni yol 1,4 dk (P2 için ≈ 136 dk öngörür, gerçek 118; P1 için ≈ 47, gerçek 54). Sınıf 0,7 dk (ölçülmedi, aynı oranla).
+//   Ajan sayısı 6 (P2 gibi); birleştirme 45 dk (P1 ölçümü ≈ 34 dk + P2 daha büyük parti); 15 dk pay.
+const SURE = { kayitDk: 0.7, yeniYolDk: 1.4, sinifDk: 0.7, ajan: 6, birlesDk: 45, payDk: 15, partiDk: 120, olcum: 'P1 + P2 2026-11-30' };
 const PARTI_IS_DK = (SURE.partiDk - SURE.birlesDk - SURE.payDk) * SURE.ajan; // bir partiye sığan tek iş parçacığı dakikası (15 dk tahmin payı bırakılır)
 
 function fixtureYukle() {
@@ -193,7 +197,7 @@ function isListesi(T) {
     else { const yol = k.durum === 'ok' || k.durum === 'uyari' || k.durum === 'yok_isaret' || k.not8 === 'bulunamadi'; // parti kararıyla 'bulunamadi' notu yazılan kalemde yeni yol aranmaz (karar 2: bitmiş iş yeniden işlenmez)
       dk = kb.length * SURE.kayitDk + (yol ? 0 : SURE.yeniYolDk);
       is = kb.length && !yol ? 'yeniden_dogrula+yol_kur' : kb.length ? 'yeniden_dogrula' : !yol ? 'yol_kur' : 'yok'; }
-    const o = { grup: k.grup, kimlik: k.id, ad: k.ad, oncelik: k.ornek + k.isk, ornek: k.ornek, isk: k.isk, yerel: k.yerel, durum: k.durum, is, tahminDk: dk };
+    const o = { grup: k.grup, kimlik: k.id, ad: k.ad, oncelik: k.ornek + k.isk, ornek: k.ornek, isk: k.isk, yerel: k.yerel, durum: k.durum, is, tahminDk: Math.round(dk * 10) / 10 };
     if (k.nd7k) o.nd7k = true; if (k.yerelUretici) o.yerelUretici = true; if (k.bulunamadi) o.bulunamadi = true; if (k.not8) o.not8 = k.not8; if (k.grup === 'sinif') { o.sinifTip = k.sinifTip; o.uye = k.uye; }
     else o.kayit = { okKaynakli: k.sayac.okK, uyariKaynakli: k.sayac.uyK, kaynakBekleyen: kb.length, yanlis: k.sayac.yanlis };
     return o;
@@ -211,7 +215,7 @@ function isListesi(T) {
     if (!cur || cur.yerel !== k.yerel || cur.isDk + k.tahminDk > PARTI_IS_DK) yeni(k.yerel);
     cur.kalem++; cur.kayit += k.kayit ? k.kayit.kaynakBekleyen : 0; cur.isDk += k.tahminDk; cur.kalemler.push(k.grup + ':' + k.kimlik); k.parti = cur.no;
   });
-  partiler.forEach(p => { p.tahminSa = Math.round(((p.isDk / SURE.ajan) + SURE.birlesDk) / 60 * 10) / 10; });
+  partiler.forEach(p => { p.isDk = Math.round(p.isDk * 10) / 10; p.tahminSa = Math.round(((p.isDk / SURE.ajan) + SURE.birlesDk) / 60 * 10) / 10; });
   const px = {}; birim.forEach(k => { px[k.grup === 'kayit_grubu' ? 'kayit:' + k.kimlik : k.grup + ':' + k.kimlik] = k; });
   const kayitlar = T.kayitlar.map(r => {
     const q = kx[r.sahip] || {}, h = kx[(r.hedefTip || '') + ':' + r.hedef] || {};
