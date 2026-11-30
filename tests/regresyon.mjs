@@ -18788,8 +18788,17 @@ const CASELER = [
       ks.forEach(c => { const [a, b] = c.split('>'), y = Y[c], ta = tipler(a), tb = tipler(b);
         if (!ta.length || !tb.length || !ta.some(t => tb.indexOf(t) >= 0)) hata.push(c + ' tür'); if (!/^(ok|uyari|yanlis|sil)$/.test(y.k)) hata.push(c + ' k'); if (!y.parti) hata.push(c + ' parti');
         if (y.k !== 'sil') { [y.kaynak, y.kaynak2].filter(Boolean).concat([y.kaynak]).forEach(k => { if (!k || !/^https:\/\//.test(k.url || '') || !String(k.alinti || '').trim() || String(k.alinti).trim().split(/\s+/).length > 15) hata.push(c + ' kaynak'); });
-          if (String(y.fark || '').trim().indexOf(IS[y.k]) !== 0 || !/\d/.test(y.fark)) hata.push(c + ' fark'); if (/satıcı beyanı/i.test(y.fark) && y.k === 'ok') hata.push(c + ' beyan✅'); } });
+          if (String(y.fark || '').trim().indexOf(IS[y.k]) !== 0 || !/\d/.test(y.fark)) hata.push(c + ' fark'); if (/satıcı beyanı/i.test(y.fark) && y.k === 'ok') hata.push(c + ' beyan✅'); (y.kaynaklar || []).forEach(k => { if (!/^https:\/\//.test(k.url || '') || String(k.alinti || '').trim().split(/\s+/).length > 15) hata.push(c + ' kaynaklar'); }); } });
       __REG.ok('şema: ' + ks.length + ' parti kaydı, kurala aykırı 0', hata.length === 0, hata.slice(0, 6).join(' | '));
+      // GERÇEK parti kayıtları motorda (bayrak AÇIK): hedef stoktayken ✅ → derece 2, ⚠️ → derece 3 (kaynak = parti kaydının kaynağı); ❌ / sil → derece ≤ 3 aday yok · kalem notları kalemNot'tan aynen
+      { const yedek = JSON.stringify(STOK), GR = { malt: 'Malt', hop: 'Hop', maya: 'Maya' }, KN = window._BM_ND8_KALEM, H2 = []; let n2 = 0; B.muadil = true; B.uygula();
+        ks.forEach(c => { const [a, b] = c.split('>'), y = Y[c], t = ['malt', 'hop', 'maya'].find(t => KAT[t].some(k => k.id === a) && KAT[t].some(k => k.id === b)); if (!t) return; n2++;
+          STOK.length = 0; STOK.push({ id: 'n8g', ad: KAT[t].find(k => k.id === b).ad, refId: b, g: GR[t], miktar: 500, birim: t === 'malt' ? 'kg' : t === 'maya' ? 'paket' : 'g' });
+          const z = window._bmIkameAday({ tip: t, id: a, gerek: 1, birim: t === 'malt' ? 'kg' : t === 'maya' ? 'pk' : 'g', rol: 'aci' }).find(q => q.id === b);
+          const ok = y.k === 'ok' ? (z && z.derece === 2 && z.kaynak && z.kaynak.url === y.kaynak.url) : y.k === 'uyari' ? (z && z.derece === 3 && z.kaynak && z.kaynak.url === y.kaynak.url) : !(z && z.derece <= 3); if (!ok) H2.push(c + ':' + y.k + '→' + (z ? z.derece : '-')); });
+        const nN = Object.keys(KN).filter(a => { const p = a.split(':'), q = B.kalemNot(p[0], p[1]); return !q || q.durum !== KN[a].durum; });
+        __REG.ok('AÇIK: ' + n2 + ' gerçek parti kaydı motorda beklenen derecede ve kaynağıyla; ' + Object.keys(KN).length + ' kalem notu kalemNot ile aynen', H2.length === 0 && nN.length === 0, H2.concat(nN).slice(0, 6).join(' | '));
+        B.muadil = false; B.uygula(); STOK.length = 0; JSON.parse(yedek).forEach(x => STOK.push(x)); }
       const tum = () => JSON.stringify(Object.keys(MUADIL).sort().map(a => [a, MUADIL[a]]));
       const t0 = tum();
       // sentetik: var olan kaynaksız kaydı sil · başka birini kaynaklı ⚠️ yap · yeni çift ekle

@@ -9,7 +9,7 @@ const KOK = path.resolve(__dirname, '..'), F = path.join(KOK, 'Brewmaster_v2_79_
 const dosyalar = fs.readdirSync(D).filter(f => /^P\d+\.json$/.test(f)).sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
 const M = {}, K = {};
 dosyalar.forEach(f => { const P = JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'));
-  Object.keys(P.kayit || {}).forEach(c => { const y = P.kayit[c], r = { k: y.k, parti: y.parti || P.parti }; if (y.k !== 'sil') { r.fark = y.fark; r.detay = y.detay || ''; r.kaynak = y.kaynak; if (y.kaynak2) r.kaynak2 = y.kaynak2; } M[c] = r; });
+  Object.keys(P.kayit || {}).forEach(c => { const y = P.kayit[c], r = { k: y.k, parti: y.parti || P.parti }; if (y.k !== 'sil') { r.fark = y.fark; r.detay = y.detay || ''; r.kaynak = y.kaynak; if (y.kaynak2) r.kaynak2 = y.kaynak2; if (Array.isArray(y.kaynaklar) && y.kaynaklar.length > 2) r.kaynaklar = y.kaynaklar; } M[c] = r; });
   Object.keys(P.kalem || {}).forEach(a => { const n = P.kalem[a]; K[a] = { durum: n.durum, gerekce: n.gerekce, kaynak: n.kaynak || [], parti: n.parti || P.parti }; }); });
 const satir = '/*ND8_PARTI_BAS*/window._BM_ND8_KALEM = ' + JSON.stringify(K) + '; window._BM_ND8_MUADIL = ' + JSON.stringify(M) + ';/*ND8_PARTI_SON*/';
 let s = fs.readFileSync(F, 'utf8');

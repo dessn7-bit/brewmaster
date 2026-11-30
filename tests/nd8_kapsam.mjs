@@ -75,7 +75,7 @@ function olcTemiz(SU_TUZU) {
   const idTip = {}; Object.keys(KAT).forEach(t => KAT[t].forEach(k => { if (k && k.id) (idTip[k.id] = idTip[k.id] || []).push(t); }));
   const var_ = (t, id) => KAT[t].some(k => k && k.id === id);
   // SPRINT ND8-2 (karar 8): kalem notu window._BM_ND8_KALEM['tip:id'] = { durum:'yok' | 'bulunamadi', gerekce, kaynak } — 'yok' = muadili yok (yol sayılır)
-  const KN = window._BM_ND8_KALEM || {}, yokIsaret = (t, id) => !!(KN[t + ':' + id] && KN[t + ':' + id].durum === 'yok');
+  const KN = (window.BM_ND8 && (window.BM_ND8.muadil || window.__nd8Liste)) ? (window._BM_ND8_KALEM || {}) : {}, /* kalem notu uygulamada yalnız bayrak açıkken etkili → kapalı ölçümde okunmaz (iş listesi üretiminde okunur) */ yokIsaret = (t, id) => !!(KN[t + ':' + id] && KN[t + ':' + id].durum === 'yok');
   // karar 4: ND6 "(kaynak bulunamadı)" kararlı kaydı olan kalem (bayrak açıkken bu kayıtlar süzülür → BM_ND8._suzulen'den de okunur)
   const bulunamadiKayit = {}; Object.keys(MUADIL).forEach(id => (MUADIL[id] || []).forEach(m => { if (m && / \(kaynak bulunamadı\)$/.test(String(m.fark || ''))) bulunamadiKayit[id] = 1; }));
   ((window.BM_ND8 && window.BM_ND8._suzulen) || []).forEach(x => { if (/ \(kaynak bulunamadı\)$/.test(String(x[1].fark || ''))) bulunamadiKayit[x[0]] = 1; });
@@ -243,7 +243,7 @@ async function main() {
   try {
     const nd8Kur = b => { if (b && window.BM_ND8) { window.BM_ND8.muadil = b === 'acik'; window.BM_ND8.uygula(); } };
     const p1 = await sayfa(browser, null); await p1.evaluate(nd8Kur, ND8);
-    if (LISTE) await p1.evaluate(() => { if (window.BM_ND8 && window.BM_ND8.yama) window.BM_ND8.yama(); }); // iş listesi: parti kayıtları (_BM_ND8_MUADIL) VERİ düzeyinde uygulanır, süzgeç yok — kalan iş = hâlâ kaynaksız kayıtlar
+    if (LISTE) await p1.evaluate(() => { window.__nd8Liste = true; if (window.BM_ND8 && window.BM_ND8.yama) window.BM_ND8.yama(); }); // iş listesi: parti kayıtları (_BM_ND8_MUADIL) VERİ düzeyinde uygulanır, süzgeç yok — kalan iş = hâlâ kaynaksız kayıtlar
     const T = await p1.evaluate(olcTemiz, SU_TUZU); await p1.close();
     let S = null;
     if (!STOKSUZ) { const seed = fixtureYukle(); if (seed) { const p2 = await sayfa(browser, seed); await p2.evaluate(nd8Kur, ND8); S = await p2.evaluate(olcStok); await p2.close(); } }
