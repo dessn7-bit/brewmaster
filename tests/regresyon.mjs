@@ -18672,7 +18672,7 @@ const CASELER = [
     calistir: (page) => page.evaluate(() => {
       const B = window.BM_ND8, KN = window._BM_ND8_KALEM, yedek = JSON.stringify(STOK), H = window._bmOrnekHepsi();
       // kaynaklı ⚠️ / ✅ malt çifti (a → b) ve grist'inde a olan bir örnek
-      let ec = null; for (const a of Object.keys(MUADIL)) { if (!MALTLAR.some(m => m.id === a)) continue; const m = (MUADIL[a] || []).find(z => z && z.kaynak && z.kaynak.url && MALTLAR.some(x => x.id === z.id) && /^(✅|⚠️)/.test(String(z.fark).trim()));
+      let ec = null; for (const a of Object.keys(MUADIL)) { if (!MALTLAR.some(m => m.id === a)) continue; const m = (MUADIL[a] || []).find(z => z && z.kaynak && z.kaynak.url && MALTLAR.some(x => x.id === z.id) && /^(✅|⚠️)/.test(String(z.fark).trim()) && !(window._BM_ND8_MUADIL || {})[a + '>' + z.id]); /* P4: parti kaydının ezdiği çift ön koşul olamaz (açıkken derece parti kararından gelir; ND8-YAMA sınar) */
         if (!m) continue; const e = H.find(x => { const r = window._bmOrnekKuru(x.kaynak, x.stil, x.idx); return r && r.g.some(k => k.id === a) && window._bmOrnekMalzemeliMi(x.kaynak, x.stil, x.idx); }); if (e) { ec = { a, m, e }; break; } }
       __REG.ok('ön koşul: kaynaklı malt muadil çifti + o malt grist\'inde olan kurulabilir örnek', !!ec, ec ? ec.a + '>' + ec.m.id + ' ' + ec.e.stil : '-');
       if (!ec) return __REG.al();

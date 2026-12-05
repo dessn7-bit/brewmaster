@@ -7,7 +7,8 @@
   "bb_belc / bb_belc_neipa33 ↔ be256 (4 kayıt): ajanın sonradan koyduğu zayıflama eşiğiyle ❌ → ⚠️",
   "la_cbc1>bb_sarap: ajanın VARSAYIMINA dayanan ❌ yazılmadı",
   "bohem_choc ↔ best_choc / chateau_choc / crf2_kabuklu ⚠️: bohem_choc değeri yalnız satıcı (BiraBurada) sayfasında, üretici belirsiz → en çok ⚠️ (P1 viking_xpa emsali); fark metnindeki VARSAYIM meta cümleleri çıkarıldı",
-  "bb_new_lager ↔ mj_m54: ⚠️ → ❌ (farklı tür: S. pastorianus hibriti ↔ S. cerevisiae; ajanın hibrit istisnası kaynaksızdı — doğrulayıcı bulgusu)"
+  "bb_new_lager ↔ mj_m54: ⚠️ → ❌ (farklı tür: S. pastorianus hibriti ↔ S. cerevisiae; ajanın hibrit istisnası kaynaksızdı — doğrulayıcı bulgusu)",
+  "Karar 22 (2026-12-05, P3+P4 0. adımı): bb_belc / bb_belc_neipa33 ↔ be256 (4 kayıt) ⚠️ → ❌ (zayıflama orta farkı 14 puan); diğer 39 maya kaydında orta fark < 10 puan ve açık POF+ ↔ POF− çelişkisi yok (bb_abbaye ↔ be256 zaten ❌)."
  ],
  "kayit": {
   "best_acid>acid": {
@@ -5023,9 +5024,9 @@
    "gerekce": "BB ürün sayfası bulunamadı → kayıt kaldırılır"
   },
   "bb_belc>be256": {
-   "k": "uyari",
+   "k": "yanlis",
    "parti": "P2",
-   "fark": "⚠️ zayıflama %68–72 ↔ %82–86 (≈14 puan; OG 1.060'ta FG ≈1.017–1.019 ↔ ≈1.008–1.011), sıcaklık 15–20 °C ↔ 18–26 °C, ester orta ↔ yüksek. BB sayfasında BE-256 ile aynılık beyanı YOK (satıcı beyanı bile yok); katalogdaki '(=BE-256)' sayfayla desteklenmiyor — farklı suş, aynı stil (TALIMAT maya ❌ örneği tür / fenol farkı; zayıflama için sayısal eşik yok); fenol belirtilmemiş (BB sayfası) ↔ POF− (Fermentis: '–'); flokülasyon orta (BB çökelme: Orta) ↔ hızlı (Fermentis sedimentation time: Fast)",
+   "fark": "❌ davranış belirgin farklı (karar 22): zayıflama orta değerleri %70 ↔ %84, fark 14 puan (≥ 10). zayıflama %68–72 ↔ %82–86 (≈14 puan; OG 1.060'ta FG ≈1.017–1.019 ↔ ≈1.008–1.011), sıcaklık 15–20 °C ↔ 18–26 °C, ester orta ↔ yüksek. BB sayfasında BE-256 ile aynılık beyanı YOK (satıcı beyanı bile yok); katalogdaki '(=BE-256)' sayfayla desteklenmiyor; fenol belirtilmemiş (BB sayfası) ↔ POF− (Fermentis: '–'); flokülasyon orta (BB çökelme: Orta) ↔ hızlı (Fermentis sedimentation time: Fast)",
    "detay": "zayıflama, sıcaklık, ester — BB 'Maya Belçika Tipi' sayfası ↔ Fermentis SafAle BE-256 sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-belcika-tipi",
@@ -5063,12 +5064,17 @@
     "alinti": "Apparent attenuation 82-86%"
    },
    "anaAjanKarari": "❌ → ⚠️: ajanın zayıflama eşiği verilere bakıldıktan sonra kondu",
-   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi",
+   "karar22": {
+    "eski": "uyari",
+    "tarih": "2026-12-05",
+    "not": "karar 22 geriye dönük: zayıflama orta farkı 14 puan ≥ 10 → ❌"
+   }
   },
   "be256>bb_belc": {
-   "k": "uyari",
+   "k": "yanlis",
    "parti": "P2",
-   "fark": "⚠️ zayıflama %82–86 ↔ %68–72 (≈14 puan; BB ile bira belirgin tatlı/ağır kalır), sıcaklık 18–26 °C ↔ 15–20 °C, ester yüksek ↔ orta; aynı suş beyanı yok — farklı suş, aynı stil (TALIMAT maya ❌ örneği tür / fenol farkı; zayıflama için sayısal eşik yok); fenol POF− (Fermentis: '–') ↔ belirtilmemiş (BB sayfası); flokülasyon hızlı (Fermentis sedimentation time: Fast) ↔ orta (BB çökelme: Orta)",
+   "fark": "❌ davranış belirgin farklı (karar 22): zayıflama orta değerleri %70 ↔ %84, fark 14 puan (≥ 10). zayıflama %82–86 ↔ %68–72 (≈14 puan; BB ile bira belirgin tatlı/ağır kalır), sıcaklık 18–26 °C ↔ 15–20 °C, ester yüksek ↔ orta; aynı suş beyanı yok; fenol POF− (Fermentis: '–') ↔ belirtilmemiş (BB sayfası); flokülasyon hızlı (Fermentis sedimentation time: Fast) ↔ orta (BB çökelme: Orta)",
    "detay": "zayıflama, sıcaklık, ester — Fermentis BE-256 sayfası ↔ BB 'Maya Belçika Tipi' sayfası",
    "kaynak": {
     "url": "https://fermentis.com/en/product/safale-be-256/",
@@ -5102,7 +5108,12 @@
     "alinti": "Şıra Kullanımı : %68-72"
    },
    "anaAjanKarari": "❌ → ⚠️: ajanın zayıflama eşiği verilere bakıldıktan sonra kondu",
-   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi",
+   "karar22": {
+    "eski": "uyari",
+    "tarih": "2026-12-05",
+    "not": "karar 22 geriye dönük: zayıflama orta farkı 14 puan ≥ 10 → ❌"
+   }
   },
   "bb_belc>t58": {
    "k": "uyari",
@@ -5215,9 +5226,9 @@
    "gerekce": "BB ürün sayfası bulunamadı → kayıt kaldırılır"
   },
   "bb_belc_neipa33>be256": {
-   "k": "uyari",
+   "k": "yanlis",
    "parti": "P2",
-   "fark": "⚠️ zayıflama %68–72 ↔ %82–86 (≈14 puan), sıcaklık 15–20 °C ↔ 18–26 °C, ester orta ↔ yüksek — farklı suş, aynı stil (TALIMAT maya ❌ örneği tür / fenol farkı; zayıflama için sayısal eşik yok); fenol belirtilmemiş (BB sayfası) ↔ POF− (Fermentis: '–'); flokülasyon orta (BB çökelme: Orta) ↔ hızlı (Fermentis sedimentation time: Fast)",
+   "fark": "❌ davranış belirgin farklı (karar 22): zayıflama orta değerleri %70 ↔ %84, fark 14 puan (≥ 10). zayıflama %68–72 ↔ %82–86 (≈14 puan), sıcaklık 15–20 °C ↔ 18–26 °C, ester orta ↔ yüksek; fenol belirtilmemiş (BB sayfası) ↔ POF− (Fermentis: '–'); flokülasyon orta (BB çökelme: Orta) ↔ hızlı (Fermentis sedimentation time: Fast)",
    "detay": "zayıflama, sıcaklık, ester — BB 'Maya Belçika - NEIPA No33' sayfası ↔ Fermentis SafAle BE-256 sayfası",
    "kaynak": {
     "url": "https://www.biraburada.com/urun/maya-belcika-neipa-no33",
@@ -5251,12 +5262,17 @@
     "alinti": "Apparent attenuation 82-86%"
    },
    "anaAjanKarari": "❌ → ⚠️: ajanın zayıflama eşiği verilere bakıldıktan sonra kondu",
-   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi",
+   "karar22": {
+    "eski": "uyari",
+    "tarih": "2026-12-05",
+    "not": "karar 22 geriye dönük: zayıflama orta farkı 14 puan ≥ 10 → ❌"
+   }
   },
   "be256>bb_belc_neipa33": {
-   "k": "uyari",
+   "k": "yanlis",
    "parti": "P2",
-   "fark": "⚠️ zayıflama %82–86 ↔ %68–72 (≈14 puan), sıcaklık 18–26 °C ↔ 15–20 °C, ester yüksek ↔ orta — farklı suş, aynı stil (TALIMAT maya ❌ örneği tür / fenol farkı; zayıflama için sayısal eşik yok); fenol POF− (Fermentis: '–') ↔ belirtilmemiş (BB sayfası); flokülasyon hızlı (Fermentis sedimentation time: Fast) ↔ orta (BB çökelme: Orta)",
+   "fark": "❌ davranış belirgin farklı (karar 22): zayıflama orta değerleri %70 ↔ %84, fark 14 puan (≥ 10). zayıflama %82–86 ↔ %68–72 (≈14 puan), sıcaklık 18–26 °C ↔ 15–20 °C, ester yüksek ↔ orta; fenol POF− (Fermentis: '–') ↔ belirtilmemiş (BB sayfası); flokülasyon hızlı (Fermentis sedimentation time: Fast) ↔ orta (BB çökelme: Orta)",
    "detay": "zayıflama, sıcaklık, ester — Fermentis BE-256 sayfası ↔ BB No33 sayfası",
    "kaynak": {
     "url": "https://fermentis.com/en/product/safale-be-256/",
@@ -5290,7 +5306,12 @@
     "alinti": "Şıra Kullanımı : %68-72"
    },
    "anaAjanKarari": "❌ → ⚠️: ajanın zayıflama eşiği verilere bakıldıktan sonra kondu",
-   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi",
+   "karar22": {
+    "eski": "uyari",
+    "tarih": "2026-12-05",
+    "not": "karar 22 geriye dönük: zayıflama orta farkı 14 puan ≥ 10 → ❌"
+   }
   },
   "bb_belc_neipa33>wy3787": {
    "k": "uyari",
@@ -6255,6 +6276,11 @@
    "kaynak2": {
     "url": "https://wyeastlab.com/product/belgian-high-gravity/",
     "alinti": "This Abbey strain produces a nice balance of complex fruity esters and phenolics"
+   },
+   "karar23": {
+    "tarih": "2026-12-05",
+    "sonuc": "uyari KALIR",
+    "gerekce": "BiraBurada Tripel sayfasında fenol belirtilmemiş (yalnız Wyeast 3787 POF+) → fenol ölçüt değil; zayıflama orta değerleri %84 ↔ %76, fark 8 puan < 10 → ⚠️ (P3+P4 ajan E yeniden açtı)."
    }
   },
   "wy3787>bb_tripel": {
@@ -6293,7 +6319,12 @@
     "url": "https://www.biraburada.com/urun/tripel-maya",
     "alinti": "Şıra Kullanımı : %82 - %86"
    },
-   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi"
+   "tamamlama": "P2 madde 3: fenol / flokülasyon eklendi",
+   "karar23": {
+    "tarih": "2026-12-05",
+    "sonuc": "uyari KALIR",
+    "gerekce": "BiraBurada Tripel sayfasında fenol belirtilmemiş (yalnız Wyeast 3787 POF+) → fenol ölçüt değil; zayıflama orta değerleri %84 ↔ %76, fark 8 puan < 10 → ⚠️ (P3+P4 ajan E yeniden açtı)."
+   }
   },
   "bb_weissbier>wb06": {
    "k": "sil",

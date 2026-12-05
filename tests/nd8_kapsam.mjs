@@ -43,7 +43,11 @@ const SU_TUZU = ['cacl2', 'caco3', 'caso4', 'mgso4', 'nacl', 'nahco3', 'laktik']
 //   araştırma duvar saati ≈ 31 dk). P2 planı (kayıt 1 · yol 2) 195 dk iş öngörmüştü → gerçek ≈ 0,6 katı; P1 aynı varsayımla ≈ 0,83 katıydı (plan 65 dk, gerçek 53,6 dk; doğrulayıcı düzeltmesi). Birlikte (54 + 118) / (65 + 195) ≈ 0,66.
 //   P1 + P2 birlikte: kayıt 0,7 dk · yeni yol 1,4 dk (P2 için ≈ 136 dk öngörür, gerçek 118; P1 için ≈ 47, gerçek 54). Sınıf 0,7 dk (ölçülmedi, aynı oranla).
 //   Ajan sayısı 6 (P2 gibi); birleştirme 45 dk (P1 ölçümü ≈ 34 dk + P2 daha büyük parti); 15 dk pay.
-const SURE = { kayitDk: 0.7, yeniYolDk: 1.4, sinifDk: 0.7, ajan: 6, birlesDk: 45, payDk: 15, partiDk: 120, olcum: 'P1 + P2 2026-11-30' };
+// ND8 P3 + P4 ÖLÇÜMÜ (2026-12-05): 204 kalem, 6 paralel alt ajan + 1 hop uzlaştırma ajanı; ajan süreleri 1416 / 1847 / 1747 / 1467 / 1108 / 1224 + 1254 sn
+//   (toplam ≈ 10060 sn = 168 dk; araştırma duvar saati 13:42 → 14:28 ≈ 46 dk). Eski plan (kayıt 0,7 · yol 1,4) P4 için 358 dk iş öngörmüştü → gerçek ≈ 0,47 katı.
+//   Kalem başına süre ÖLÇÜLEMEDİ: ajanlar üretici sayfalarını toplu indirip kalemleri toplu yazdı (bas/bit farkı yazma süresi). Yeni varsayım: kayıt 0,35 · yol 0,7 · sınıf 0,35 dk.
+//   Birleştirme 60 dk (çelişki uzlaştırma + derleme + test + doğrulayıcı; P4'te ölçülen ≈ 60 dk); 15 dk pay.
+const SURE = { kayitDk: 0.35, yeniYolDk: 0.7, sinifDk: 0.35, ajan: 6, birlesDk: 60, payDk: 15, partiDk: 120, olcum: 'P3 + P4 2026-12-05' };
 const PARTI_IS_DK = (SURE.partiDk - SURE.birlesDk - SURE.payDk) * SURE.ajan; // bir partiye sığan tek iş parçacığı dakikası (15 dk tahmin payı bırakılır)
 
 function fixtureYukle() {
@@ -186,6 +190,8 @@ function olcStok() {
 
 // ── iş listesi + parti planı (yalnız temiz sayfa verisinden) ──
 function isListesi(T) {
+  // P3 + P4: parti dosyasındaki sinifDenetim'i olan sınıf kalemi bitmiş iştir (karar 2: yeniden işlenmez)
+  const SINIF_BITTI = new Set(); fs.readdirSync(path.join(__dirname, 'nd8_parti')).filter(f => /^P\d+\.json$/.test(f)).forEach(f => { const P = JSON.parse(fs.readFileSync(path.join(__dirname, 'nd8_parti', f), 'utf8')); Object.keys(P.sinifDenetim || {}).forEach(id => SINIF_BITTI.add(id)); });
   const kx = {}; T.kalemler.forEach(k => { kx[k.grup + ':' + k.id] = k; });
   // her kaynaksız kayıt TEK bir iş birimine bağlanır: anahtarının kalemi (aynı tür önce) · kalemi yoksa (yetim / gizli anahtar) "kayıt grubu" birimi
   const sahip = r => { if (r.kapsam !== 'yetim' && r.kapsam !== 'gizli_kaynak') { if (r.tip && kx[r.tip + ':' + r.kaynak]) return r.tip + ':' + r.kaynak; const t = ['malt', 'hop', 'maya', 'katki'].find(t => kx[t + ':' + r.kaynak]); if (t) return t + ':' + r.kaynak; } return 'kayit:' + r.kaynak; };
@@ -193,7 +199,7 @@ function isListesi(T) {
   const birim = T.kalemler.map(k => {
     const a = k.grup + ':' + k.id, kb = bek[a] || [];
     let dk = 0, is;
-    if (k.grup === 'sinif') { dk = SURE.sinifDk; is = k.uye ? 'uyelik_denetimi' : k.bekliyorSinif ? 'katalog_bekliyor_karar' : 'uyesiz_karar'; }
+    if (k.grup === 'sinif') { dk = SINIF_BITTI.has(k.id) ? 0 : SURE.sinifDk; is =k.uye ? 'uyelik_denetimi' : k.bekliyorSinif ? 'katalog_bekliyor_karar' : 'uyesiz_karar'; }
     else { const yol = k.durum === 'ok' || k.durum === 'uyari' || k.durum === 'yok_isaret' || k.not8 === 'bulunamadi'; // parti kararıyla 'bulunamadi' notu yazılan kalemde yeni yol aranmaz (karar 2: bitmiş iş yeniden işlenmez)
       dk = kb.length * SURE.kayitDk + (yol ? 0 : SURE.yeniYolDk);
       is = kb.length && !yol ? 'yeniden_dogrula+yol_kur' : kb.length ? 'yeniden_dogrula' : !yol ? 'yol_kur' : 'yok'; }
