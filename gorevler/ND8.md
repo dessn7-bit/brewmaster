@@ -202,3 +202,21 @@ Claude doğrulaması (746b9b4): diff yalnız 7 beklenen dosya; anahtar / Firebas
 26. Kimlik soruları (best_aromatic, emmer, bb_weissbier ↔ bb_wheat) katalog bulgusu; ND8 dışında.
 27. BELLEK KAPISI: her test / ölçüm komutu, boş bellek < 2 GB ise çalışmadan çıkış koduyla durur (yazdırıp devam etmek yetmez). Bellek açılmazsa koşmadan commit + rapor.
 28. P3 (hitit_bg'nin 2 kaydı) P4 ile aynı promptta işlenir; parti numaraları kaydırılmaz.
+
+## P3+P4 SONRASI KARARLAR (Claude, 2026-12-05) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması (07a3368): diff yalnız 8 beklenen dosya; anahtar / Firebase / httpbin 0. Doğrulayıcının bellek yüzünden koşamadığı ND8 vakaları bulutta 07a3368'de koşuldu: 10 / 10 → "askıda" kapandı. Kendi kaynak kontrolüm (rastgele 3 P4 kaydı): Crisp Amber "23-32 °L" birebir; BarthHaas Wye Challenger sayfasında "Sage · Banana · Tonka Bean · Artichoke · Earthy" listesi birebir; Hopsteiner Willamette sayfası onay beklediği için açılamadı (askıda, tek kayıt).
+
+29. YEREL ÇEŞİT (vekil) KURALI (ŞÜPHE 1): Yerel ürünün üreticisi kaynakla "X çeşidi" diyorsa, X'in ikame tabloları o ürün için kullanılabilir (çeşit aynı). Sayısal değerler yerel ürünün kendi kaynağından; yoksa fark metninde "yerel ürünün değeri kaynaksız" ve en çok ⚠️. Üretici çeşit kimliğini söylemiyorsa vekil yasak. hitit_bg'nin P1 ve P3 kayıtları P5'te bu kurala göre tekleştirilir (biri ötekine uyar), değişen kayıtlar raporda.
+30. be134 > wy3711 ❌ ile ND6'nın ters yön ⚠️'sü arasındaki asimetri kabul (EK 6; karar 24 ile aynı).
+31. "SIRADA" kayıtlar (≈ 80): 429 → P6'nın sonundaki tek bir "sırada turu"nda, site başına dakikada en çok 1 istekle yeniden denenir. 403 → aynı bilginin başka kaynağı aranır (üreticinin PDF'i, başka tüccarın ikame tablosu). Bot korumasını aşmak YOK. Arşiv (web.archive.org vb.) kopyası kaynak sayılmaz (P3+P4 varsayımı kabul).
+32. Malt renginde %25 sınırı tarifin istediği ürünün rengine göre hesaplanır; iki yönün farklı karar alması (c80 > c60 ✅, c60 > c80 ⚠️) KABUL.
+33. Hop: ikame tablosu yoksa aroma tanımları örtüşse bile ⚠️ değil "bulunamadı" (P3+P4 varsayımı) KABUL — TALIMAT tablo şartı.
+34. Aynı üretici PDF'i iki ürünün değerini veriyorsa ikinci kaynak aynı adres olabilir: KABUL. ND8-EKRAN ön koşul değişikliği KABUL (beklenen değer değişmedi). Bellek kapısının kabuk betiğinde olması KABUL.
+35. KATKI ÖLÇÜTÜ (TALIMAT'ta katkı yok; P5'teki 178 katkı için Claude kararı, alt ajanlar kendi ölçütünü koyamaz):
+   a) ✅: aynı madde, farklı marka ya da form; kaynak aynı madde olduğunu gösteriyor (ör. dekstroz ↔ glikoz monohidrat). Şekerlerde özüt / fermente olabilirlik değeri kaynakla ±%10 içinde; dönüşüm katsayısı fark metnine.
+   b) ⚠️: aynı işlev, farklı form ya da yakın bileşim; miktar ayarı ve tat farkı kaynakla fark metninde (ör. DME ↔ LME, sakaroz ↔ dekstroz, taze ↔ dondurulmuş ↔ püre meyve, Irish moss ↔ Whirlfloc).
+   c) ❌: farklı işlev ya da mekanizma (ör. fermente olan şeker ↔ laktoz; protein bağlayan ↔ polifenol bağlayan durulaştırıcı; kalsiyum klorür ↔ alçı — anyon etkisi farklı).
+   d) Tat katkıları (meyve, baharat, bitki, kahve, kakao, ahşap): farklı madde → ❌ (tat kimliği farklı). Katalogda aynı maddenin başka formu yoksa not "yok", gerekçe "tat kimliği tek; aynı maddenin başka formu katalogda yok" (karar 14'ün 'yok' şartını bu gerekçe karşılar).
+   e) Su ve proses kimyasalları: ✅ yalnız aynı bileşik (farklı hidrat formu → kütle dönüşümü fark metninde); başka bileşik ❌.
+   f) Kaynak şartı ✅ / ⚠️ için aynen: url + ≤ 15 sözcük alıntı + karşılaştırılan sayı.
