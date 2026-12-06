@@ -9,9 +9,12 @@
   "maya:la_philly notu ajan D'de \"yok\" idi → \"bulunamadı\": katalogda aynı türden bb_philly var, çifti kaynak yokluğundan kurulamadı (karar 14).",
   "Karar 35d ❌ (farklı madde tat katkısı): tabloda ✅ / ⚠️ duran kayıtlar \"sil\" ile kaldırıldı; tabloda kaydı olmayan çiftler YAZILMADI; mevcut ❌ kayıtlar değişmedi (şema ❌ için kaynak + sayı istiyor, karar 35d kaynak istemiyor).",
   "Tür dışı çiftler (malt ↔ katkı) yazılmadı: ND8-YAMA şeması aynı tür ister (P3+P4 ile aynı).",
-  "35d dışındaki \"yok\" notları (enzim, proses kimyasalı, durulaştırıcı, laktoz / maltodekstrin): katalogda aynı bileşik / aynı mekanizmalı başka kalem olmadığı için karar 35c / 35e'den kıyasla \"yok\" (ajan E); karar 35 \"yok\"u yalnız (d) için tanımlıyor — ŞÜPHE.",
+  "35d dışındaki kalem notları (enzim, proses kimyasalı, durulaştırıcı, laktoz / maltodekstrin, kakao yağı — 12 kalem): ajan E karar 35c / 35e'den kıyasla \"yok\" yazmıştı. Karar 35 \"yok\"u yalnız (d) için tanımlıyor ve görev metni karşılığı olmayanı \"bulunamadı\" + ŞÜPHE istiyor → doğrulayıcı bulgusuyla 12 not \"bulunamadı\" + ŞÜPHE yapıldı (kalsiyum_klorur_k / kirec_caco3: aynı bileşik su tuzu anahtarı olarak katalogda var).",
   "hop:falconers_flight için not yazılmadı: giden iki yol sırada (YCH 429).",
-  "katki:flaked_rye ve katki:flaked_wheat: ajan E not yazmamıştı (yalnız malt kataloğundaki eş kimliğin yolları var). Ana ajan \"bulunamadı\" + ŞÜPHE notu yazdı (adjunct tahıl ↔ tahıl karar 35'te yok) — E'nin flaked_corn / quinoa / buckwheat notlarıyla aynı kalıp."
+  "katki:flaked_rye ve katki:flaked_wheat: ajan E not yazmamıştı (yalnız malt kataloğundaki eş kimliğin yolları var). Ana ajan \"bulunamadı\" + ŞÜPHE notu yazdı (adjunct tahıl ↔ tahıl karar 35'te yok) — E'nin flaked_corn / quinoa / buckwheat notlarıyla aynı kalıp.",
+  "Doğrulayıcı düzeltmesi — 0. adım: Hop Alliance ikame tablosuna ilk hâlde bakılmamıştı → hitit_bg > nugget \"sil\" → ⚠️; nbrewer > hitit_bg gerekçesi düzeltildi; hitit_bg > target \"sil\" kaldı (bkz. adim0.duzeltme).",
+  "Doğrulayıcı düzeltmesi — katki:bergamot_kabuk_kuru, katki:bergamot_meyve, katki:kereceli: alt ajan F'nin \"arandı\" kaydının izi (indirilen sayfa / sorgu) doğrulanamadı → notlar kaldırıldı, kalemler P6'ya aktarıldı (aranmadan not yok).",
+  "Doğrulayıcı gözlemi — sırada 429: mangrovejacks.com, omegayeast.com ve northernbrewer.com için kaydedilen \"429\" yanıtlarının gövdesi aynı (\"local_rate_limited\"); sınırın siteden mi ortak bir ağ katmanından mı geldiği belirlenemedi. P6 sırada turunda (karar 31) bu sitelerin 429'u \"sitenin sınırı\" diye varsayılmamalı."
  ],
  "adim0": {
   "karar": "Karar 29 (yerel çeşit vekil kuralı): Hitit Malt kendi sayfasında ürünün Brewers Gold olduğunu ve alfa %12,5 olduğunu söylüyor → Brewers Gold ikame tabloları vekil olarak kullanılır; sayısal değer Hitit sayfasından.",
@@ -180,11 +183,11 @@
     "nbrewer>hitit_bg": {
      "k": "uyari",
      "parti": "P1",
-     "fark": "⚠️ tek zayıf kaynak: Captain Brew (ev biracılığı ikame sitesi, yetiştirici / tüccar değil) Northern Brewer (GR) yerine Brewers Gold öneriyor; açılan tüccar tabloları Brewers Gold'u saymıyor (Castle Malting Northern Brewer: Northdown + Challenger; Hopsteiner Northern Brewer: Perle, Aurora, Akoya). Aroma Northern Brewer bitkisel + baharat + reçine ↔ Brewers Gold limon + baharat + kuş üzümü. Alfa: Northern Brewer %5–9 (Charles Faram, orta 7,0) ↔ Hitit Brewers Gold %12,5 (Hitit Malt ürün sayfası); aynı acılık için Hitit Brewers Gold'dan ≈0,56 kat koy (7,0 / 12,5), paketteki alfa değerine göre ayarla.",
-     "detay": "Captain Brew Northern Brewer (GR) ikame listesi (Brewers Gold var) ↔ Castle Malting Northern Brewer teknik sayfası (Northdown, Challenger; Brewers Gold yok) ↔ Hopsteiner Northern Brewer sayfası (Perle, Aurora, Akoya; Brewers Gold yok) · aroma + alfa Charles Faram Northern Brewer ↔ Charles Faram Brewers Gold · çeşit kimliği ve alfa (karar 29): Hitit Malt ürün sayfası \"Şerbetçi Otu Brewers Gold\", alfa %12,5.",
+     "fark": "⚠️ aroma belirgin farklı: Northern Brewer bitkisel + baharat + reçine ↔ Brewers Gold limon + baharat + kuş üzümü (ortak yalnız baharat — Charles Faram). İkame tablosu koşulu sağlanıyor: Hop Alliance ikame tablosu Northern Brewer (GR) yerine Brewers Gold'u sayıyor; Captain Brew (ev biracılığı ikame sitesi) de öneriyor. Castle Malting (Northdown + Challenger) ve Hopsteiner (Perle, Aurora, Akoya) Northern Brewer listelerinde Brewers Gold yok. Alfa: Northern Brewer %5–9 (Charles Faram, orta 7,0) ↔ Hitit Brewers Gold %12,5 (Hitit Malt ürün sayfası); aynı acılık için Hitit Brewers Gold'dan ≈0,56 kat koy (7,0 / 12,5), paketteki alfa değerine göre ayarla.",
+     "detay": "Hop Alliance ikame tablosu (Northern Brewer (GR): Northern Brewer (US), Brewers Gold, Chinook, Perle (US), Perle (GR)) · Captain Brew Northern Brewer (GR) ikame listesi (Brewers Gold var) ↔ Castle Malting Northern Brewer teknik sayfası (Northdown, Challenger; Brewers Gold yok) ↔ Hopsteiner Northern Brewer sayfası (Perle, Aurora, Akoya; Brewers Gold yok) · aroma + alfa Charles Faram Northern Brewer ↔ Charles Faram Brewers Gold · çeşit kimliği ve alfa (karar 29): Hitit Malt ürün sayfası \"Şerbetçi Otu Brewers Gold\", alfa %12,5.",
      "kaynak": {
-      "url": "https://captainbrew.com/view-hops/63/northern-brewer(gr)-hop-substitute-and-hop-profile",
-      "alinti": "The best substitutes for Northern Brewer (GR) are American Northern Brewer, Brewers Gold, and Chinook."
+      "url": "https://cdn.shopify.com/s/files/1/1249/9589/files/HOP_SUB_LIST_02-22-23.pdf",
+      "alinti": "Northern Brewer (GR) Northern Brewer (US), Brewers Gold, Chinook, Perle (US), Perle (GR)"
      },
      "kaynak2": {
       "url": "https://www.hititmalt.com/brewers-gold-serbetci-otu-100-gr",
@@ -192,12 +195,16 @@
      },
      "kaynaklar": [
       {
-       "url": "https://captainbrew.com/view-hops/63/northern-brewer(gr)-hop-substitute-and-hop-profile",
-       "alinti": "The best substitutes for Northern Brewer (GR) are American Northern Brewer, Brewers Gold, and Chinook."
+       "url": "https://cdn.shopify.com/s/files/1/1249/9589/files/HOP_SUB_LIST_02-22-23.pdf",
+       "alinti": "Northern Brewer (GR) Northern Brewer (US), Brewers Gold, Chinook, Perle (US), Perle (GR)"
       },
       {
        "url": "https://www.hititmalt.com/brewers-gold-serbetci-otu-100-gr",
        "alinti": "%100 Yerli üretim pelet Şerbetçi Otu Brewers Gold"
+      },
+      {
+       "url": "https://captainbrew.com/view-hops/63/northern-brewer(gr)-hop-substitute-and-hop-profile",
+       "alinti": "The best substitutes for Northern Brewer (GR) are American Northern Brewer, Brewers Gold, and Chinook."
       },
       {
        "url": "https://www.castlemalting.com/Publications/HopProducts/NorthernBrewer_CMSpecB.pdf",
@@ -230,15 +237,59 @@
     "hitit_bg>target": {
      "k": "sil",
      "parti": "P3",
-     "gerekce": "Karar 29 (P5 0. adımı, 2026-12-06): Hitit Malt ürün sayfası çeşidi \"Brewers Gold\" diye veriyor → Brewers Gold tabloları vekil olarak KULLANILDI. Açılan yetiştirici / tüccar kaynaklarında Brewers Gold yerine Target önerilmiyor: Castle Malting Brewers Gold listesi yalnız Bullion, Cascade, Galena, Bramling Cross, Northern Brewer; Hopsteiner ve Charles Faram Brewers Gold sayfalarında ikame bölümü yok. İkame tablosu yok → karar 33 gereği bulunamadı (kayıt kaldırılır). HopsDirect / Yakima Chief / Hop Alliance Brewers Gold sayfaları 429 / 403 → \"sırada\" (karar 31, P6 turu)."
+     "gerekce": "Karar 29 (P5 0. adımı, 2026-12-06): Hitit Malt ürün sayfası çeşidi \"Brewers Gold\" diye veriyor → Brewers Gold tabloları vekil olarak KULLANILDI. Açılan yetiştirici / tüccar tablolarında Brewers Gold yerine Target önerilmiyor: Hop Alliance ikame tablosu Brewer's Gold (GR): Chinook, Galena, Nugget, Brewer's Gold (US) · Brewer's Gold (US): Galena, Brewer's Gold, Chinook, Galena, Nugget; Castle Malting Brewers Gold listesi: Bullion, Cascade, Galena, Bramling Cross, Northern Brewer; Hopsteiner ve Charles Faram Brewers Gold sayfalarında ikame bölümü yok. Target'ı sayan tablo yok → karar 33 gereği bulunamadı (kayıt kaldırılır). HopsDirect / Yakima Chief önceki partilerde 429 / 403 verdiği için bu adımda denenmedi → \"sırada\" (karar 31, P6 turu)."
     },
     "hitit_bg>nugget": {
-     "k": "sil",
+     "k": "uyari",
      "parti": "P3",
-     "gerekce": "Karar 29 (P5 0. adımı, 2026-12-06): Hitit Malt ürün sayfası çeşidi \"Brewers Gold\" diye veriyor → Brewers Gold tabloları vekil olarak KULLANILDI. Açılan yetiştirici / tüccar kaynaklarında Brewers Gold yerine Nugget önerilmiyor: Castle Malting Brewers Gold listesi yalnız Bullion, Cascade, Galena, Bramling Cross, Northern Brewer; Hopsteiner ve Charles Faram Brewers Gold sayfalarında ikame bölümü yok. İkame tablosu yok → karar 33 gereği bulunamadı (kayıt kaldırılır). HopsDirect / Yakima Chief / Hop Alliance Brewers Gold sayfaları 429 / 403 → \"sırada\" (karar 31, P6 turu)."
+     "fark": "⚠️ aroma kısmen örtüşüyor: Brewers Gold limon + baharat + kuş üzümü (Charles Faram) ↔ Nugget limon + sardunya + liçi + armut + kırmızı frenk üzümü (BarthHaas), ananas + çiçek (Hopsteiner); ortak yalnız limon. İkame tablosu koşulu sağlanıyor: Hop Alliance ikame tablosu Brewer's Gold yerine Nugget'ı sayıyor (tek tablo; Castle Malting Brewers Gold listesinde Nugget yok). Alfa: Hitit Brewers Gold %12,5 (Hitit Malt ürün sayfası) ↔ Nugget %11,0–14,0 (Hopsteiner, orta 12,5); aynı acılık için Nugget'tan ≈1,0 kat koy (12,5 / 12,5), paketteki alfa değerine göre ayarla.",
+     "detay": "Çeşit kimliği (karar 29): Hitit Malt ürün sayfası \"Şerbetçi Otu Brewers Gold\", üretim yeri Bilecik / Pazaryeri, alfa %12,5 → Brewers Gold ikame tabloları vekil. İkame listesi: Hop Alliance ikame tablosu (Brewer's Gold (GR): Chinook, Galena, Nugget, Brewer's Gold (US); Brewer's Gold (US) satırında da Nugget var) · aroma: Charles Faram Brewers Gold (lemon, spice, blackcurrant) ↔ BarthHaas Nugget (Lemon, Geranium, Lychee, Pear, Red Currant) + Hopsteiner Nugget (Pineapple, floral) · alfa: Hitit Malt ürün sayfası ↔ Hopsteiner Nugget %11,0–14,0. Karar düzeyi P1'deki hitit_bg > nbrewer ile aynı kalıp (tek tablo + tek ortak aroma notu → ⚠️). DÜZELTME (P5 doğrulayıcısı): 0. adımın ilk hâlinde bu kayıt \"sil\" idi; Hop Alliance tablosuna bakılmamıştı.",
+     "kaynak": {
+      "url": "https://www.hititmalt.com/brewers-gold-serbetci-otu-100-gr",
+      "alinti": "%100 Yerli üretim pelet Şerbetçi Otu Brewers Gold"
+     },
+     "kaynak2": {
+      "url": "https://pim.hopsteiner.de/en/varieties/nug",
+      "alinti": "Alpha acids % 11.0 - 14.0"
+     },
+     "kaynaklar": [
+      {
+       "url": "https://www.hititmalt.com/brewers-gold-serbetci-otu-100-gr",
+       "alinti": "%100 Yerli üretim pelet Şerbetçi Otu Brewers Gold"
+      },
+      {
+       "url": "https://pim.hopsteiner.de/en/varieties/nug",
+       "alinti": "Alpha acids % 11.0 - 14.0"
+      },
+      {
+       "url": "https://cdn.shopify.com/s/files/1/1249/9589/files/HOP_SUB_LIST_02-22-23.pdf",
+       "alinti": "Brewer's Gold (GR) Chinook, Galena, Nugget, Brewer's Gold (US)"
+      },
+      {
+       "url": "https://charlesfaram.com/hop-oracle/brewers-gold/",
+       "alinti": "They offer aroma notes of lemon, spice and blackcurrant on the rub."
+      },
+      {
+       "url": "https://www.barthhaas.com/hops-and-products/hops/nugget",
+       "alinti": "Lemon Geranium Lychee Pear Red Currant Nugget"
+      },
+      {
+       "url": "https://pim.hopsteiner.de/en/varieties/nug",
+       "alinti": "Aroma Description Pineapple, floral"
+      },
+      {
+       "url": "https://www.hititmalt.com/brewers-gold-serbetci-otu-100-gr",
+       "alinti": "Alfa asit oranı % 12,5"
+      },
+      {
+       "url": "https://www.hititmalt.com/brewers-gold-serbetci-otu-100-gr",
+       "alinti": "Üretim Yeri Bilecik / Pazaryeri"
+      }
+     ]
     }
    }
-  }
+  },
+  "duzeltme": "Bağımsız doğrulayıcı bulgusu (2026-12-06): 0. adımın ilk hâlinde Hop Alliance ikame tablosuna (HOP_SUB_LIST_02-22-23.pdf) bakılmamıştı. Tablo Brewer's Gold için Nugget'ı, Northern Brewer (GR) için Brewers Gold'u sayıyor → hitit_bg > nugget \"sil\" → ⚠️ (kaynaklı); nbrewer > hitit_bg ⚠️ kaldı, gerekçesi \"tek zayıf kaynak\" → \"tablo var, aroma belirgin farklı\"; hitit_bg > target \"sil\" kaldı (tabloda Target yok), gerekçe metni düzeltildi. Ters yön nugget > hitit_bg YAZILMADI: Hop Alliance Nugget satırı Brewers Gold'u saymıyor (yalnız ters yön tablosu — P5'te uygulanan hop kuralı; P4 kuralında ⚠️ olurdu, ŞÜPHE)."
  },
  "kayit": {
   "adacayi>karanfil": {
@@ -859,6 +910,10 @@
     {
      "url": "https://byo.com/articles/fining-homebrew/",
      "alinti": "1–1.5 g of dry isinglass per 5 gallons (19 L) will work well enough"
+    },
+    {
+     "url": "https://www.lallemandbrewing.com/docs/products/tds/TDS_ABV_PROCESSAIDS_LIQUID-ISINGLASS-FININGS_ENG_DIGITAL.pdf",
+     "alinti": "clarify it by removing yeast and protein particles"
     }
    ],
    "yeni": false,
@@ -1360,7 +1415,7 @@
   "c80>crystal_med": {
    "k": "ok",
    "parti": "P5",
-   "fark": "✅ aynı sınıf; renk (orta değer) Briess Caramel 80L 80 °L ↔ Fawcett Crystal II 65 65 °L, fark 15 °L (sınır ±%25 = ±20 °L (X'in rengine göre)); c80 jenerik; Briess değeri",
+   "fark": "✅ aynı sınıf; renk (orta değer) Briess Caramel 80L 80 °L ↔ Fawcett Crystal II 65 65 °L, fark 15 °L (sınır ±%25 = ±20 °L (X'in rengine göre)); c80 jenerik; Briess değeri alındı",
    "detay": "Fawcett Crystal II (65) sayfası 60–70 °L (orta 65) ↔ Briess Caramel Malt 80L PDF (ürün adı 80 °L) ↔ Weyermann CARAMUNICH Type 3 sayfası 53,2–60,8 °L (orta 57).",
    "kaynak": {
     "url": "https://brewingwithbriess.com/wp-content/uploads/documents/Briess-PISB-Caramel-Malt-80L.pdf",
@@ -1473,7 +1528,7 @@
   "cara_munich3>crystal_med": {
    "k": "ok",
    "parti": "P5",
-   "fark": "✅ aynı sınıf; renk (orta değer) Weyermann CaraMunich 3 57 °L ↔ Fawcett Crystal II 65 65 °L, fark 8 °L (sınır ±%25 = ±14,25 °L (X'in rengine göre)); Weyermann değeri",
+   "fark": "✅ aynı sınıf; renk (orta değer) Weyermann CaraMunich 3 57 °L ↔ Fawcett Crystal II 65 65 °L, fark 8 °L (sınır ±%25 = ±14,25 °L (X'in rengine göre)); Weyermann değeri alındı",
    "detay": "Fawcett Crystal II (65) sayfası 60–70 °L (orta 65) ↔ Briess Caramel Malt 80L PDF (ürün adı 80 °L) ↔ Weyermann CARAMUNICH Type 3 sayfası 53,2–60,8 °L (orta 57).",
    "kaynak": {
     "url": "https://www.weyermann.de/en-gb/product/weyermann-caramunich-type-3/",
@@ -1805,7 +1860,7 @@
   "crystal_med>c80": {
    "k": "ok",
    "parti": "P5",
-   "fark": "✅ aynı sınıf; renk (orta değer) Fawcett Crystal II 65 65 °L ↔ Briess Caramel 80L 80 °L, fark 15 °L (sınır ±%25 = ±16,25 °L (X'in rengine göre)); c80 jenerik (Briess/Simpsons); Briess değeri",
+   "fark": "✅ aynı sınıf; renk (orta değer) Fawcett Crystal II 65 65 °L ↔ Briess Caramel 80L 80 °L, fark 15 °L (sınır ±%25 = ±16,25 °L (X'in rengine göre)); c80 jenerik (Briess/Simpsons); Briess değeri alındı",
    "detay": "Fawcett Crystal II (65) sayfası 60–70 °L (orta 65) ↔ Briess Caramel Malt 80L PDF (ürün adı 80 °L) ↔ Weyermann CARAMUNICH Type 3 sayfası 53,2–60,8 °L (orta 57).",
    "kaynak": {
     "url": "https://www.fawcett-maltsters.co.uk/malt/crystal-ii-65/",
@@ -1830,7 +1885,7 @@
   "crystal_med>cara_munich3": {
    "k": "ok",
    "parti": "P5",
-   "fark": "✅ aynı sınıf; renk (orta değer) Fawcett Crystal II 65 65 °L ↔ Weyermann CaraMunich 3 57 °L, fark 8 °L (sınır ±%25 = ±16,25 °L (X'in rengine göre)); cara_munich3 jenerik (Weyermann/BestMalz); Weyermann değeri",
+   "fark": "✅ aynı sınıf; renk (orta değer) Fawcett Crystal II 65 65 °L ↔ Weyermann CaraMunich 3 57 °L, fark 8 °L (sınır ±%25 = ±16,25 °L (X'in rengine göre)); cara_munich3 jenerik (Weyermann/BestMalz); Weyermann değeri alındı",
    "detay": "Fawcett Crystal II (65) sayfası 60–70 °L (orta 65) ↔ Briess Caramel Malt 80L PDF (ürün adı 80 °L) ↔ Weyermann CARAMUNICH Type 3 sayfası 53,2–60,8 °L (orta 57).",
    "kaynak": {
     "url": "https://www.fawcett-maltsters.co.uk/malt/crystal-ii-65/",
@@ -5430,7 +5485,7 @@
    "k": "yanlis",
    "parti": "P5",
    "fark": "❌ farklı mekanizma (karar 35c): PVPP polifenol bağlar (15–40 g/hl) ↔ tanen proteini çöktürür (2,5 g/hL)",
-   "detay": "etki hedefi + doz: Polyclar 10 ↔ Wyeast Brewtan B",
+   "detay": "etki hedefi + doz: Polyclar 10 ↔ Wyeast Brewtan B Not: tanen tarafının kaynağı Wyeast Brewtan B (gallotanen); katalog kalemi üzüm / meşe taneni tozu — tanen sınıfı ortak, ürün aynı değil; 2,5 g/hL dozu yalnız Brewtan B için.",
    "kaynak": {
     "url": "https://www.murphyandson.co.uk/wp-content/uploads/2018/09/Ashland-Polyclar-10_Sell-Sheet.pdf",
     "alinti": "complexes with specific polyphenols in beer via hydrogen bonding"
@@ -6449,7 +6504,7 @@
    "k": "yanlis",
    "parti": "P5",
    "fark": "❌ farklı mekanizma (karar 35c): tanen (gallotanen) proteini çöktürür (2,5 g/hL kaynatma sonu) ↔ PVPP polifenolleri (tanenleri) bağlar (15–40 g/hl)",
-   "detay": "etki hedefi + doz: Wyeast Brewtan B sayfası ↔ Polyclar 10",
+   "detay": "etki hedefi + doz: Wyeast Brewtan B sayfası ↔ Polyclar 10 Not: tanen tarafının kaynağı Wyeast Brewtan B (gallotanen); katalog kalemi üzüm / meşe taneni tozu — tanen sınıfı ortak, ürün aynı değil; 2,5 g/hL dozu yalnız Brewtan B için.",
    "kaynak": {
     "url": "https://wyeastlab.com/brewtan",
     "alinti": "The gallotannins in Brewtan B react with wort proteins through adsorption and precipitation"
@@ -9281,7 +9336,7 @@
   },
   "malt:cara_wheat": {
    "durum": "bulunamadi",
-   "gerekce": "Adaylar boş; girdideki katalog kimliklerinde aynı sınıfta (buğday kristal / karamel) başka malt görülmedi. cara_wheat>wheat önceki partide yanlis (sınıf farklı). Weyermann CaraWheat sayfası bu oturumda içerik vermedi (yalnız başlık).",
+   "gerekce": "Kaynaklı giden yol bulunamadı: aday yok (yalnız girdideki katalog kimliklerine bakıldı; buğday kristal / karamel sınıfında başka malt görülmedi); cara_wheat>wheat önceki partide ❌ (sınıf farklı). Weyermann CaraWheat sayfası bu oturumda içerik vermedi (yalnız başlık) → \"muadili yok\" için gereken özgünlük gerekçesi kaynakla gösterilemedi; bu yüzden \"bulunamadı\".",
    "kaynak": [],
    "parti": "P5"
   },
@@ -9414,8 +9469,8 @@
    "parti": "P5"
   },
   "katki:lak": {
-   "durum": "yok",
-   "gerekce": "Laktozla aynı madde katkı kataloğunda yok; fermente olmayan tek öbür karbonhidrat maltodekstrin \"tatlı olmayan\" bir polimer (eCFR) — işlev farklı (karar 35c); lak>maltodex önceki partide silindi.",
+   "durum": "bulunamadi",
+   "gerekce": "ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\"). Laktozla aynı madde katkı kataloğunda yok; fermente olmayan tek öbür karbonhidrat maltodekstrin \"tatlı olmayan\" bir polimer (eCFR) — işlev farklı (karar 35c); lak>maltodex önceki partide silindi.",
    "kaynak": [
     {
      "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-21?part=184&section=184.1444",
@@ -9438,19 +9493,19 @@
   },
   "katki:demerera": {
    "durum": "bulunamadi",
-   "gerekce": "Adaylar jaggery / piloncillo / pancar_sek: demerara için sayısal özüt veren geçerli kaynak bulunamadı.",
+   "gerekce": "Adaylar jaggery / piloncillo / pancar_sek: demerara için sayısal özüt veren geçerli kaynak bulunamadı. Bakılan: demerera>jaggery — kaynak yok: iki ürünün özüt / bileşimini sayıyla veren geçerli kaynak bulunamadı (arama sonuçları sağlık siteleri / ansiklopedi) | jaggery>demerera — kaynak yok: jaggery ve demerara için özüt / bileşimi sayıyla veren geçerli kaynak bulunamadı (arama: sağlık siteleri, ansiklopedi, tek çalışma).",
    "kaynak": [],
    "parti": "P5"
   },
   "katki:kalsiyum_klorur_k": {
-   "durum": "yok",
-   "gerekce": "Karar 35e: yalnız aynı bileşik geçer. CaCl₂ katkı kataloğunda yalnız bu kalem; aynı bileşik su tuzu anahtarı cacl2 olarak var (karar 5: çift kurulmaz); calcium_sulfate başka bileşik (karar 35c örneği).",
+   "durum": "bulunamadi",
+   "gerekce": "ŞÜPHE: aynı bileşik katalogda su tuzu anahtarı olarak VAR; karar 5 gereği su tuzu anahtarıyla çift kurulamıyor → \"muadili yok — alınmalı\" yazmak yanıltıcı olur; Claude kararı. Karar 35e: yalnız aynı bileşik geçer. CaCl₂ katkı kataloğunda yalnız bu kalem; aynı bileşik su tuzu anahtarı cacl2 olarak var (karar 5: çift kurulmaz); calcium_sulfate başka bileşik (karar 35c örneği).",
    "kaynak": [],
    "parti": "P5"
   },
   "katki:maltodex": {
-   "durum": "yok",
-   "gerekce": "Maltodekstrinle aynı madde katkı kataloğunda yok; öbür fermente olmayan karbonhidrat laktoz tatlılık için (maltodekstrin \"nonsweet\", eCFR) — işlev farklı (karar 35c); gliserol başka bileşik.",
+   "durum": "bulunamadi",
+   "gerekce": "ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\"). Maltodekstrinle aynı madde katkı kataloğunda yok; öbür fermente olmayan karbonhidrat laktoz tatlılık için (maltodekstrin \"nonsweet\", eCFR) — işlev farklı (karar 35c); gliserol başka bileşik.",
    "kaynak": [
     {
      "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-21?part=184&section=184.1444",
@@ -9482,7 +9537,7 @@
   },
   "katki:treacle": {
    "durum": "bulunamadi",
-   "gerekce": "Katkı kataloğunda aday uzum_pekmez / harnup_pekmez (farklı ham madde); melas için sayısal kaynak bulunamadı.",
+   "gerekce": "Katkı kataloğunda aynı madde yok; adaylar uzum_pekmez / harnup_pekmez farklı ham madde. Aynı kimliğin malt kataloğundaki eşi için treacle ↔ molasses ⚠️ bu partide kuruldu (Palmer 36 PPG; Ragus tat farkı), ama molasses yalnız malt kataloğunda → katkı türünde çift yazılamıyor (şema aynı tür ister).",
    "kaynak": [
     {
      "url": "https://www.ragus.co.uk/treacle-vs-molasses-whats-the-difference-ragus/",
@@ -9493,7 +9548,7 @@
   },
   "katki:kahve_cekirdek": {
    "durum": "bulunamadi",
-   "gerekce": "Aynı maddenin başka formu (espresso) katalogda var; miktar ayarı kaynakla bulunamadı.",
+   "gerekce": "Aynı maddenin başka formu (espresso) katalogda var; miktar ayarı kaynakla bulunamadı. Bakılan: kahve_cekirdek>espresso — aynı madde farklı form (karar 35d → 35b) ama çekirdek ↔ espresso / soğuk demleme miktar ayarını sayıyla veren geçerli kaynak bulunamadı (yalnız blog / Brülosophy deneyi / forum). | espresso>kahve_cekirdek — aynı madde farklı form ama miktar ayarı için geçerli kaynak bulunamadı.",
    "kaynak": [],
    "parti": "P5"
   },
@@ -9527,8 +9582,8 @@
    "parti": "P5"
   },
   "katki:pvpp": {
-   "durum": "yok",
-   "gerekce": "Katkı kataloğunda polifenol bağlayan başka berraklaştırıcı yok (bentonit protein, izinglas / jelatin maya, tanen protein hedefler) — karar 35c.",
+   "durum": "bulunamadi",
+   "gerekce": "ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\"). Katkı kataloğunda polifenol bağlayan başka berraklaştırıcı yok (bentonit protein, izinglas / jelatin maya, tanen protein hedefler) — karar 35c.",
    "kaynak": [
     {
      "url": "https://www.murphyandson.co.uk/wp-content/uploads/2018/09/Ashland-Polyclar-10_Sell-Sheet.pdf",
@@ -9545,7 +9600,7 @@
   },
   "katki:espresso": {
    "durum": "bulunamadi",
-   "gerekce": "Aynı maddenin başka formu (kahve_cekirdek) katalogda var; miktar ayarı kaynakla bulunamadı (çiftler kahve_cekirdek kaleminde bulamadım).",
+   "gerekce": "Aynı maddenin başka formu (kahve_cekirdek) katalogda var; miktar ayarı kaynakla bulunamadı (çiftler kahve_cekirdek kaleminde bulamadım). Bakılan: kahve_cekirdek>espresso — aynı madde farklı form (karar 35d → 35b) ama çekirdek ↔ espresso / soğuk demleme miktar ayarını sayıyla veren geçerli kaynak bulunamadı (yalnız blog / Brülosophy deneyi / forum). | espresso>kahve_cekirdek — aynı madde farklı form ama miktar ayarı için geçerli kaynak bulunamadı.",
    "kaynak": [],
    "parti": "P5"
   },
@@ -9568,8 +9623,8 @@
    "parti": "P5"
   },
   "katki:glucoamylase": {
-   "durum": "yok",
-   "gerekce": "Katalogdaki öbür enzimler farklı mekanizma (karar 35c): fungal alfa amilaz yalnız α-1,4 (Novozymes), pektinaz, Clarity Ferm (prolil endoproteaz).",
+   "durum": "bulunamadi",
+   "gerekce": "ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\"). Katalogdaki öbür enzimler farklı mekanizma (karar 35c): fungal alfa amilaz yalnız α-1,4 (Novozymes), pektinaz, Clarity Ferm (prolil endoproteaz).",
    "kaynak": [
     {
      "url": "https://cdn.shopify.com/s/files/1/0002/9006/2342/files/Attenuation_control_and_light_beer_production.pdf",
@@ -9648,7 +9703,7 @@
   },
   "katki:brett_b": {
    "durum": "bulunamadi",
-   "gerekce": "ŞÜPHE: karar 35'te karşılığı yok — canlı kültür ↔ kültür; ölçüt tanımlı değil, kendi ölçütüm uygulanmadı; katkı kataloğunda başka Brett yok (maya kataloğundaki Brett suşları tür dışı).",
+   "gerekce": "ŞÜPHE: karar 35'te karşılığı yok — canlı kültür ↔ kültür; ölçüt tanımlı değil, kendi ölçütüm uygulanmadı; katkı kataloğunda başka Brett yok (maya kataloğundaki Brett suşları tür dışı). ND8.md KURALLAR (satır 45) Brett'i \"muadili yok\" örneği sayıyor; P5 görev metni ise karar 35'te karşılığı olmayanı \"bulunamadı\" + ŞÜPHE istiyor → Claude kararı.",
    "kaynak": [],
    "parti": "P5"
   },
@@ -9680,8 +9735,8 @@
    "parti": "P5"
   },
   "katki:clarity_ferm": {
-   "durum": "yok",
-   "gerekce": "Prolil endoproteaz (glüten / bulanıklık proteinlerini parçalar); katalogdaki öbür enzimler (glukoamilaz, alfa amilaz, pektinaz) farklı mekanizma (karar 35c).",
+   "durum": "bulunamadi",
+   "gerekce": "ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\"). Prolil endoproteaz (glüten / bulanıklık proteinlerini parçalar); katalogdaki öbür enzimler (glukoamilaz, alfa amilaz, pektinaz) farklı mekanizma (karar 35c).",
    "kaynak": [
     {
      "url": "https://byo.com/articles/explore-the-world-of-exogenous-enzymes/",
@@ -9692,7 +9747,7 @@
   },
   "katki:coconut_sut": {
    "durum": "bulunamadi",
-   "gerekce": "Aynı maddenin başka formu (hindistan, flake / toz) katalogda var; miktar ayarı veren geçerli kaynak bulunamadı.",
+   "gerekce": "Aynı maddenin başka formu (hindistan, flake / toz) katalogda var; miktar ayarı veren geçerli kaynak bulunamadı. Bakılan (hindistan kalemiyle birlikte): yalnız tarif siteleri / forum bulundu.",
    "kaynak": [],
    "parti": "P5"
   },
@@ -9733,8 +9788,8 @@
    "parti": "P5"
   },
   "katki:gliserol": {
-   "durum": "yok",
-   "gerekce": "Karar 35e: yalnız aynı bileşik; katalogda başka gliserol yok (maltodekstrin başka bileşik — maltodex kaleminde ❌).",
+   "durum": "bulunamadi",
+   "gerekce": "ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\"). Karar 35e: yalnız aynı bileşik; katalogda başka gliserol yok (maltodekstrin başka bileşik — maltodex kaleminde ❌).",
    "kaynak": [
     {
      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/glycerol/property/MolecularFormula,MolecularWeight,IUPACName/JSON",
@@ -9757,7 +9812,7 @@
   },
   "katki:jaggery": {
    "durum": "bulunamadi",
-   "gerekce": "Adaylar demerera / piloncillo: sayısal kaynak bulunamadı.",
+   "gerekce": "Adaylar demerera / piloncillo: sayısal kaynak bulunamadı. Bakılan: demerera>jaggery — kaynak yok: iki ürünün özüt / bileşimini sayıyla veren geçerli kaynak bulunamadı (arama sonuçları sağlık siteleri / ansiklopedi) | jaggery>demerera — kaynak yok: jaggery ve demerara için özüt / bileşimi sayıyla veren geçerli kaynak bulunamadı (arama: sağlık siteleri, ansiklopedi, tek çalışma).",
    "kaynak": [],
    "parti": "P5"
   },
@@ -9768,8 +9823,8 @@
    "parti": "P5"
   },
   "katki:kakao_yag": {
-   "durum": "yok",
-   "gerekce": "Kakao yağı kakao yağ kısmı; kakao tozu yağı alınmış katı kısım (eCFR 163.112) — farklı madde. Katalogda kakao yağının başka formu yok (tat kimliği tek).",
+   "durum": "bulunamadi",
+   "gerekce": "ŞÜPHE: aynı ham madde (kakao), farklı fraksiyon — karar 35'te karşılığı açık değil (35d \"aynı maddenin başka formu\" mu, \"farklı madde\" mi); Claude kararı (görev metni gereği \"bulunamadı\"). Kakao yağı kakao yağ kısmı; kakao tozu yağı alınmış katı kısım (eCFR 163.112) — farklı madde. Katalogda kakao yağının başka formu yok (tat kimliği tek).",
    "kaynak": [
     {
      "url": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/current/title-21?part=163&section=163.112",
@@ -9790,8 +9845,8 @@
    "parti": "P5"
   },
   "katki:kirec_caco3": {
-   "durum": "yok",
-   "gerekce": "Karar 35e: yalnız aynı bileşik. CaCO₃ katkı kataloğunda yalnız bu kalem; aynı bileşik su tuzu anahtarı caco3 (karar 5: çift kurulmaz); calcium_sulfate / kalsiyum_klorur_k başka bileşik.",
+   "durum": "bulunamadi",
+   "gerekce": "ŞÜPHE: aynı bileşik katalogda su tuzu anahtarı olarak VAR; karar 5 gereği su tuzu anahtarıyla çift kurulamıyor → \"muadili yok — alınmalı\" yazmak yanıltıcı olur; Claude kararı. Karar 35e: yalnız aynı bileşik. CaCO₃ katkı kataloğunda yalnız bu kalem; aynı bileşik su tuzu anahtarı caco3 (karar 5: çift kurulmaz); calcium_sulfate / kalsiyum_klorur_k başka bileşik.",
    "kaynak": [],
    "parti": "P5"
   },
@@ -9820,8 +9875,8 @@
    "parti": "P5"
   },
   "katki:maise_guc": {
-   "durum": "yok",
-   "gerekce": "Katalogdaki öbür enzimler farklı mekanizma (karar 35c): glukoamilaz α-1,4 + α-1,6, uçtan (Novozymes; glucoamylase kaleminde ❌), pektinaz, Clarity Ferm.",
+   "durum": "bulunamadi",
+   "gerekce": "ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\"). Katalogdaki öbür enzimler farklı mekanizma (karar 35c): glukoamilaz α-1,4 + α-1,6, uçtan (Novozymes; glucoamylase kaleminde ❌), pektinaz, Clarity Ferm.",
    "kaynak": [
     {
      "url": "https://cdn.shopify.com/s/files/1/0002/9006/2342/files/Attenuation_control_and_light_beer_production.pdf",
@@ -9831,8 +9886,8 @@
    "parti": "P5"
   },
   "katki:malt_sirke": {
-   "durum": "yok",
-   "gerekce": "Karar 35e: yalnız aynı bileşik; katalogda başka asetik asit (sirke) kalemi yok; laktik su / asit anahtarı (karar 5).",
+   "durum": "bulunamadi",
+   "gerekce": "ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\"). Karar 35e: yalnız aynı bileşik; katalogda başka asetik asit (sirke) kalemi yok; laktik su / asit anahtarı (karar 5).",
    "kaynak": [],
    "parti": "P5"
   },
@@ -9867,8 +9922,8 @@
    "parti": "P5"
   },
   "katki:pektinaz": {
-   "durum": "yok",
-   "gerekce": "Katalogda başka pektinaz yok; öbür enzimler (glukoamilaz, alfa amilaz, prolil endoproteaz) farklı mekanizma (karar 35c).",
+   "durum": "bulunamadi",
+   "gerekce": "ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\"). Katalogda başka pektinaz yok; öbür enzimler (glukoamilaz, alfa amilaz, prolil endoproteaz) farklı mekanizma (karar 35c).",
    "kaynak": [],
    "parti": "P5"
   },
@@ -10152,21 +10207,9 @@
    "kaynak": [],
    "parti": "P5"
   },
-  "katki:bergamot_kabuk_kuru": {
-   "durum": "bulunamadi",
-   "gerekce": "katalogda aynı maddenin başka formu var; miktar ayarını / aynı madde olduğunu sayıyla gösteren kaynak bulunamadı",
-   "kaynak": [],
-   "parti": "P5"
-  },
-  "katki:bergamot_meyve": {
-   "durum": "bulunamadi",
-   "gerekce": "katalogda aynı maddenin başka formu var; miktar ayarını / aynı madde olduğunu sayıyla gösteren kaynak bulunamadı",
-   "kaynak": [],
-   "parti": "P5"
-  },
   "katki:black_pepper": {
    "durum": "bulunamadi",
-   "gerekce": "katalogda aynı madde (karabiber) var; siyah ↔ beyaz biber miktar ayarını sayıyla veren kaynak bulunamadı",
+   "gerekce": "katalogda aynı madde (karabiber) var; siyah ↔ beyaz biber miktar ayarını sayıyla veren kaynak bulunamadı Bakılan: black_pepper>karabiber — ikisi de Piper nigrum (Springer 2020: \"It is prepared as black and white pepper\"); ama X kalemi beyaz biberi de kapsıyor — beyaz biber isteyen tarifte siyah biberin miktar / tat ayarını sayıyla veren kaynak yok, piperin karşılaştırmaları çelişkili | karabiber>black_pepper — Y kalemi beyaz biberi de kapsıyor; kaynak (Springer 2020) beyaz biberin kabuğu (perikarp) alınmış olgun meyve olduğunu söylüyor (\"white pepper consists of the mature fruit devoid of the outer skin\"); siyah ↔ beyaz miktar ayarını sayıyla veren kaynak bulunamadı, piperin karşılaştırmaları kaynaklar arasında çelişkili.",
    "kaynak": [],
    "parti": "P5"
   },
@@ -10256,7 +10299,7 @@
   },
   "katki:karabiber": {
    "durum": "bulunamadi",
-   "gerekce": "katalogda aynı maddenin başka formu var; miktar ayarını / aynı madde olduğunu sayıyla gösteren kaynak bulunamadı",
+   "gerekce": "katalogda aynı maddenin başka formu var; miktar ayarını / aynı madde olduğunu sayıyla gösteren kaynak bulunamadı Bakılan: black_pepper>karabiber — ikisi de Piper nigrum (Springer 2020: \"It is prepared as black and white pepper\"); ama X kalemi beyaz biberi de kapsıyor — beyaz biber isteyen tarifte siyah biberin miktar / tat ayarını sayıyla veren kaynak yok, piperin karşılaştırmaları çelişkili | karabiber>black_pepper — Y kalemi beyaz biberi de kapsıyor; kaynak (Springer 2020) beyaz biberin kabuğu (perikarp) alınmış olgun meyve olduğunu söylüyor (\"white pepper consists of the mature fruit devoid of the outer skin\"); siyah ↔ beyaz miktar ayarını sayıyla veren kaynak bulunamadı, piperin karşılaştırmaları kaynaklar arasında çelişkili.",
    "kaynak": [],
    "parti": "P5"
   },
@@ -10275,12 +10318,6 @@
   "katki:kekik": {
    "durum": "yok",
    "gerekce": "tat kimliği tek; aynı maddenin başka formu katalogda yok",
-   "kaynak": [],
-   "parti": "P5"
-  },
-  "katki:kereceli": {
-   "durum": "bulunamadi",
-   "gerekce": "katalogda aynı maddenin başka formu var; miktar ayarını / aynı madde olduğunu sayıyla gösteren kaynak bulunamadı",
    "kaynak": [],
    "parti": "P5"
   },
@@ -10346,13 +10383,13 @@
   },
   "katki:nar": {
    "durum": "bulunamadi",
-   "gerekce": "katalogda aynı maddenin başka formu var; miktar ayarını / aynı madde olduğunu sayıyla gösteren kaynak bulunamadı",
+   "gerekce": "katalogda aynı maddenin başka formu var; miktar ayarını / aynı madde olduğunu sayıyla gösteren kaynak bulunamadı Bakılan: nar>nar_eksisi, nar_eksisi>nar — aynı meyve: nar ekşisi yalnız nar / nar suyu / konsantresi ve sudan yapılır (TGK uygulama kılavuzu, lexpera.com.tr); nar ekşisinin °Bx / sulandırma oranı kaynakta yok — miktar ayarı sayıyla gösterilemedi (tek güç nar suyu 16,0 °Bx, e-CFR)",
    "kaynak": [],
    "parti": "P5"
   },
   "katki:nar_eksisi": {
    "durum": "bulunamadi",
-   "gerekce": "katalogda aynı maddenin başka formu var; miktar ayarını / aynı madde olduğunu sayıyla gösteren kaynak bulunamadı",
+   "gerekce": "katalogda aynı maddenin başka formu var; miktar ayarını / aynı madde olduğunu sayıyla gösteren kaynak bulunamadı Bakılan: nar>nar_eksisi, nar_eksisi>nar — aynı meyve: nar ekşisi yalnız nar / nar suyu / konsantresi ve sudan yapılır (TGK uygulama kılavuzu, lexpera.com.tr); nar ekşisinin °Bx / sulandırma oranı kaynakta yok — miktar ayarı sayıyla gösterilemedi (tek güç nar suyu 16,0 °Bx, e-CFR)",
    "kaynak": [],
    "parti": "P5"
   },
@@ -10430,7 +10467,7 @@
   },
   "katki:turunc": {
    "durum": "bulunamadi",
-   "gerekce": "katalogda aynı maddenin başka formu var; miktar ayarını / aynı madde olduğunu sayıyla gösteren kaynak bulunamadı",
+   "gerekce": "katalogda aynı maddenin başka formu var; miktar ayarını / aynı madde olduğunu sayıyla gösteren kaynak bulunamadı Bakılan: turunc>turunc_kabuk, turunc_kabuk>turunc — aynı meyve, taze ↔ kuru kabuk; kuru turunç kabuğunun nem değeri kaynakta bulunamadı (Castle Malting teknik özelliğinde yalnız depo nemi var) — miktar ayarı sayıyla gösterilemedi",
    "kaynak": [],
    "parti": "P5"
   },
@@ -13023,7 +13060,10 @@
  },
  "sureNotu": "Kalem başına süre ÖLÇÜLEMEDİ: ajanlar üretici sayfalarını toplu indirip kalemleri toplu yazdı (bas / bit gerçek kalem süresi değil). Ölçülen: ajan toplamı 7695 sn = 128 dk; araştırma duvar saati 15:10 → 15:35 ≈ 26 dk.",
  "aktarilan": [
-  "katki:co2_sivi"
+  "katki:co2_sivi",
+  "katki:bergamot_kabuk_kuru",
+  "katki:bergamot_meyve",
+  "katki:kereceli"
  ],
  "sinifDenetim": {
   "snf_candi_koyu": {
@@ -13718,6 +13758,55 @@
    "cift": "bergamot_meyve>puturlu_bergamot",
    "karar": "bulamadim",
    "not": "ŞÜPHE: karar 35'te karşılığı yok — pütürlü bergamot katalogda \"Citrus bergamia var.\" — aynı türün çeşidi; çeşit farkı karar 35'te tanımlı değil"
+  },
+  {
+   "kalem": "lak",
+   "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\")."
+  },
+  {
+   "kalem": "maltodex",
+   "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\")."
+  },
+  {
+   "kalem": "pvpp",
+   "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\")."
+  },
+  {
+   "kalem": "glucoamylase",
+   "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\")."
+  },
+  {
+   "kalem": "maise_guc",
+   "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\")."
+  },
+  {
+   "kalem": "clarity_ferm",
+   "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\")."
+  },
+  {
+   "kalem": "pektinaz",
+   "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\")."
+  },
+  {
+   "kalem": "gliserol",
+   "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\")."
+  },
+  {
+   "kalem": "kalsiyum_klorur_k",
+   "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: aynı bileşik katalogda su tuzu anahtarı olarak VAR; karar 5 gereği su tuzu anahtarıyla çift kurulamıyor → \"muadili yok — alınmalı\" yazmak yanıltıcı olur; Claude kararı."
+  },
+  {
+   "kalem": "kirec_caco3",
+   "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: aynı bileşik katalogda su tuzu anahtarı olarak VAR; karar 5 gereği su tuzu anahtarıyla çift kurulamıyor → \"muadili yok — alınmalı\" yazmak yanıltıcı olur; Claude kararı."
+  },
+  {
+   "kalem": "malt_sirke",
+   "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: karar 35 \"yok\" notunu yalnız (d) için tanımlıyor; bu kalemde bütün adaylar karar 35c / 35e ile ❌ → kalem notu \"yok\" mu \"bulunamadı\" mı Claude kararı (görev metni gereği \"bulunamadı\")."
+  },
+  {
+   "kalem": "kakao_yag",
+   "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: aynı ham madde (kakao), farklı fraksiyon — karar 35'te karşılığı açık değil (35d \"aynı maddenin başka formu\" mu, \"farklı madde\" mi); Claude kararı (görev metni gereği \"bulunamadı\")."
   }
- ]
+ ],
+ "siradaNotu": "Bu partide \"429\" diye kaydedilen yanıtların en az bir kısmının gövdesi \"local_rate_limited\" (mangrovejacks.com, omegayeast.com, northernbrewer.com) — sınırın kaynağı (site ↔ ortak ağ katmanı) belirlenemedi; alt ajan F northernbrewer.com'a 3,7 sn içinde 3 istek, alt ajan C ve D brief'in \"deneme\" listesindeki omegayeast.com / mangrovejacks.com'a toplam 5 istek attı (brief ihlali, doğrulayıcı bulgusu)."
 }
