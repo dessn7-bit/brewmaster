@@ -18585,7 +18585,7 @@ const CASELER = [
       const ad = (t, id) => (KAT[t].find(k => k.id === id) || {}).ad || id;
       const sor = c => { STOK.length = 0; STOK.push({ id: 'n8m', ad: ad(c.t, c.b), refId: c.b, g: GR[c.t], miktar: 500, birim: c.t === 'malt' ? 'kg' : c.t === 'maya' ? 'paket' : 'g' }); return window._bmIkameAday({ tip: c.t, id: c.a, gerek: 1, birim: c.t === 'malt' ? 'kg' : c.t === 'maya' ? 'pk' : 'g', rol: 'aci' }).find(z => z.id === c.b) || null; };
       const ksz = ciftler.filter(c => !c.kaynakli), kyn = ciftler.filter(c => c.kaynakli);
-      __REG.ok('ön koşul: kaynaksız (' + ksz.length + ') ve kaynaklı (' + kyn.length + ') malt / hop / maya çiftleri var', ksz.length > 100 && kyn.length > 20);
+      __REG.ok('ön koşul: kaynaksız (' + ksz.length + ') ve kaynaklı (' + kyn.length + ') malt / hop / maya çiftleri var', ksz.length > 20 && kyn.length > 20); // ND8 P5: parti kaydı almamış kaynaksız çift 92'ye indi (partiler ilerledikçe azalır) → eşik 100 → 20; beklenen davranış aynı
       // KAPALI: kaynaksız ⚠️ derece 3 (eski); sayısal alan yok
       let eskiOk = 0; const eskiH = []; ksz.forEach(c => { const z = sor(c); if (z && z.derece === c.isaret && !('sayisal' in z)) eskiOk++; else eskiH.push(c.a + '>' + c.b + ':' + (z ? z.derece : '-')); });
       __REG.ok('KAPALI: ' + ksz.length + ' kaynaksız çiftin hedefi stokta → derece ' + '2/3 (tablodaki işareti), sayısal alan yok', eskiOk === ksz.length, eskiH.slice(0, 5).join(' | '));
@@ -18616,7 +18616,7 @@ const CASELER = [
       __REG.ok('KAPALI, kaynaksız ✅: _mayaKod zinciri ' + kod0 + ', stokta sayılır, aday derece 2 (eski davranış)', a.kod === kod0 && a.bilgi && a.bilgi.kod === kod0 && a.eksik === 0 && a.aday === 2, JSON.stringify(a));
       // AÇIK + kaynaksız ✅ → süzülür
       B.muadil = true; B.suz(); const b = olc();
-      __REG.ok('AÇIK, kaynaksız ✅: kayıt süzüldü; _mayaKod / _mayaKodBilgi zincir YOK, stokYetersizMaya eksik, ikame adayı derece ≤ 2 değil', !(MUADIL[kodsuz.id] || []).length && b.kod === null && b.bilgi === null && b.eksik === 1 && !(b.aday && b.aday <= 2), JSON.stringify(b));
+      __REG.ok('AÇIK, kaynaksız ✅: kayıt süzüldü; _mayaKod / _mayaKodBilgi zincir YOK, stokYetersizMaya eksik, ikame adayı derece ≤ 2 değil', !(MUADIL[kodsuz.id] || []).some(z => z && z.id === kodlu.id) /* ND8 P5: seçilen kodsuz maya artık gerçek parti kaydı alıyor (açıkken eklenir) → "boş" yerine SENTETİK kaydın süzüldüğüne bakılır */ && b.kod === null && b.bilgi === null && b.eksik === 1 && !(b.aday && b.aday <= 2), JSON.stringify(b));
       // AÇIK + kaynaklı ✅ → köprü
       kur(true); B.suz(); const c = olc();
       __REG.ok('AÇIK, KAYNAKLI ✅: zincir ' + kod0 + ', stokta sayılır, aday derece 2', c.kod === kod0 && c.eksik === 0 && c.aday === 2, JSON.stringify(c));

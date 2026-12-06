@@ -47,7 +47,12 @@ const SU_TUZU = ['cacl2', 'caco3', 'caso4', 'mgso4', 'nacl', 'nahco3', 'laktik']
 //   (toplam ≈ 10060 sn = 168 dk; araştırma duvar saati 13:42 → 14:28 ≈ 46 dk). Eski plan (kayıt 0,7 · yol 1,4) P4 için 358 dk iş öngörmüştü → gerçek ≈ 0,47 katı.
 //   Kalem başına süre ÖLÇÜLEMEDİ: ajanlar üretici sayfalarını toplu indirip kalemleri toplu yazdı (bas/bit farkı yazma süresi). Yeni varsayım: kayıt 0,35 · yol 0,7 · sınıf 0,35 dk.
 //   Birleştirme 60 dk (çelişki uzlaştırma + derleme + test + doğrulayıcı; P4'te ölçülen ≈ 60 dk); 15 dk pay.
-const SURE = { kayitDk: 0.35, yeniYolDk: 0.7, sinifDk: 0.35, ajan: 6, birlesDk: 60, payDk: 15, partiDk: 120, olcum: 'P3 + P4 2026-12-05' };
+// ND8 P5 ÖLÇÜMÜ (2026-12-06): 315 kalem (katkı 178 · maya 51 · malt 41 · hop 33 · sınıf 12), 6 paralel alt ajan; ajan süreleri 1191 / 1525 / 1500 / 1115 / 1225 / 1139 sn
+//   (toplam 7695 sn = 128 dk; araştırma duvar saati 15:10 → 15:35 ≈ 26 dk). Plan (kayıt 0,35 · yol 0,7 · sınıf 0,35) P5 için 270 dk iş öngörmüştü → gerçek ≈ 0,475 katı.
+//   Kalem başına süre yine ÖLÇÜLEMEDİ (toplu indirme + toplu yazma). Yeni varsayım: kayıt 0,17 · yol 0,33 · sınıf 0,17 dk.
+//   UYARI: P5 katkı ağırlıklıydı; 178 katkının çoğu karar 35d kısayoluyla (araştırmasız "farklı madde") kapandı → malt / hop / maya ağırlıklı bir parti için iyimser olabilir.
+//   Birleştirme 60 dk KALDI (P5'te ölçülen: derleme + alıntı denetimi + test + doğrulayıcı — ajanlar bittikten sonra, bkz. P5 raporu).
+const SURE = { kayitDk: 0.17, yeniYolDk: 0.33, sinifDk: 0.17, ajan: 6, birlesDk: 60, payDk: 15, partiDk: 120, olcum: 'P5 2026-12-06' };
 const PARTI_IS_DK = (SURE.partiDk - SURE.birlesDk - SURE.payDk) * SURE.ajan; // bir partiye sığan tek iş parçacığı dakikası (15 dk tahmin payı bırakılır)
 
 function fixtureYukle() {
