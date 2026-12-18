@@ -148,3 +148,112 @@ ND8 tek koşuda bitmez (≈ 470 katalog kalemi + ≈ 650 kaynak bekleyen kayıt)
 - ND8-2 — ALTYAPI (araştırma YOK). BM_ND8 bayrağı, madde 4 ekranı, madde 5 sentetik testleri, maya köprüsü testi iskeleti. Bayrak kapalıyken v131-546 birebir. HTML değişirse sw.js +1 (dalda). Hedef ≤ 2 sa.
 - ND8-P1 … ND8-Pn — KAYNAK PARTİLERİ. Her parti iş listesindeki sırasıyla madde 1 + 2 + 3'ü uygular (paralel alt ajanlar, aynı ölçüt). 2 saat dolunca yarım kalem bırakılmaz: bitmiş kayıtlar commit edilir, kalanlar sonraki partiye. Her parti raporu: kapsam farkı (nd8_kapsam), yeni / kaldırılan kayıtlar, "muadili yok", "sırada".
 - ND8-SON — madde 5 bağımsız doğrulama (40 kayıt + 10 "muadili yok"), AI4 kanıt paketi / A1 farkı, "sonra" tablosu, CLAUDE.md + SPRINT_GECMISI kaydı. Ardından Claude bulutta tam paketi koşar, kör 50 kayıt denetimini yapar, "main'e al" der.
+
+## ND8-1 SONRASI KARARLAR (Claude + Kaan, 2026-11-30) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması: nd8_kapsam bulutta a1bb4fc ile yeniden koşuldu; iş listesi bayt bayt aynı (md5 ecd360e9…), fixture'lı "Stoğumla oluştur" dağılımı aynı (169 = 1 + 11 + 128 + 29; miktarı bilinmeyen katkı 7 hariç 162). İş listesinde fixture'dan türeyen alan 0; diff'te HTML / sw.js 0; anahtar / Firebase / httpbin 0.
+
+1. KAPSAM (Kaan kararı): HEPSİ — 33 parti. Sıra planındaki gibi: P1–P5 yerel, sonra öncelik sırası. Her parti ayrı prompt, ayrı rapor.
+2. İKİ YÖN: bir eşleme çiftinin iki yönü aynı partide ele alınır (yerel kalem işlenirken karşı yönün kaydı da — ör. pilsner → best_pils — o partide denetlenir ya da kurulur). Sonraki parti, bitmiş kaydı yeniden işlemez; iş listesinde durum güncellenir.
+3. Kaynağı dolu kaydın fark metninde "(kaynak bekliyor)" kalmaz (wheat → torr_wh, thracian_wheat → torr_wh). ND8-2'de düzeltilir; aynı durumdaki her kayıt listelenir.
+4. ND6 "kaynak bulunamadı" kararlı 6 kayıt: veri silinmez (bayrak kapalı = eski). BM_ND8 açıkken kullanılmaz; kalemde "kaynaklı muadil bulunamadı" notu. Karar yeniden tartışılmaz (EK 6).
+5. 7 su tuzu anahtarı (cacl2, caco3, caso4, mgso4, nacl, nahco3, laktik): katalog kalemi değil, ND8 kapsamı dışı. Dokunulmaz; nd8_kapsam'da ayrı satırda gösterilir.
+6. Hem malt hem katkı kataloğunda olan 5 kimlik (lak, flaked_wheat, flaked_rye, buckwheat, treacle): veri değişmez; ND8-2'de ikame motorunun grup ayrımını sınayan test eklenir; sayımda grup başına sayılmaya devam eder.
+7. BM_ND8 AÇIKKEN: ikame motoru ve ekran yalnız kaynaklı ✅ / ⚠️, sınıf üyeliği ve "muadili yok" işaretini kullanır; kaynaksız ✅ / ⚠️ kullanılmaz (≈ aday ya da "alınacak"). KAPALIYKEN v131-546 birebir. Partiler sürerken canlı davranış değişmez; bayrak ND8-SON'dan sonra Claude'un "main'e al" kararıyla açılır.
+8. "Muadili yok" işaretinin alan adı ND8-2'de kesinleşir; nd8_kapsam ona göre güncellenir.
+9. Süre varsayımları P1'in gerçek süresiyle yeniden ayarlanır, parti planı güncellenir; hiçbir parti 2 saati geçmez.
+
+## ND8-2 SONRASI KARARLAR (Claude, 2026-11-30) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması: tam paket bulutta 7912446 (tek kol, 3738 sn): 622 / 622. İlk koşuda kırmızı çıkan BUL2-SET, DOG1-SET ve AI4B-DONDUR bulut kopyasının sığ (geçmişsiz) olmasından; geçmiş indirilince üçü de yeşil. ND8_ONCESI'ndeki 10 dondurulmuş AI vakası ve 7 yeni ND8 vakası yeşil. Diff yalnız 6 beklenen dosya; anahtar / Firebase / httpbin 0.
+
+10. Suş kodu köprüleri (ŞÜPHE 1):
+   a) Ürün adında aynı suş kodu → ürün kimliği, muadil değil. BM_ND8 açıkken de kalır.
+   b) ND6B "(=KOD)" satıcı beyanı → BM_ND8 açıkken YALNIZ o kalem için kaynaklı satıcı beyanı kaydı varsa kullanılır: satıcının ürün sayfası url + ≤ 15 sözcük alıntı, kayıt ⚠️, fark metninde "satıcı beyanı". Kaynak yoksa kullanılmaz. Kod değişikliği P1'in 0. adımında; kaynaklar ilgili partilerde.
+11. stokYetersizMaya, bayrak açıkken "muadili yok" notunu okur (ŞÜPHE 2). Kod P1'in 0. adımında.
+12. ND8-SINIF takma kayıt kuralı ("takma kayıt yalnız kalan eşi de üyeyse kabul") KABUL: ND7K Ö5 "stokta biri öbürünü karşılar" ile tutarlı (ŞÜPHE 3).
+13. SW: dalda yayınlanmamış ara HTML değişiklikleri ayrı artırım istemez. main'e alma anında tek kontrol: dal sürümü canlıdakinden büyük (canlı v131-546).
+14. "muadili yok" ile "bulunamadı" ayrımı: 'yok' yalnız ürünün gerçekten yerine geçenin olmadığına dair gerekçe varsa (ör. tek üreticinin özgün karışımı, belirli bir suş ya da tütsü maltı) yazılır. Yalnızca kaynak bulunamadıysa not 'bulunamadi' olur; 'yok' yazılmaz.
+15. Süre (karar 9): P1 her kalem için gerçek süreyi ölçer; parti planı bu ölçümle yeniden hesaplanıp iş listesine yazılır.
+
+## P1 SONRASI KARARLAR (Claude, 2026-11-30) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması (97540de): diff yalnız 6 beklenen dosya; anahtar / Firebase / httpbin 0. Kendi kaynak kontrolüm: 7 rastgele kayıttan 4 sayfa açıldı (BEST Munich, Weyermann Melanoidin, BEST Caramel Pils, Weyermann CARAPILS); alıntıların hepsi sayfada birebir.
+
+16. Baz ↔ Vienna ❌ (ŞÜPHE 1): TALIMAT'ın harfi geçerli — Vienna "kilnli" sınıfta, baz değil → yeni kayıtlarda ❌. ND6'nın 107 kararındaki ⚠️ emsaller değişmez (EK 6). P1'deki 6 ❌ kayıt kalır.
+17. best_caramel_p ↔ carapils ⚠️ KABUL: katalogdaki carapils kaydı iki farklı sınıftan ürünü birleştiriyor (Weyermann CARAPILS = karamel malt sınıfı, Briess Carapils = dekstrin maltı). Fark metni ikisini de söylüyorsa ⚠️ doğru. Kaydın ayrılması katalog bulgusu (madde 20).
+18. best_acid ↔ acid (ŞÜPHE 2): ND6'nın ❌ kararı sıvı aside (ad "Asit (Laktik/Fosforik)") verilmiş, ama kayıt yanlış kimliğe bağlı: katalogda acid = Acidulated Malt. Karar yeniden tartışılmıyor; kimlik hatası düzeltiliyor. Bayrak açıkken bu ❌ kayıt Acidulated Malt yolunu engellemez (parti katmanında "yanlış kimlik" notuyla kaldırılır). best_acid ↔ acid (asitli malt) yolu P2'de iki üreticinin sayfasından kurulur; acid > best_acid ters yönü de P2'de.
+19. aloha / tnt "yok" KALIR (ŞÜPHE 4): Beer Maverick yetiştirici ya da tüccar ikame tablosu değil; TALIMAT'a göre tek başına ✅ / ⚠️ veremez. BarthHaas'ın kendi belgesinde "gizli tarif" ifadesi varsa ikinci kaynak olarak eklenir.
+20. Katalog yan bulguları (ŞÜPHE 5) muadil kaydı değil: her parti bunları tests/nd8_parti/katalog_bulgu.json'a ekler (kimlik, alan, katalog değeri, kaynak değeri, url + alıntı). Katalog düzeltmesi ND8 sonrası ayrı görev; ND8'de katalog değeri değişmez.
+21. HELD-OUT KORUMASI (ŞÜPHE 6, kural ihlali): P1'de bir alt ajan grep'i tests/ altında koşturdu, fixtures da tarandı. Bundan sonra:
+   a) Her alt ajan promptuna AYNEN eklenir: "tests/fixtures/ klasörünü ve adında heldout geçen hiçbir dosyayı okuma, arama, listeleme. grep / rg / find / Glob kullanırken bu yolları hariç tut."
+   b) Ana oturum da arama komutlarında tests/fixtures ve *heldout* yollarını hariç tutar.
+   c) Raporda "held-out / fixtures erişimi: 0" satırı zorunlu; doğrulayıcı bunu kontrol eder.
+
+## P2 SONRASI KARARLAR (Claude, 2026-12-01) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması (746b9b4): diff yalnız 7 beklenen dosya; anahtar / Firebase / httpbin 0; doğrulayıcıya gösterilmeyen son düzeltme tek bir fark metni (bb_new_lager > mj_m54), içeriği kontrol edildi. Fermentis BE-256 sayfası açıldı: "Apparent attenuation 82-86%" birebir.
+
+22. MAYA "DAVRANIŞ BELİRGİN FARKLI" ÖLÇÜTÜ (ŞÜPHE 1; TALIMAT'taki "belirgin" sözcüğünün sayısal karşılığı, Claude kararı): üreticilerin verdiği görünür zayıflama aralıklarının orta değerleri arasındaki fark ≥ 10 puan → ❌. < 10 puan → ⚠️, fark metninde iki aralık. Fenol: birinin üreticisi POF+ / fenolik, öbürününki POF− / fenolsüz diyorsa → ❌ (TALIMAT örneği); bir tarafta belirtilmemişse fenol karar ölçütü olmaz, fark metnine "belirtilmemiş" yazılır.
+   - Bu ölçüt P1 ve P2'deki BÜTÜN maya kayıtlarına geriye dönük uygulanır; değişen kayıtlar raporda listelenir. BE-256 ↔ bb_belc / bb_belc_neipa33 (4 kayıt, orta fark 14 puan) → ❌.
+23. wy3787 > bb_tripel (ŞÜPHE 2): bb_tripel'in kimliği yalnız satıcı stok koduna (DFJBE256) dayanıyor. Karar 22 ile yeniden değerlendir: fenol iki üreticide de açıkça belirtilmişse ve farklıysa ❌; değilse zayıflama orta farkına göre.
+24. crf3 > bitter_roast ❌ ile ND6'nın ters yön ⚠️'sü arasındaki asimetri kabul (EK 6, ND6 kararları değişmez).
+25. RENK KARŞILAŞTIRMASI orta değerlerle yapılır (P1'den beri uygulanan). Aralıklar örtüşmüyorsa fark metnine yazılır; karar değişmez. kristal_arpa ↔ best_caramel_p ✅ kabul.
+26. Kimlik soruları (best_aromatic, emmer, bb_weissbier ↔ bb_wheat) katalog bulgusu; ND8 dışında.
+27. BELLEK KAPISI: her test / ölçüm komutu, boş bellek < 2 GB ise çalışmadan çıkış koduyla durur (yazdırıp devam etmek yetmez). Bellek açılmazsa koşmadan commit + rapor.
+28. P3 (hitit_bg'nin 2 kaydı) P4 ile aynı promptta işlenir; parti numaraları kaydırılmaz.
+
+## P3+P4 SONRASI KARARLAR (Claude, 2026-12-05) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması (07a3368): diff yalnız 8 beklenen dosya; anahtar / Firebase / httpbin 0. Doğrulayıcının bellek yüzünden koşamadığı ND8 vakaları bulutta 07a3368'de koşuldu: 10 / 10 → "askıda" kapandı. Kendi kaynak kontrolüm (rastgele 3 P4 kaydı): Crisp Amber "23-32 °L" birebir; BarthHaas Wye Challenger sayfasında "Sage · Banana · Tonka Bean · Artichoke · Earthy" listesi birebir; Hopsteiner Willamette sayfası onay beklediği için açılamadı (askıda, tek kayıt).
+
+29. YEREL ÇEŞİT (vekil) KURALI (ŞÜPHE 1): Yerel ürünün üreticisi kaynakla "X çeşidi" diyorsa, X'in ikame tabloları o ürün için kullanılabilir (çeşit aynı). Sayısal değerler yerel ürünün kendi kaynağından; yoksa fark metninde "yerel ürünün değeri kaynaksız" ve en çok ⚠️. Üretici çeşit kimliğini söylemiyorsa vekil yasak. hitit_bg'nin P1 ve P3 kayıtları P5'te bu kurala göre tekleştirilir (biri ötekine uyar), değişen kayıtlar raporda.
+30. be134 > wy3711 ❌ ile ND6'nın ters yön ⚠️'sü arasındaki asimetri kabul (EK 6; karar 24 ile aynı).
+31. "SIRADA" kayıtlar (≈ 80): 429 → P6'nın sonundaki tek bir "sırada turu"nda, site başına dakikada en çok 1 istekle yeniden denenir. 403 → aynı bilginin başka kaynağı aranır (üreticinin PDF'i, başka tüccarın ikame tablosu). Bot korumasını aşmak YOK. Arşiv (web.archive.org vb.) kopyası kaynak sayılmaz (P3+P4 varsayımı kabul).
+32. Malt renginde %25 sınırı tarifin istediği ürünün rengine göre hesaplanır; iki yönün farklı karar alması (c80 > c60 ✅, c60 > c80 ⚠️) KABUL.
+33. Hop: ikame tablosu yoksa aroma tanımları örtüşse bile ⚠️ değil "bulunamadı" (P3+P4 varsayımı) KABUL — TALIMAT tablo şartı.
+34. Aynı üretici PDF'i iki ürünün değerini veriyorsa ikinci kaynak aynı adres olabilir: KABUL. ND8-EKRAN ön koşul değişikliği KABUL (beklenen değer değişmedi). Bellek kapısının kabuk betiğinde olması KABUL.
+35. KATKI ÖLÇÜTÜ (TALIMAT'ta katkı yok; P5'teki 178 katkı için Claude kararı, alt ajanlar kendi ölçütünü koyamaz):
+   a) ✅: aynı madde, farklı marka ya da form; kaynak aynı madde olduğunu gösteriyor (ör. dekstroz ↔ glikoz monohidrat). Şekerlerde özüt / fermente olabilirlik değeri kaynakla ±%10 içinde; dönüşüm katsayısı fark metnine.
+   b) ⚠️: aynı işlev, farklı form ya da yakın bileşim; miktar ayarı ve tat farkı kaynakla fark metninde (ör. DME ↔ LME, sakaroz ↔ dekstroz, taze ↔ dondurulmuş ↔ püre meyve, Irish moss ↔ Whirlfloc).
+   c) ❌: farklı işlev ya da mekanizma (ör. fermente olan şeker ↔ laktoz; protein bağlayan ↔ polifenol bağlayan durulaştırıcı; kalsiyum klorür ↔ alçı — anyon etkisi farklı).
+   d) Tat katkıları (meyve, baharat, bitki, kahve, kakao, ahşap): farklı madde → ❌ (tat kimliği farklı). Katalogda aynı maddenin başka formu yoksa not "yok", gerekçe "tat kimliği tek; aynı maddenin başka formu katalogda yok" (karar 14'ün 'yok' şartını bu gerekçe karşılar).
+   e) Su ve proses kimyasalları: ✅ yalnız aynı bileşik (farklı hidrat formu → kütle dönüşümü fark metninde); başka bileşik ❌.
+   f) Kaynak şartı ✅ / ⚠️ için aynen: url + ≤ 15 sözcük alıntı + karşılaştırılan sayı.
+
+## P5 SONRASI KARARLAR (Claude, 2026-12-06) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması (1e5ce77): diff yalnız 8 beklenen dosya; eklenen satırlarda anahtar / Firebase / httpbin 0. Bulutta 1e5ce77'de: ND8 10/10 · ND3 7/7 · ND6 28/28 · UYG 16/16 (CC'nin bellek yüzünden koşamadığı UYG "askıda"sı kapandı). Kendi kaynak kontrolüm (rastgele 3 P5 kaydı): Rahr Pale Ale "2.6 - 4.1°" birebir; BYO candi sayfasında iki alıntı birebir; Hopsteiner Sultana "Pineapple, pine, citrus" ve alfa 13,0–15,0 birebir. regresyon.mjs'teki iki ön koşul değişikliği KABUL (beklenen davranış aynı).
+
+36. HOP TEK KURAL (P4 ↔ P5 farkı; TALIMAT "ana aroma tanımları örtüşmeli" + "aroma belirgin farklıysa ⚠️"):
+   a) ✅ = bu yönde ikame tablosu + en az 2 ortak ana aroma notu (bir tarafın listesi ≤ 2 notsa onun bütün notları ortak olmalı). Tek ortak not → ⚠️.
+   b) Tablo yalnız TERS yönde → ⚠️, fark metninde "tablo yalnız ters yönde" (TALIMAT "tek, zayıf kaynak"). P5'te bu yüzden "bulunamadı" kalan 23 kayıt P6'da ⚠️ yapılır (kaynak: ters yön kaydındaki tablo alıntısı); nugget > hitit_bg de ⚠️ yazılır.
+   c) Tablo iki yönde de yok: kaynaklı aroma tanımlarında ortak not 0 → ❌ (TALIMAT), değilse "bulunamadı". P5'teki "aromaya bakılmadan bulunamadı" kayıtları kalır (yol açmıyor; geriye dönük iş yok).
+   d) P4'ün 92 hop ✅ kaydı P6'da (a)'ya göre denetlenir: yalnız kayıtta zaten alıntılanmış aroma tanımlarıyla, yalnız ✅ → ⚠️ yönünde, yeni araştırma yok. Değişenler raporda.
+37. STYRIAN KİMLİĞİ: katalog "styrian" = Savinjski Golding (katalog tanımı "Fuggles klonu"; BarthHaas'a göre Savinjski Fuggle soyu — ND3 kaydı). Tablo satırı "Savinjski" diyorsa kullanılır. Yalnız "Styrian Golding" diyorsa: aynı belge Celeia'yı ayrı adla sayıyorsa Savinjski kabul edilir, saymıyorsa "bulunamadı". Hopsteiner'in "Styrian Golding (Celeia)" yazdığı satır Celeia'dır. celeia / glacier / aurora / premiant ↔ styrian kayıtları P6'da bu kuralla yeniden değerlendirilir.
+38. EKG VEKİLİ (karar 29'un uzantısı): bir kaynak East Kent Goldings'in Kent'te yetişen Golding çeşidi olduğunu söylüyorsa "Golding (UK)" ikame tabloları ekg için kullanılabilir; sayısal değerler EKG'nin kendi kaynağından. ekg > first_gold P6'da yeniden değerlendirilir.
+39. dingemans_black ↔ Carafa: sınıf (kabuklu / kabuksuz) kaynakla belirlenemedi → "bulunamadı" KABUL. la_belle ↔ wlp670 ❌ KABUL (zayıflama orta farkı 11,5 ≥ 10 tek başına yeter).
+40. KATKI EKLERİ (karar 35'in devamı; alt ajanlar kendi ölçütünü koyamaz):
+   g) Aromalı şeker (bal, akçaağaç, melas, treacle, agave, candi şurubu) ↔ nötr şeker (sakaroz, dekstroz): ⚠️ (35b) — özüt dönüşümü + "aroma kaybolur / eklenir". bal ↔ sek ⚠️ KABUL. İki farklı aromalı şeker birbirine: ❌ (35d). İstisna: kaynak bileşim ortaklığı gösteriyorsa ⚠️ — melas ↔ treacle ⚠️ KABUL. akcaagac ↔ ham_bal ❌.
+   h) Renkli şekerler / candi: renk orta değeri malt kuralıyla (karar 25 / 32: ≤ %25 → ⚠️, aşarsa ❌). candi_d45 ↔ koyu_candy (45 ↔ 180 SRM) ❌.
+   i) Aynı bitki / meyvenin FARKLI KISMI ya da farklı işleme ürünü (kabuk ↔ meyve eti / suyu, yaprak ↔ kabuk, kakao kabuğu ↔ çekirdek, beyaz çay ↔ matcha, kakao yağı ↔ kakao) → ❌ (35d, tat kimliği farklı). Aynı kısmın formu (taze / kuru / donmuş / püre / toz / konsantre) → ⚠️ (35b). Bu kuralla: greyfurt_meyve ↔ greyfurt_kabuk, combava ↔ kaffir_lime, kakao_kavr ↔ kakao / kakao_toz, beyaz_cay ↔ matcha ❌.
+   j) Aynı türün çeşitleri: belirgin tat farkı (acı ↔ tatlı biber) ❌ → jalapeno ↔ kirmizi_biber_tatli ❌; tat benzerliğini gösteren kaynak varsa ⚠️, yoksa "bulunamadı" (puturlu_bergamot KALIR).
+   k) Meşe: farklı içkiye yatırılmış meşeler birbirine ❌ (35d). Sade meşe ↔ içkiye yatırılmış meşe ve bourbon ↔ viski meşesi: kaynak ev ölçeğinde yatırma yöntemini / dozu veriyorsa ⚠️, yoksa "bulunamadı" (P5 kayıtları KALIR).
+   l) Canlı kültür katkıları (şampanya / şarap mayası, lacto, pedio): karar 22 (maya) uygulanır; farklı cins (Lactobacillus ↔ Pediococcus) ❌; ürün kimliği olmayan jenerik ad → "bulunamadı".
+   m) Tahıl katkıları: aynı tahılın formu (flake ↔ ham ↔ ezme) ⚠️ (kaynakla özüt farkı); farklı tahıl ❌. Tür dışı (katkı ↔ malt) çift yazılmaz; iki türde aynı kimlik katalog bulgusu.
+   n) Maltodekstrin ↔ laktoz: aynı işlev (fermente olmayan gövde), laktoz belirgin tatlı → kaynakla (fermente olabilirlik + tatlılık) ⚠️, kaynak yoksa "bulunamadı". 35c örneği (fermente olan şeker ↔ laktoz) bununla çelişmez.
+   o) "YOK" NOTU 35c / 35e kalemlerinde de yazılır: kalemle aynı bileşik ya da aynı mekanizma katalogda yoksa (gerekçede bakılan adaylar sayılır). İstisna: aynı bileşik Su sekmesinde tuz olarak varsa (kalsiyum_klorur_k, kirec_caco3) not "bulunamadı" KALIR, gerekçe "aynı bileşik Su sekmesinde tuz olarak var" + katalog bulgusu. Bu kuralla P5'in 12 notu P6'da yeniden yazılır (lak ve maltodex (n)'ye göre).
+   ❌ kararları kaynak + sayı şartı yüzünden YAZILMAZ; tabloda ✅ / ⚠️ duruyorsa "sil" (P5 uygulaması KABUL).
+41. Katalog belirsizlikleri (dut_kuru türü, "Kayısı / Erik Kurusu" birleşik kalem, narenciye_toz içeriği, flaked_rye / flaked_wheat iki türde) → "bulunamadı" KABUL + katalog_bulgu.json'a eklenir.
+42. KULLANICI METNİ: kalem gerekçesi ve fark metni ekranda görünüyor (HTML ≈ 30930). "ŞÜPHE", "Claude kararı", "görev metni", "ajan", "brief", "VARSAYIM", "doğrulayıcı" gibi süreç sözcükleri bu metinlere girmez; ŞÜPHE partinin suphe alanına yazılır. P6'da yazılanlar temiz; mevcut kayıtlar (P5 kalem 60 · kayıt 58, P4 kayıt 51, P3 kayıt 1) ND8-SON'da anlam değişmeden temizlenir (ör. karar 32'den sonra "VARSAYIM: yüzde …" → "yüzde tarifin istediği ürünün rengine göre").
+43. SIRADA TURU AYRI PARÇA (P7): P6 yalnız kalemler + bu kararların uygulanması. Bütün partilerin "sırada" listesi (181 madde; 429 · 403 · 404 · belirsiz) P7'de TEK kuyruktan, site başına dakikada en çok 1 istekle, paralel ajan olmadan işlenir. Aynı "local_rate_limited" gövdesinin üç ilgisiz siteden gelmesi ortak bir ağ katmanını düşündürüyor (kanıtlanmadı): P7 önce bir kontrol sitesiyle bunu sınar. Alt ajanların kapalı listedeki sitelere istek atması (P5 brief ihlali) P6'da tekrarlanmaz: kapalı liste koşucu betikte zorunlu.
+44. ND8-SON'a not: ND8-MOTOR ön koşulu (kaynaksız çift > 20) partiler ilerledikçe düşer; eşik yeniden düşürülmez, vaka sentetik kayıtla kurulur.
+
+## KUCUK1'E AKTARILACAK NOTLAR (Claude, 2026-12-09 — ND8 kapsamı DIŞI, ND8 bitince KUCUK1 görevine taşınır)
+- Köpük kuralı hatası (HTML ≈ 21360–21382) · Su ppm hesabında hacim notu · arama noktalamayı yok saymıyor ('mt hood').
+- Kızıl Çavdar Maltı (Hitit): katalog r:187 °L DOĞRU (hititmalt.com ürün sayfası "EBC 490-500", %1–5); muadil metinlerindeki "~28°L" ve "Kızıl Çavdar ✓ CaraMunich I" YANLIŞ (UYG2 açık işi kapanır). Karamela Arpa (Hitit) EBC 265–310, %1–10 → katalog r:109 tutarlı.
+- Su mineralleri muadili "CaCl₂ ✓ CaSO₄" gösteriyor (anyon etkisi farklı; karar 35c ile çelişir) — su tuzları ND8 dışı kaldığı için ayrı düzeltme.
+- Hesap ▸ Su Hesabı all-in-one cihaz (Bulldog) için yanıltıcı: tahıl azken üst plaka için gereken ölü hacmi hesaba katmıyor (Grainfather: 4,5 kg altı ek su), kaynatma kaybı 0,9 L/sa sabit. Kaan'ın 09.12 ölçümleri: 13 + 5 L su → yıkama sonrası 15 L (70 °C) → 60 dk kaynatma sonu 12 L → fermentöre 11 L, OG 1.054 (tasarım 1.061, verim ≈ %49).
+- Reçete malt satırında `_ad` alanı id değişince güncellenmiyor (Kabir Milk Stout: id vienna / _ad "Munich Malt (Hitit)", id kizil_rye / _ad "CaraMunich I") — kart doğru gösteriyor, veri eski adı taşıyor.
+- Tahıl Analizi Vienna'yı "Münih %27" diye adlandırıyor; "Roast %4" Chocolate + Carafa'yı (%12) saymıyor.
+- Brewday modu: Kaan "karışık ve düzgün çalışmıyor" dedi (09.12), yanlışlıkla başlattı, demlemeyi sohbetten yürüttü. Durum 'aktif' olan reçete "Planlananlar" sekmesinde, "Aktif 0" görünüyor. Brewday kullanılabilirlik turu gerekli (Kaan'dan hangi adımda takıldığı sorulacak).
