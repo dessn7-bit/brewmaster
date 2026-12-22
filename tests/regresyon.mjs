@@ -18562,7 +18562,7 @@ const CASELER = [
       __REG.ok('AÇIK: süzülen kayıt = kapalı tablodaki kaynaksız ✅ / ⚠️ sayısı, su tuzu anahtarları hariç (' + ksz.length + '); tabloda (su tuzu dışında) kaynaksız ✅ / ⚠️ 0', B._suzulen.length === ksz.length && !K1.some(x => DIS.indexOf(x[0]) < 0 && (bas(x[1], '✅') || bas(x[1], '⚠️')) && !kk(x[1])), B._suzulen.length + ' / ' + ksz.length);
       __REG.ok('karar 5: su tuzu / asit anahtarlarının (' + DIS.join(', ') + ') kayıtları AÇIKKEN de birebir (süzgeç dokunmaz)', JSON.stringify(DIS.map(a => MUADIL[a] || null)) === suTuzu0 && DIS.every(a => Array.isArray(MUADIL[a]) && MUADIL[a].length > 0));
       __REG.ok('AÇIK: kaynaklı ✅ / ⚠️ kayıtların hepsi (' + kyn.length + ') ve ❌ kayıtlar (' + yanlis.length + ') tabloda kalır; ✅ kayıtta kaynak boş 0', kyn.every(x => (MUADIL[x[0]] || []).some(m => m.id === x[1].id && m.fark === x[1].fark && kk(m))) && yanlis.every(x => (MUADIL[x[0]] || []).some(m => m.id === x[1].id && bas(m, '❌'))) && K1.filter(x => bas(x[1], '✅')).every(x => kk(x[1])));
-      __REG.ok('AÇIK: "(kaynak bulunamadı)" kayıtları tabloda yok; kaynaklı yolu kalmayan kalemleri "bulunamadi" notu alır', bul.every(x => !(MUADIL[x[0]] || []).some(m => m.id === x[1].id)) && bul.every(x => { const t = ['maya', 'hop', 'malt', 'katki'].find(t => KAT[t].some(k => k.id === x[0])), n = B.kalemNot(t, x[0]), yol = (MUADIL[x[0]] || []).some(m => bas(m, '✅') || bas(m, '⚠️')); return yol ? n === null : (n && n.durum === 'bulunamadi' && !!n.gerekce); }));
+      __REG.ok('AÇIK: "(kaynak bulunamadı)" kayıtları tabloda yok; kaynaklı yolu kalmayan kalemleri "bulunamadi" notu alır', bul.every(x => yk(x) /* ND8 P7: parti kaydı alan çift (bb34>s04) parti kararına gider — ksz ile aynı istisna */ || !(MUADIL[x[0]] || []).some(m => m.id === x[1].id)) && bul.every(x => { const t = ['maya', 'hop', 'malt', 'katki'].find(t => KAT[t].some(k => k.id === x[0])), n = B.kalemNot(t, x[0]), yol = (MUADIL[x[0]] || []).some(m => bas(m, '✅') || bas(m, '⚠️')); return yol ? n === null : (n && n.durum === 'bulunamadi' && !!n.gerekce); }));
       // _BM_ND8_KALEM şeması (partiler dolduracak): anahtar tip:id katalogda · durum yok | bulunamadi · gerekçe dolu · kaynak url https + alıntı ≤ 15 sözcük · 'yok' kalemin kaynaklı yolu olamaz
       const KN = window._BM_ND8_KALEM, ks = Object.keys(KN), sema = ks.filter(a => { const p = a.split(':'), n = KN[a]; return !(KAT[p[0]] && KAT[p[0]].some(k => k.id === p[1])) || !/^(yok|bulunamadi)$/.test(n.durum) || !String(n.gerekce || '').trim() || (n.kaynak || []).some(k => !/^https:\/\//.test(k.url || '') || String(k.alinti || '').trim().split(/\s+/).length > 15) || (n.durum === 'yok' && (MUADIL[p[1]] || []).some(m => (bas(m, '✅') || bas(m, '⚠️')) && kk(m))); });
       __REG.ok('_BM_ND8_KALEM şeması: ' + ks.length + ' kayıt, kurala aykırı 0', sema.length === 0, sema.slice(0, 4).join(' | '));
@@ -18581,11 +18581,11 @@ const CASELER = [
       const tipi = id => ['malt', 'hop', 'maya'].find(t => KAT[t].some(k => k.id === id && !k.birlesik));
       // maya: suş kodu köprüsü (aynı kod / satıcı beyanı) ve ters yön kaynaklı ✅ MUADIL'den bağımsız aday üretir → bu çiftler motor sınamasının dışında (köprüyü ND8-MAYA-KOPRU sınar)
       const kopru = (t, a, b) => t === 'maya' && ((window._mayaKod(a) && window._mayaKod(a) === window._mayaKod(b)) || (MUADIL[b] || []).some(z => z && z.id === a && String(z.fark || '').trim().indexOf('✅') === 0));
-      // ND8 P6 (karar 44): gerçek kaynaksız çift partiler ilerledikçe azalır → eşik düşürülmez, tür başına 8 SENTETİK kaynaksız ⚠️ çift eklenir (hiç muadil kaydı ve suş kodu olmayan kalemler; bitince geri alınır)
+      // ND8 P6 (karar 44): gerçek kaynaksız çift partiler ilerledikçe azalır → eşik düşürülmez, tür başına en çok 8 kaleme SENTETİK kaynaksız ⚠️ çiftler eklenir (hiç muadil kaydı ve suş kodu olmayan kalemler; bitince geri alınır)
       const kayitli = new Set(); Object.keys(MUADIL).forEach(a => { kayitli.add(a); (MUADIL[a] || []).forEach(m => m && kayitli.add(m.id)); }); Object.keys(window._BM_ND8_MUADIL || {}).forEach(c => c.split('>').forEach(i => kayitli.add(i)));
       const t00 = JSON.stringify(MUADIL), sent = [];
       ['malt', 'hop', 'maya'].forEach(t => { const bos = KAT[t].filter(k => !k.birlesik && tipi(k.id) === t && !kayitli.has(k.id) && !(t === 'maya' && window._mayaKod(k.id))), hed = KAT[t].filter(k => !k.birlesik && tipi(k.id) === t && kayitli.has(k.id) && !(t === 'maya' && window._mayaKod(k.id)));
-        bos.slice(0, 8).forEach((k, i) => { const h = hed[i]; if (h) { MUADIL_ESKI[k.id] = [{ id: h.id, ad: h.ad, fark: '⚠️ ND8 sentetik kaynaksız kayıt', detay: '' }]; sent.push(k.id); } }); });
+        bos.slice(0, 8).forEach((k, i) => { const hs = [hed[i], hed[i + 8], hed[i + 16]].filter(Boolean); if (hs.length) { MUADIL_ESKI[k.id] = hs.map(h => ({ id: h.id, ad: h.ad, fark: '⚠️ ND8 sentetik kaynaksız kayıt', detay: '' })); sent.push(k.id); } }); }); // ND8 P7: hiç kaydı olmayan kalem 5'e indi → kalem başına 3 sentetik çift (eşik ve beklenen davranış aynı)
       B.uygula();
       const ciftler = []; Object.keys(MUADIL).forEach(a => { const t = tipi(a); if (!t) return; (MUADIL[a] || []).forEach(m => { if (m && m.id && m.id !== a && KAT[t].some(k => k.id === m.id) && (bas(m, '✅') || bas(m, '⚠️')) && !kopru(t, a, m.id) && !(window._BM_ND8_MUADIL || {})[a + '>' + m.id]) ciftler.push({ t, a, b: m.id, kaynakli: kk(m), isaret: bas(m, '✅') ? 2 : 3 }); }); });
       const ad = (t, id) => (KAT[t].find(k => k.id === id) || {}).ad || id;
@@ -18733,6 +18733,8 @@ const CASELER = [
       __REG.ok('ön koşul: aralarında KAYNAKLI MUADIL kaydı olmayan "(=KOD)" + gerçek ürün çifti', !!cift, cift ? cift[0].id + ' / ' + cift[1].id : '-');
       if (!cift) return __REG.al();
       const [bm, gm] = cift, kod = KB(bm.id).kod;
+      // ND8 P7 (karar 44): satıcı beyanlı çiftler parti kaydı aldı → seçilen çiftin parti kaydı yalnız bu vaka süresince kaldırılır, sonda geri konur
+      const YM = window._BM_ND8_MUADIL || {}, sakli = {}; [bm.id + '>' + gm.id, gm.id + '>' + bm.id].forEach(c => { if (YM[c]) { sakli[c] = YM[c]; delete YM[c]; } });
       const stokla = (m, ad) => { STOK.length = 0; STOK.push({ id: 'n8b', ad: ad || m.ad, refId: ad ? undefined : m.id, g: 'Maya', miktar: 2, birim: 'paket' }); };
       const aday = () => window._bmIkameAday({ tip: 'maya', id: gm.id, gerek: 1, birim: 'pk' });
       const ky = { url: 'https://ornek.invalid/nd8-beyan', alinti: 'sentetik satıcı alıntısı' };
@@ -18757,6 +18759,7 @@ const CASELER = [
       __REG.ok('AÇIK: stok adındaki "(=' + kod + ')" kullanılmaz', !a5.some(z => z.beyan || (z.derece <= 3 && z.id === gm.id && /beyan/.test(z.fark))));
       B.muadil = false; B.uygula(); stokla(null, 'Özel Maya (=' + kod + ')'); const a6 = aday();
       __REG.ok('KAPALI: stok adındaki "(=' + kod + ')" eski gibi ⚠️ derece 3 satıcı beyanı', a6.length >= 1 && a6[0].derece === 3 && a6[0].beyan === true);
+      Object.assign(YM, sakli); B.uygula();
       STOK.length = 0; JSON.parse(yedek).forEach(x => STOK.push(x));
       return __REG.al();
     })

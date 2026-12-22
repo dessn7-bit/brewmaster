@@ -56,7 +56,8 @@ const SU_TUZU = ['cacl2', 'caco3', 'caso4', 'mgso4', 'nacl', 'nahco3', 'laktik']
 //   son küçük tur bu ölçüme dahil değil) → düzeltme turu çıkan parti 2 saati aşabilir.
 // ND8 P6 ÖLÇÜMÜ (2026-12-22): 112 kalem + karar 36–40 masa işi, 6 paralel alt ajan; araştırma duvar saati ≈ 09:19 → 09:33 (≈ 14 dk; ajan başına süre kaydedilmedi). Plan 62 dk iş / 6 ajan ≈ 10 dk öngörmüştü → sabitler DEĞİŞMEDİ.
 //   P7 (karar 43) bu modele uymaz: tek kuyruk, site başına dakikada en çok 1 istek → süreyi istek sayısı belirler.
-const SURE = { kayitDk: 0.17, yeniYolDk: 0.33, sinifDk: 0.17, ajan: 6, birlesDk: 60, payDk: 15, partiDk: 120, olcum: 'P5 2026-12-06, P6 2026-12-22' };
+// ND8 P7 ÖLÇÜMÜ (2026-12-22): 94 açık madde + 44 kalem, tek kuyruk (+ kuyruk dışı 8 istek), alt ajan yok; süreyi istek sayısı değil en uzun tek site listesi (45 Castle Malting adresi, dakikada 1) belirledi → sabitler DEĞİŞMEDİ.
+const SURE = { kayitDk: 0.17, yeniYolDk: 0.33, sinifDk: 0.17, ajan: 6, birlesDk: 60, payDk: 15, partiDk: 120, olcum: 'P5 2026-12-06, P6 2026-12-22, P7 2026-12-22' };
 const PARTI_IS_DK = (SURE.partiDk - SURE.birlesDk - SURE.payDk) * SURE.ajan; // bir partiye sığan tek iş parçacığı dakikası (15 dk tahmin payı bırakılır)
 
 function fixtureYukle() {
