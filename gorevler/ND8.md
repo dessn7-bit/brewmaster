@@ -275,6 +275,25 @@ Claude doğrulaması (28df516): diff yalnız beklenen 8 dosya; eklenen satırlar
 59. Kuyruk dışı 8 istek bir kural ihlali (karar 43), sonuç kayıtlarını etkilemiyor; geriye dönük iş yok.
 60. METİN TEMİZLİĞİ (karar 42'nin tam ölçüsü): kural yalnız "ŞÜPHE / VARSAYIM" değil, "karar 22" gibi görev içi numaralar da ekrana çıkmaz. Claude ölçümü (fark + detay, "sil" hariç): P5 213 · P4 120 · P2 12 · P1 2 · P3 1 kayıt; kalem gerekçesi P5 58 · P4 2. ND8-SON'da hepsi temizlenir ve ND8-VERI'ye "ekran metninde süreç sözcüğü 0" denetimi eklenir.
 
+## ND8-SON SONRASI KARARLAR (Claude, 2026-12-22) — yukarıdakilerle çelişirse BU bölüm geçerli — YAYIN GÖREVİ
+
+Claude doğrulaması (f526c30): diff beklenen 11 dosya, anahtar 0. Tam regresyon bulutta bayrak varsayılanı AÇIK yapılarak koşuldu (yerel, commit yok, 4333 sn): 625 vakada 592 geçti, 33 kırmızı. 33'ün 28'i eski MUADIL tablosunu bekliyor; bu 28 vaka eski tabloyla (nd8Kapat) yeniden koşuldu: 28/28 geçti. Kalan 5'i ND8 vakaları (varsayılan KAPALI bekliyor). Yeni tablonun bozduğu başka davranış bulunmadı; tek gerçek kusur madde 62.
+Kaynak denetimi: rastgele 50 kayıttan 26'sının bütün değerleri, 7'sinin bir tarafı web aramasıyla karşılaştırıldı, çelişki 0 (tam bakılan ✅ 13/13). 17 kayda bakılmadı. Bu denetim KÖR DEĞİL (kararları görerek yapıldı); planlanan kör alt ajan denetimi yarıda durduruldu. CC doğrulayıcısının kör 40 kaydı (yanlış 0) ile birlikte yayın için YETERLİ.
+
+61. YAYIN: BM_ND8 varsayılanı AÇIK (`{ muadil:true }`), main'e hızlı ileri alma, SW CACHE_VERSION main'dekinden büyük. Geri dönüş yolu: varsayılanı false yapmak.
+   Testler: şu 28 vaka ND8_ONCESI'ne gerekçesiyle eklenir, vakaların kendisi DEĞİŞMEZ: BX1-GIRIS, BX2-YOK, BX3-AI, BZ1-OLCUM-KILIDI, ND2-ALIAS, ND2-MUADIL, ND3-ONERI, ND3-MUADIL, ND4-MUADIL, UYG1-MOTOR, UYG2-MAYA, UYG2-NOT, KAT1-SEPET, KAT1-RENKMETIN, KAT1-HOPKAYNAK, CEV2-MAYA, AI5E, AI1-HUKUM, ISK2-SIRA, ISK1-HOPESIK, ND6-KAPALI, ND6-MUADIL, ND3-MUADIL-ND6, UYG2-MAYA-ND6, CEV2-MAYA-ND6, ND6B-KOD, ND6-KAPALI-ND7, ND7K-URUN-VERI.
+   ND8-VERI, ND8-MOTOR, ND8-EKRAN, ND8-KAPALI, ND8-BEYAN: varsayılan AÇIK beklenir; "kapalı" ölçümleri başta açıkça kapatıp sonda AÇIK bırakır. Beklenen davranış gevşetilmez.
+62. SATICI BEYANI ÖNCE (gerçek kusur): US-05 satırında stokta S-04 ve BB-35 varken motor S-04'ü öne koyuyor (Claude ölçümü "3:s04 3:bb35"), oysa BB-35 US-05 eşdeğeri diye satılıyor. Bayrak açıkken maya ⚠️ (derece 3) adaylarında olumlu "satıcı beyanı" kaydı diğer ⚠️'lerin önüne geçer; derece ve işaret DEĞİŞMEZ (✅ olmaz). İfade için beyanKayit'taki mevcut düzenli ifade kullanılır. Yeni vaka: ND8-BEYAN'a madde.
+63. malt:buckwheat ve maya:la_sour_pitch notu "bulunamadı" olur (karar 51).
+64. 404 veren eski Weyermann PDF adresi (13 kayıt): yeni ..._Crop2026.pdf açılır, değer orada aynıysa adres değiştirilir; aynı değilse kayıt raporlanır, değiştirilmez.
+65. Ortak sözcüğü alıntıda görünmeyen 6 ⚠️ hop kaydı (columbus>summit, tettn>tradition, tradition>callista, strisselspalt / willamette / hrtau > aramis): sözcük kayıttaki kaynaklardan birinde varsa alıntıya eklenir, yoksa sözcük metinden çıkarılır. İşaret ⚠️ kalır.
+66. wy1056 ↔ wlp001 ve wy1056 ↔ oyl004 → ✅ (dört kayıt). Dayanak karar 54'teki hakemli makale; ikinci kaynak aynı yazarın ASBC 2022 posteri DEĞİL (bağımsız sayılmaz). Metin "parmak izi aynı" der, "genom aynı" demez. US-05 ve BRY-97 bu gruba GİRMEZ. IY-A07 katalogda yok.
+67. ŞİŞE GÜVENLİĞİ: STA1 uyarısı ≈ (derece 4) maya adayında da gösterilir (yedek STA1+, istenen değilse). ha18 listeye eklenir (Fermentis: glukoamilaz içerir; aynı uyarı metni).
+68. oyl200 katalog zayıflaması %75–80 ↔ Omega %82–100: KATALOG DÜZELTME işine (KUCUK1). Bu turda dokunulmaz.
+69. 🔗 etiketi: "(web arşivi)" yalnız adres web.archive.org ise yazılır (HTML ≈ 30898).
+70. Ekranda ham katalog kimliği gösteren 36 metin ("smoked_oak>smoked" gibi) ürün adına çevrilir; ND8-VERI'ye "ekran metninde ham kimlik 0" denetimi eklenir.
+71. Dosya boyutu 5,40 → 7,00 MB KABUL (sıkıştırılmış aktarım 1,64 → 1,84 MB).
+
 ## KUCUK1'E AKTARILACAK NOTLAR (Claude, 2026-12-09 — ND8 kapsamı DIŞI, ND8 bitince KUCUK1 görevine taşınır)
 - Köpük kuralı hatası (HTML ≈ 21360–21382) · Su ppm hesabında hacim notu · arama noktalamayı yok saymıyor ('mt hood').
 - Kızıl Çavdar Maltı (Hitit): katalog r:187 °L DOĞRU (hititmalt.com ürün sayfası "EBC 490-500", %1–5); muadil metinlerindeki "~28°L" ve "Kızıl Çavdar ✓ CaraMunich I" YANLIŞ (UYG2 açık işi kapanır). Karamela Arpa (Hitit) EBC 265–310, %1–10 → katalog r:109 tutarlı.
@@ -283,3 +302,4 @@ Claude doğrulaması (28df516): diff yalnız beklenen 8 dosya; eklenen satırlar
 - Reçete malt satırında `_ad` alanı id değişince güncellenmiyor (Kabir Milk Stout: id vienna / _ad "Munich Malt (Hitit)", id kizil_rye / _ad "CaraMunich I") — kart doğru gösteriyor, veri eski adı taşıyor.
 - Tahıl Analizi Vienna'yı "Münih %27" diye adlandırıyor; "Roast %4" Chocolate + Carafa'yı (%12) saymıyor.
 - Brewday modu: Kaan "karışık ve düzgün çalışmıyor" dedi (09.12), yanlışlıkla başlattı, demlemeyi sohbetten yürüttü. Durum 'aktif' olan reçete "Planlananlar" sekmesinde, "Aktif 0" görünüyor. Brewday kullanılabilirlik turu gerekli (Kaan'dan hangi adımda takıldığı sorulacak).
+- oyl200 katalog zayıflaması %75–80 ↔ Omega %82–100 (karar 68).
