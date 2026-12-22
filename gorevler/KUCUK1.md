@@ -107,10 +107,13 @@ Claude kararı (2026-11-13, ND7K): editör ve arama (_bmKatEsles ve type-ahead) 
 - Köpük kuralı hatası (HTML ≈ 21360–21382) · Su ppm hesabında hacim notu · arama noktalamayı yok saymıyor ('mt hood').
 - Kızıl Çavdar Maltı (Hitit): katalog r:187 °L DOĞRU (hititmalt.com ürün sayfası "EBC 490-500", %1–5); muadil metinlerindeki "~28°L" ve "Kızıl Çavdar ✓ CaraMunich I" YANLIŞ (UYG2 açık işi kapanır). Karamela Arpa (Hitit) EBC 265–310, %1–10 → katalog r:109 tutarlı.
 - Su mineralleri muadili "CaCl₂ ✓ CaSO₄" gösteriyor (anyon etkisi farklı; karar 35c ile çelişir) — su tuzları ND8 dışı kaldığı için ayrı düzeltme.
-- Hesap ▸ Su Hesabı all-in-one cihaz (Bulldog) için yanıltıcı: tahıl azken üst plaka için gereken ölü hacmi hesaba katmıyor (Grainfather: 4,5 kg altı ek su), kaynatma kaybı 0,9 L/sa sabit. Kaan'ın 09.12 ölçümleri: 13 + 5 L su → yıkama sonrası 15 L (70 °C) → 60 dk kaynatma sonu 12 L → fermentöre 11 L, OG 1.054 (tasarım 1.061, verim ≈ %49).
+- Hesap ▸ Su Hesabı all-in-one cihaz (Bulldog) için yanıltıcı: tahıl azken üst plaka için gereken ölü hacmi hesaba katmıyor (Grainfather: 4,5 kg altı ek su), kaynatma kaybı 0,9 L/sa sabit **(DÜZELTME 2026-12-22: bu YANLIŞTI. 0,9 L trub payıdır; kaynatma kaybı ayarlanabilir bir ayardır, varsayılan %12/saat, üst sınır %25. Gerçek eksik: litre/saat girilemiyor → KUCUK1A madde 3)**. Kaan'ın 09.12 ölçümleri: 13 + 5 L su → yıkama sonrası 15 L (70 °C) → 60 dk kaynatma sonu 12 L → fermentöre 11 L, OG 1.054 (tasarım 1.061, verim ≈ %49).
 - Reçete malt satırında `_ad` alanı id değişince güncellenmiyor (Kabir Milk Stout: id vienna / _ad "Munich Malt (Hitit)", id kizil_rye / _ad "CaraMunich I") — kart doğru gösteriyor, veri eski adı taşıyor.
 - Tahıl Analizi Vienna'yı "Münih %27" diye adlandırıyor; "Roast %4" Chocolate + Carafa'yı (%12) saymıyor.
 - Brewday modu: Kaan "karışık ve düzgün çalışmıyor" dedi (09.12), yanlışlıkla başlattı, demlemeyi sohbetten yürüttü. Durum 'aktif' olan reçete "Planlananlar" sekmesinde, "Aktif 0" görünüyor. Brewday kullanılabilirlik turu gerekli (Kaan'dan hangi adımda takıldığı sorulacak).
 - oyl200 katalog zayıflaması %75–80 ↔ Omega %82–100 (karar 68).
 - mel > thracian_ruby metninde "(gelen kayıt)" iç ifadesi.
 - AI ≈ yolundaki şişe uyarısı TUZAK6 görevine alındı.
+
+## BÖLÜNME (Claude, 2026-12-22)
+KUCUK1 = **1A** (gorevler/KUCUK1A.md; ekranda yanlış görünenler, önce bu) → **1B** (bu dosyadaki madde 1–5; "FB1 raporundan sonra" şartı KALKTI) → FB1 → **1C** (köpük kuralı kaynakla yeniden + Brewday kullanım turu). "~28°L" çavdar notu: çavdar kayıtları bugün ~187°L yazıyor, 1A'da ayrıca iş yok.
