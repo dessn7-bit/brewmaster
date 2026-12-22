@@ -263,6 +263,18 @@ Claude doğrulaması (a30c009): diff yalnız beklenen 8 dosya; eklenen satırlar
 52. AĞ: kapalı listedeki bir kuruluşun kardeş alan adları da kapalı sayılır. rahrbsg.ca ve cora.ucc.ie'den alınan kaynaklar KABUL (açık, resmi depolar; bot koruması aşılmadı), ama bir site 403 verince aynı kuruluşun başka adresi aynı turda denenmez; P7 kuyruğunda, aynı hız kuralıyla denenir.
 53. B maddesi (66 ✅ → ⚠️) KABUL. Castle Malting föylerine dayanan alıntılar P7'de ilk sırada doğrulanır.
 
+## P7 SONRASI KARARLAR (Claude, 2026-12-22) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması (28df516): diff yalnız beklenen 8 dosya; eklenen satırlarda anahtar / Firebase / httpbin 0; HTML'de yalnız ND8 parti satırı. regresyon.mjs'teki üç ön koşul değişikliği KABUL (beklenen davranış aynı, sentetik / saklanan kayıtlar geri konuyor). Kaynak kontrolüm: Butik Bira BB-34 (%74–82, çökelme yüksek, 18–26 °C, "S-04 eşdeğer") tutuyor; Yakima Valley Target ikame satırı (Northern Brewer, Perle, Challenger) tutuyor. Liquid Culture sayfasını açamadım (askıda).
+
+54. oyl004 > wlp001 → ✅. Makaleyi (J. ASBC 2022, doi 10.1080/03610470.2022.2110645) Claude açtı: "The fingerprints of Chico yeast strains WLP001, OYL-004, WY-1056, IY-A07 shared 15 identical sequence tags". İkinci kaynak ters yöndeki kayıtla aynı (omegayeast.com West Coast Ale I). Fark metninde "parmak izi aynı" denir, "genom aynı" DENMEZ.
+55. mj_m31 ↔ wy3787 ❌ KALIR, askı kalkar: %82–92 değeri bugün iki satıcının ürün sayfasında da var (craftabrew.com, geterbrewed.com); %82–88 üreticinin kitapçığında.
+56. ÇELİŞEN AROMA LİSTESİ (target > nbrewer): ortak not sayısı kaynak çiftine göre değişiyorsa karar 48 gibi kısıtlayıcı olan yazılır → ⚠️ KABUL.
+57. STA1 / DIASTATICUS (güvenlik): yedek maya diastaticus (STA1+) ise ve istenen maya için kaynakta öyle bir beyan yoksa kayıt en çok ⚠️ olur (✅ olamaz) ve fark metni şu uyarıyla BAŞLAR: "Bu maya dekstrini de yiyebilir: FG günlerce aynı kalmadan şişeleme, şişe aşırı gazlanabilir ya da patlayabilir." Dayanak: Lallemand Best Practices – Diastaticus ("over-carbonation, exploding bottles or cans"). İki maya da diastaticus ise uyarı gerekmez. oyl200 ↔ k97 ⚠️ KALIR; k97 > oyl200 yönüne uyarı eklenir, oyl200 > k97 yönünde gerekmez. Diastaticus listesi yalnız kaynaklı beyandan çıkarılır (katalog, mevcut kayıt alıntıları, üretici sayfası); tahminle eklenmez.
+58. Sayfası açılmayıp eski sonucu değişmeyen 22 madde, 15 "bulunamadı" ve kaynaksız kalan 9 aynı tür + 36 tür dışı çift KABUL: bayrak açıkken süzülür, ND8'i tutmaz. Yeni kaynak turu YOK.
+59. Kuyruk dışı 8 istek bir kural ihlali (karar 43), sonuç kayıtlarını etkilemiyor; geriye dönük iş yok.
+60. METİN TEMİZLİĞİ (karar 42'nin tam ölçüsü): kural yalnız "ŞÜPHE / VARSAYIM" değil, "karar 22" gibi görev içi numaralar da ekrana çıkmaz. Claude ölçümü (fark + detay, "sil" hariç): P5 213 · P4 120 · P2 12 · P1 2 · P3 1 kayıt; kalem gerekçesi P5 58 · P4 2. ND8-SON'da hepsi temizlenir ve ND8-VERI'ye "ekran metninde süreç sözcüğü 0" denetimi eklenir.
+
 ## KUCUK1'E AKTARILACAK NOTLAR (Claude, 2026-12-09 — ND8 kapsamı DIŞI, ND8 bitince KUCUK1 görevine taşınır)
 - Köpük kuralı hatası (HTML ≈ 21360–21382) · Su ppm hesabında hacim notu · arama noktalamayı yok saymıyor ('mt hood').
 - Kızıl Çavdar Maltı (Hitit): katalog r:187 °L DOĞRU (hititmalt.com ürün sayfası "EBC 490-500", %1–5); muadil metinlerindeki "~28°L" ve "Kızıl Çavdar ✓ CaraMunich I" YANLIŞ (UYG2 açık işi kapanır). Karamela Arpa (Hitit) EBC 265–310, %1–10 → katalog r:109 tutarlı.
