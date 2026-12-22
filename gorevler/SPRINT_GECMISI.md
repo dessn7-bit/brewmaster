@@ -841,3 +841,10 @@ Bir sprintin ayrıntısını ararken: `grep -n "<SPRİNT ADI>" gorevler/SPRINT_G
 - **Yayınlanan dosyalar (git içeriği, LF md5):** Brewmaster_v2_79_10.html cc7ba08202b9038f901fb233606df650 · sw.js f0eb04422f31bab83e04b608998d6e22.
 - **Geri dönüş yolu:** BM_ND8 varsayılanı { muadil:false } + SW CACHE_VERSION +1.
 - **1j3z18'deki açıklar:** AI hükmünün ≈ yolunda şişe uyarısı YOK (karar 76, kodda doğrulandı) → KUCUK1'in ilk maddesi · mel > thracian_ruby "(gelen kayıt)" ifadesi → KUCUK1.
+
+### 1j3z20 — TUZAK6: tuzak seti sürüm 6 + AI yolunda şişe uyarısı (CC, 2026-12-22, b8515db, SW v131-548; gerçek AI çağrısı YOK)
+- **Set:** tests/tuzak_seti_v6.json (Claude yazdı, md5 738b6ef2…) doğrulama turuna (AD) ve 🧪 koşucuya (T3) bağlandı; AD.SET_SURUM 6, AD.PUANLAMA = setteki metin (sürüm 5 metni + EK 2), AD.KAPI null. Kart: "sürüm 6: 93 istem". tests/tuzak_seti.json (sürüm 5) aynen.
+- **Şişe güvenliği (ND8 karar 76):** A1.muadilDerece ≈ dönerken yeni maya BM_ND8.STA1'de, eski maya değilse fark metni BM_ND8.SISE_UYARI ile başlar; hüküm satırında ve AI paketinde görünür; BM_ND8.muadil kapalıyken yok. ⚠️ yolunda uyarı 140 karaktere sığıyor, kesme yerinde kaldı.
+- **AI'sız çözüm (93 istem, varsayılan bayraklar):** çözüm uyumsuzluğu 0, hüküm uyumsuzluğu 0, C grubu 12/12 ✅; parmak izi 7447d9ec/11233, hüküm dahil 432c4c72/15208.
+- **Testler:** yeni TUZAK6-SET · TUZAK6-COZUM · TUZAK6-SISE. DOG4-SET, DOG4-MOCK, DOG4B-SET puanlama kilidini sürüm 6 ile sınar; sürüm 5 parmak izleri aynen. Üç donmuş imza aynı, A1 farkı 0.
+- **Açık (dokunulmadı):** "… yerine Imperial A24 Dry Hop" sorusu belirsiz çözülüyor (addaki "Hop" miktar birimi sanılıyor) · ❌ kaydı olan çift (107 maya, 22 hop, 2 malt) özellik benzeriyse hüküm satırı yine "Tabloda kayıt yok" diyor · muadil derecesi "yok" olan maya değişikliğinde şişe uyarısı yok (TUZAK6 yalnız ≈ yolunu istedi; KUCUK1 adayı) · tests/tuzak_kos.mjs (komut satırı koşucusu) sürüm 5 okuyor.
