@@ -834,3 +834,10 @@ Bir sprintin ayrıntısını ararken: `grep -n "<SPRİNT ADI>" gorevler/SPRINT_G
 - **Ölçüm:** ✅ kayıt 346 → 350, ⚠️ 1065 → 1061, kapsama %85,6 aynı. Kapalı tablo 1j3z17'dekiyle aynı. Üç imza aynı, A1 farkı 0.
 - **Testler (yerel --case):** ND8 10/10 · ND3 7/7 · ND6 28/28 · ND7K 10/10 · UYG 16/16 · ISK 27/27 · karar 61'in 28 vakası yeşil. Buluttaki 625 vakalık koşu bu değişikliklerden önce.
 - **Açık:** mel > thracian_ruby metninde "(gelen kayıt)" iç ifadesi · AI hükmündeki _bmBenzerlik yolu şişe uyarısı göstermiyor olabilir (ölçülmedi).
+
+### 1j3z19 — ND8 YAYIN: main'e alma (CC, 2026-12-22, SW v131-547)
+- **Karar 72–76 (gorevler/ND8.md):** 1j3z18'deki DUR kalktı, onay "main'e al". Kod değişikliği yok; cc68fa5'ten sonra yalnız görev dosyası ve kayıtlar değişti. main 6f942be'den hızlı ileri alındı.
+- **Tam regresyon:** Claude bulutta cc68fa5 ile 625/625 (bayrak varsayılanı açık). CC yeniden koşmadı.
+- **Yayınlanan dosyalar (git içeriği, LF md5):** Brewmaster_v2_79_10.html cc7ba08202b9038f901fb233606df650 · sw.js f0eb04422f31bab83e04b608998d6e22.
+- **Geri dönüş yolu:** BM_ND8 varsayılanı { muadil:false } + SW CACHE_VERSION +1.
+- **1j3z18'deki açıklar:** AI hükmünün ≈ yolunda şişe uyarısı YOK (karar 76, kodda doğrulandı) → KUCUK1'in ilk maddesi · mel > thracian_ruby "(gelen kayıt)" ifadesi → KUCUK1.
