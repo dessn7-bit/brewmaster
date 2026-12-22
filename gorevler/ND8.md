@@ -294,6 +294,16 @@ Kaynak denetimi: rastgele 50 kayıttan 26'sının bütün değerleri, 7'sinin bi
 70. Ekranda ham katalog kimliği gösteren 36 metin ("smoked_oak>smoked" gibi) ürün adına çevrilir; ND8-VERI'ye "ekran metninde ham kimlik 0" denetimi eklenir.
 71. Dosya boyutu 5,40 → 7,00 MB KABUL (sıkıştırılmış aktarım 1,64 → 1,84 MB).
 
+## MAIN'E AL KARARI (Claude, 2026-12-22) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması (cc68fa5): diff beklenen 12 dosya, anahtar / Firebase 0. Bulutta TAM REGRESYON 625/625 (tek kol, 4823 sn, bayrak varsayılanı AÇIK). Kendi betiğimle ilk açılış ölçümü: sayfa hatası 0 · yedek adı yerine ham kimlik 0 · 404 veren eski Weyermann adresi canlı tabloda 0 · stokta S-04 + BB-35 varken US-05 satırında BB-35 önde · HA-18 özellik benzeri (≈) çıkınca şişe uyarısı görünüyor. İşareti değişen kayıt yalnız karar 66'nın dördü.
+
+72. CC'nin DUR'u DOĞRU karardı; bulgu düzeltildi, engel KALKTI → MAIN'E ALINIR.
+73. 28 yerine 30 vaka (ND2-ALIAS-ND6, ND2-ALIAS-ND6-ND7): KABUL, karar 66'nın sonucu.
+74. HA-18 istenirken La Belle / BE-134 yedeğinde uyarı çıkmaması: KABUL (HA-18 de dekstrini yiyor).
+75. Karar 66'nın makale cümlesi askıda DEĞİL: Claude özeti P7'de açıp cümleyi gördü (karar 54).
+76. AI hükmü ≈ yolunda şişe uyarısı YOK (kodda doğrulandı: A1.muadilDerece → _bmBenzerlik, uyarı eklenmiyor). Yayını tutmaz, çünkü canlı sürümde bu uyarı hiç yok; KUCUK1'in İLK maddesi.
+
 ## KUCUK1'E AKTARILACAK NOTLAR (Claude, 2026-12-09 — ND8 kapsamı DIŞI, ND8 bitince KUCUK1 görevine taşınır)
 - Köpük kuralı hatası (HTML ≈ 21360–21382) · Su ppm hesabında hacim notu · arama noktalamayı yok saymıyor ('mt hood').
 - Kızıl Çavdar Maltı (Hitit): katalog r:187 °L DOĞRU (hititmalt.com ürün sayfası "EBC 490-500", %1–5); muadil metinlerindeki "~28°L" ve "Kızıl Çavdar ✓ CaraMunich I" YANLIŞ (UYG2 açık işi kapanır). Karamela Arpa (Hitit) EBC 265–310, %1–10 → katalog r:109 tutarlı.
@@ -303,3 +313,5 @@ Kaynak denetimi: rastgele 50 kayıttan 26'sının bütün değerleri, 7'sinin bi
 - Tahıl Analizi Vienna'yı "Münih %27" diye adlandırıyor; "Roast %4" Chocolate + Carafa'yı (%12) saymıyor.
 - Brewday modu: Kaan "karışık ve düzgün çalışmıyor" dedi (09.12), yanlışlıkla başlattı, demlemeyi sohbetten yürüttü. Durum 'aktif' olan reçete "Planlananlar" sekmesinde, "Aktif 0" görünüyor. Brewday kullanılabilirlik turu gerekli (Kaan'dan hangi adımda takıldığı sorulacak).
 - oyl200 katalog zayıflaması %75–80 ↔ Omega %82–100 (karar 68).
+- ÖNCELİK 1 (şişe güvenliği): AI asistanının ≈ yolunda (A1.muadilDerece, "özellik") STA1 uyarısı yok (karar 76).
+- mel > thracian_ruby metninde "(gelen kayıt)" iç ifadesi.
