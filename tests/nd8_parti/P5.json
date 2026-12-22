@@ -13,8 +13,9 @@
   "hop:falconers_flight için not yazılmadı: giden iki yol sırada (YCH 429).",
   "katki:flaked_rye ve katki:flaked_wheat: ajan E not yazmamıştı (yalnız malt kataloğundaki eş kimliğin yolları var). Ana ajan \"bulunamadı\" + ŞÜPHE notu yazdı (adjunct tahıl ↔ tahıl karar 35'te yok) — E'nin flaked_corn / quinoa / buckwheat notlarıyla aynı kalıp.",
   "Doğrulayıcı düzeltmesi — 0. adım: Hop Alliance ikame tablosuna ilk hâlde bakılmamıştı → hitit_bg > nugget \"sil\" → ⚠️; nbrewer > hitit_bg gerekçesi düzeltildi; hitit_bg > target \"sil\" kaldı (bkz. adim0.duzeltme).",
-  "Doğrulayıcı düzeltmesi — katki:bergamot_kabuk_kuru, katki:bergamot_meyve, katki:kereceli: alt ajan F'nin \"arandı\" kaydının izi (indirilen sayfa / sorgu) doğrulanamadı → notlar kaldırıldı, kalemler P6'ya aktarıldı (aranmadan not yok).",
-  "Doğrulayıcı gözlemi — sırada 429: mangrovejacks.com, omegayeast.com ve northernbrewer.com için kaydedilen \"429\" yanıtlarının gövdesi aynı (\"local_rate_limited\"); sınırın siteden mi ortak bir ağ katmanından mı geldiği belirlenemedi. P6 sırada turunda (karar 31) bu sitelerin 429'u \"sitenin sınırı\" diye varsayılmamalı."
+  "Doğrulayıcı düzeltmesi — katki:bergamot_kabuk_kuru, katki:bergamot_meyve, katki:kereceli ve (2. turda) aynı aileden katki:bergamot: alt ajanın \"arandı\" / \"kaynak bulunamadı\" kaydının izi (indirilen sayfa / sorgu) doğrulanamadı → notlar kaldırıldı, kalemler P6'ya aktarıldı (aranmadan not yok).",
+  "Doğrulayıcı gözlemi — sırada 429: mangrovejacks.com, omegayeast.com ve northernbrewer.com için kaydedilen \"429\" yanıtlarının gövdesi aynı (\"local_rate_limited\"); sınırın siteden mi ortak bir ağ katmanından mı geldiği belirlenemedi. P6 sırada turunda (karar 31) bu sitelerin 429'u \"sitenin sınırı\" diye varsayılmamalı.",
+  "Doğrulayıcı 2. tur gözlemi — P2.json \"sırada\" listesindeki hitit_bg girdileri güncellenmedi (önceki partinin dosyası): ters yönler (nugget > hitit_bg, target > hitit_bg) ve HopsDirect / Yakima Chief adresleri P6 sırada turunda ele alınır; hitit_bg > nugget artık kayıtlı."
  ],
  "adim0": {
   "karar": "Karar 29 (yerel çeşit vekil kuralı): Hitit Malt kendi sayfasında ürünün Brewers Gold olduğunu ve alfa %12,5 olduğunu söylüyor → Brewers Gold ikame tabloları vekil olarak kullanılır; sayısal değer Hitit sayfasından.",
@@ -9689,12 +9690,6 @@
    ],
    "parti": "P5"
   },
-  "katki:bergamot": {
-   "durum": "bulunamadi",
-   "gerekce": "Aynı maddenin başka formları (bergamot_kabuk_kuru — katalog çift kaydı olabilir, bergamot_meyve, puturlu_bergamot) katalogda var; kaynak bulunamadı.",
-   "kaynak": [],
-   "parti": "P5"
-  },
   "katki:beyaz_cay": {
    "durum": "bulunamadi",
    "gerekce": "ŞÜPHE: aynı bitki (Camellia sinensis çayı) ama farklı işleme ürünü; karar 35d \"aynı madde\" tanımı işleme farkını kapsıyor mu belirsiz (Claude kararı gerekir); miktar ayarı kaynağı da yok.",
@@ -13063,7 +13058,8 @@
   "katki:co2_sivi",
   "katki:bergamot_kabuk_kuru",
   "katki:bergamot_meyve",
-  "katki:kereceli"
+  "katki:kereceli",
+  "katki:bergamot"
  ],
  "sinifDenetim": {
   "snf_candi_koyu": {
@@ -13806,6 +13802,14 @@
   {
    "kalem": "kakao_yag",
    "not": "kalem notu \"yok\" → \"bulunamadı\": ŞÜPHE: aynı ham madde (kakao), farklı fraksiyon — karar 35'te karşılığı açık değil (35d \"aynı maddenin başka formu\" mu, \"farklı madde\" mi); Claude kararı (görev metni gereği \"bulunamadı\")."
+  },
+  {
+   "kalem": "mavi_kelebek",
+   "not": "kalem notu \"yok\" (ajan gerekçesi \"tat / renk kimliği tek\"): karar 35d yalnız tat katkısından söz ediyor; renk için kullanılan katkıda aynı gerekçe geçerli mi — Claude kararı."
+  },
+  {
+   "kalem": "spirulina",
+   "not": "kalem notu \"yok\" (ajan gerekçesi \"tat / renk kimliği tek\"): karar 35d yalnız tat katkısından söz ediyor; renk için kullanılan katkıda aynı gerekçe geçerli mi — Claude kararı."
   }
  ],
  "siradaNotu": "Bu partide \"429\" diye kaydedilen yanıtların en az bir kısmının gövdesi \"local_rate_limited\" (mangrovejacks.com, omegayeast.com, northernbrewer.com) — sınırın kaynağı (site ↔ ortak ağ katmanı) belirlenemedi; alt ajan F northernbrewer.com'a 3,7 sn içinde 3 istek, alt ajan C ve D brief'in \"deneme\" listesindeki omegayeast.com / mangrovejacks.com'a toplam 5 istek attı (brief ihlali, doğrulayıcı bulgusu)."

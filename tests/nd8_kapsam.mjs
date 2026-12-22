@@ -52,7 +52,8 @@ const SU_TUZU = ['cacl2', 'caco3', 'caso4', 'mgso4', 'nacl', 'nahco3', 'laktik']
 //   Kalem başına süre yine ÖLÇÜLEMEDİ (toplu indirme + toplu yazma). Yeni varsayım: kayıt 0,17 · yol 0,33 · sınıf 0,17 dk.
 //   UYARI: P5 katkı ağırlıklıydı; 178 katkının çoğu karar 35d kısayoluyla (araştırmasız "farklı madde") kapandı → malt / hop / maya ağırlıklı bir parti için iyimser olabilir.
 //   Birleştirme 60 dk KALDI: P5'te ölçülen taban 56 dk (ajanlar bittikten sonra derleme + alıntı denetimi + testler 24 dk · bağımsız doğrulayıcı 32 dk).
-//   Doğrulayıcı düzeltme turu AYRICA ≈ 60 dk sürdü (düzeltme + yeniden doğrulama; başka oturumun bellek kullanımı yüzünden test beklemesi dahil) → düzeltme turu çıkan parti 2 saati aşar.
+//   Doğrulayıcı düzeltme turu AYRICA sürdü: 16:32'de başladı, 17:00 itibarıyla 28 dk (düzeltme + testler + yeniden doğrulama; başka oturumun bellek kullanımı yüzünden ≈ 5 dk test beklemesi dahil;
+//   son küçük tur bu ölçüme dahil değil) → düzeltme turu çıkan parti 2 saati aşabilir.
 const SURE = { kayitDk: 0.17, yeniYolDk: 0.33, sinifDk: 0.17, ajan: 6, birlesDk: 60, payDk: 15, partiDk: 120, olcum: 'P5 2026-12-06' };
 const PARTI_IS_DK = (SURE.partiDk - SURE.birlesDk - SURE.payDk) * SURE.ajan; // bir partiye sığan tek iş parçacığı dakikası (15 dk tahmin payı bırakılır)
 
