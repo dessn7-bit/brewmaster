@@ -30,7 +30,7 @@ const KOK = path.resolve(__dirname, '..'), HTML_AD = 'Brewmaster_v2_79_10.html',
 const argv = process.argv.slice(2);
 const arg = ad => { const a = argv.find(x => x === '--' + ad || x.startsWith('--' + ad + '=')); return !a ? null : a.includes('=') ? a.split('=').slice(1).join('=') : true; };
 const JSON_CIKTI = !!arg('json'), LISTE = typeof arg('liste') === 'string' ? arg('liste') : null, STOKSUZ = !!arg('stoksuz');
-const ND8 = typeof arg('nd8') === 'string' ? arg('nd8') : null; // SPRINT ND8-2: --nd8=acik|kapali → BM_ND8.muadil (yoksa uygulamanın varsayılanı)
+const ND8 = typeof arg('nd8') === 'string' ? arg('nd8') : LISTE ? 'kapali' : null; // SPRINT ND8-2: --nd8=acik|kapali → BM_ND8.muadil (yoksa uygulamanın varsayılanı)
 if (LISTE && ND8 === 'acik') { console.error('--liste yalnız BM_ND8 KAPALI üretilir (iş listesi veri düzeyidir; açıkken kaynaksız kayıtlar tablodan süzülür)'); process.exit(2); }
 // SPRINT ND8-2 (karar 5): su tuzu / asit anahtarları katalog kalemi değil, ND8 kapsamı DIŞI — iş listesine girmez, ayrı satırda sayılır
 const SU_TUZU = ['cacl2', 'caco3', 'caso4', 'mgso4', 'nacl', 'nahco3', 'laktik'];
