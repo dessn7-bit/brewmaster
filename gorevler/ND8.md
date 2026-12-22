@@ -249,6 +249,20 @@ Claude doğrulaması (1e5ce77): diff yalnız 8 beklenen dosya; eklenen satırlar
 43. SIRADA TURU AYRI PARÇA (P7): P6 yalnız kalemler + bu kararların uygulanması. Bütün partilerin "sırada" listesi (181 madde; 429 · 403 · 404 · belirsiz) P7'de TEK kuyruktan, site başına dakikada en çok 1 istekle, paralel ajan olmadan işlenir. Aynı "local_rate_limited" gövdesinin üç ilgisiz siteden gelmesi ortak bir ağ katmanını düşündürüyor (kanıtlanmadı): P7 önce bir kontrol sitesiyle bunu sınar. Alt ajanların kapalı listedeki sitelere istek atması (P5 brief ihlali) P6'da tekrarlanmaz: kapalı liste koşucu betikte zorunlu.
 44. ND8-SON'a not: ND8-MOTOR ön koşulu (kaynaksız çift > 20) partiler ilerledikçe düşer; eşik yeniden düşürülmez, vaka sentetik kayıtla kurulur.
 
+## P6 SONRASI KARARLAR (Claude, 2026-12-22) — yukarıdakilerle çelişirse BU bölüm geçerli
+
+Claude doğrulaması (a30c009): diff yalnız beklenen 8 dosya; eklenen satırlarda anahtar / Firebase / httpbin 0; HTML'de yalnız ND8 parti satırı. regresyon.mjs sentetik çift değişikliği KABUL (karar 44'e uygun, kayıtlar geri alınıyor). Kaynak kontrolüm: Hop Alliance Mount Hood / Topaz / Celeia / Premiant satırları birebir; BarthHaas Topaz etiketleri "Grapefruit, Cherry, Orange, Tobacco, Peach" birebir; YouWish bal tozu "48% Honey Powder and 52% Maltodextrin", 32,6 g şeker birebir; YCH Cryo föyü "dosed at 40-50% of T-90" birebir. Testler CC'nin son commit'inde yeşil (ND8 10/10 · ND3 7/7 · UYG 16/16 · ND6 28/28).
+
+45. VARSAYIMLAR KABUL: genel "citrus" ile adı geçen narenciye ortak not sayılır; ortak not tek kaynak çifti içinde sayılır (iki kaynağın listesi birleştirilmez).
+46. AYNI BELGEDE ÖZEL SATIR genel satırdan önce gelir: ekg için belge EKG'yi ayrı satırda sayıyorsa o satır kullanılır, "Golding" satırı değil → ekg ↔ styrian ❌ KABUL (karar 38 yalnız belge EKG'yi ayrı saymıyorsa geçerli).
+47. RENKLİ ŞEKERLER: 40h yalnız renkli şeker / şurup ↔ renkli şeker / şurup (candi, muscovado, light_brown, koyu candy) içindir. Renkli / aromalı ↔ nötr şeker 40g'dir (⚠️; renk ve tat kaybı fark metninde). P6 uygulaması (candi ↔ nötr ⚠️, muscovado ↔ light_brown 40h) KABUL.
+48. ÇELİŞEN ÜRETİCİ DEĞERİ (mj_m31 ↔ wy3787 gibi): ölçüt iki değerle de hesaplanır; sonuç aynıysa o yazılır, değişiyorsa DAHA KISITLAYICI olan (❌) yazılır, fark metninde iki değer ve kaynakları belirtilir. mj_m31 ↔ wy3787 → ❌ (P7'de iki kaynakla yazılır).
+49. PEKMEZ ve benzeri pişirilmiş / kaynatılıp koyultulmuş meyve şurupları "farklı işleme ürünü"dür (40i): meyve ↔ pekmez ❌ (yazılmaz; ✅ / ⚠️ duruyorsa "sil"). Pekmez ↔ nötr şeker 40g ile ⚠️ olabilir. P7'de P6 kayıtları düzeltilir. Pişirilmemiş konsantre / püre 40i'de "form"dur (⚠️).
+50. ŞURUPLAR: sorgum ↔ rice_syrup 40g kapsamındadır (aromalı ↔ nötr): ⚠️ KABUL; 40m yalnız tahıl (flake / ham / ezme) içindir.
+51. TÜR DIŞI TEK YOL: kalemin tek olası muadili başka türde kayıtlı aynı ürünse (ör. malt:muscovado ↔ katki:muscovado, malt:candy_drk, malt:light_brown, malt:bal) araştırma YAPILMAZ: not "bulunamadı", gerekçe "aynı ürün katalogda başka türde kayıtlı", katalog_bulgu.json'a çift kimlik olarak eklenir. P7'nin 44 kaleminin çoğu böyle.
+52. AĞ: kapalı listedeki bir kuruluşun kardeş alan adları da kapalı sayılır. rahrbsg.ca ve cora.ucc.ie'den alınan kaynaklar KABUL (açık, resmi depolar; bot koruması aşılmadı), ama bir site 403 verince aynı kuruluşun başka adresi aynı turda denenmez; P7 kuyruğunda, aynı hız kuralıyla denenir.
+53. B maddesi (66 ✅ → ⚠️) KABUL. Castle Malting föylerine dayanan alıntılar P7'de ilk sırada doğrulanır.
+
 ## KUCUK1'E AKTARILACAK NOTLAR (Claude, 2026-12-09 — ND8 kapsamı DIŞI, ND8 bitince KUCUK1 görevine taşınır)
 - Köpük kuralı hatası (HTML ≈ 21360–21382) · Su ppm hesabında hacim notu · arama noktalamayı yok saymıyor ('mt hood').
 - Kızıl Çavdar Maltı (Hitit): katalog r:187 °L DOĞRU (hititmalt.com ürün sayfası "EBC 490-500", %1–5); muadil metinlerindeki "~28°L" ve "Kızıl Çavdar ✓ CaraMunich I" YANLIŞ (UYG2 açık işi kapanır). Karamela Arpa (Hitit) EBC 265–310, %1–10 → katalog r:109 tutarlı.
