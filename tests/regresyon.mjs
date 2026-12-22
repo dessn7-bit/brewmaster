@@ -18581,11 +18581,17 @@ const CASELER = [
       const tipi = id => ['malt', 'hop', 'maya'].find(t => KAT[t].some(k => k.id === id && !k.birlesik));
       // maya: suş kodu köprüsü (aynı kod / satıcı beyanı) ve ters yön kaynaklı ✅ MUADIL'den bağımsız aday üretir → bu çiftler motor sınamasının dışında (köprüyü ND8-MAYA-KOPRU sınar)
       const kopru = (t, a, b) => t === 'maya' && ((window._mayaKod(a) && window._mayaKod(a) === window._mayaKod(b)) || (MUADIL[b] || []).some(z => z && z.id === a && String(z.fark || '').trim().indexOf('✅') === 0));
+      // ND8 P6 (karar 44): gerçek kaynaksız çift partiler ilerledikçe azalır → eşik düşürülmez, tür başına 8 SENTETİK kaynaksız ⚠️ çift eklenir (hiç muadil kaydı ve suş kodu olmayan kalemler; bitince geri alınır)
+      const kayitli = new Set(); Object.keys(MUADIL).forEach(a => { kayitli.add(a); (MUADIL[a] || []).forEach(m => m && kayitli.add(m.id)); }); Object.keys(window._BM_ND8_MUADIL || {}).forEach(c => c.split('>').forEach(i => kayitli.add(i)));
+      const t00 = JSON.stringify(MUADIL), sent = [];
+      ['malt', 'hop', 'maya'].forEach(t => { const bos = KAT[t].filter(k => !k.birlesik && tipi(k.id) === t && !kayitli.has(k.id) && !(t === 'maya' && window._mayaKod(k.id))), hed = KAT[t].filter(k => !k.birlesik && tipi(k.id) === t && kayitli.has(k.id) && !(t === 'maya' && window._mayaKod(k.id)));
+        bos.slice(0, 8).forEach((k, i) => { const h = hed[i]; if (h) { MUADIL_ESKI[k.id] = [{ id: h.id, ad: h.ad, fark: '⚠️ ND8 sentetik kaynaksız kayıt', detay: '' }]; sent.push(k.id); } }); });
+      B.uygula();
       const ciftler = []; Object.keys(MUADIL).forEach(a => { const t = tipi(a); if (!t) return; (MUADIL[a] || []).forEach(m => { if (m && m.id && m.id !== a && KAT[t].some(k => k.id === m.id) && (bas(m, '✅') || bas(m, '⚠️')) && !kopru(t, a, m.id) && !(window._BM_ND8_MUADIL || {})[a + '>' + m.id]) ciftler.push({ t, a, b: m.id, kaynakli: kk(m), isaret: bas(m, '✅') ? 2 : 3 }); }); });
       const ad = (t, id) => (KAT[t].find(k => k.id === id) || {}).ad || id;
       const sor = c => { STOK.length = 0; STOK.push({ id: 'n8m', ad: ad(c.t, c.b), refId: c.b, g: GR[c.t], miktar: 500, birim: c.t === 'malt' ? 'kg' : c.t === 'maya' ? 'paket' : 'g' }); return window._bmIkameAday({ tip: c.t, id: c.a, gerek: 1, birim: c.t === 'malt' ? 'kg' : c.t === 'maya' ? 'pk' : 'g', rol: 'aci' }).find(z => z.id === c.b) || null; };
       const ksz = ciftler.filter(c => !c.kaynakli), kyn = ciftler.filter(c => c.kaynakli);
-      __REG.ok('ön koşul: kaynaksız (' + ksz.length + ') ve kaynaklı (' + kyn.length + ') malt / hop / maya çiftleri var', ksz.length > 20 && kyn.length > 20); // ND8 P5: parti kaydı almamış kaynaksız çift 92'ye indi (partiler ilerledikçe azalır) → eşik 100 → 20; beklenen davranış aynı
+      __REG.ok('ön koşul: kaynaksız (' + ksz.length + '; sentetik ' + sent.length + ') ve kaynaklı (' + kyn.length + ') malt / hop / maya çiftleri var', ksz.length > 20 && kyn.length > 20); // ND8 P5: parti kaydı almamış kaynaksız çift 92'ye indi (partiler ilerledikçe azalır) → eşik 100 → 20; beklenen davranış aynı
       // KAPALI: kaynaksız ⚠️ derece 3 (eski); sayısal alan yok
       let eskiOk = 0; const eskiH = []; ksz.forEach(c => { const z = sor(c); if (z && z.derece === c.isaret && !('sayisal' in z)) eskiOk++; else eskiH.push(c.a + '>' + c.b + ':' + (z ? z.derece : '-')); });
       __REG.ok('KAPALI: ' + ksz.length + ' kaynaksız çiftin hedefi stokta → derece ' + '2/3 (tablodaki işareti), sayısal alan yok', eskiOk === ksz.length, eskiH.slice(0, 5).join(' | '));
@@ -18595,7 +18601,8 @@ const CASELER = [
       let kOk = 0, sOk = 0; const kH = []; kyn.forEach(c => { const z = sor(c); if (z && z.derece === c.isaret && z.kaynak && z.kaynak.url) { kOk++; const s = String(z.sayisal || ''), t0 = KAT[c.t].find(k => k.id === c.a), t1 = KAT[c.t].find(k => k.id === c.b), bekle = c.t === 'malt' ? true : c.t === 'hop' ? (t0.aa > 0 && t1.aa > 0) : (Array.isArray(t0.atu) && Array.isArray(t1.atu)); if (bekle ? (c.t === 'malt' ? /renk .* °L → .* °L/.test(s) : c.t === 'hop' ? /alfa %.* → %/.test(s) : /zayıflama %.* → %/.test(s)) : !s) sOk++; else kH.push('sayısal ' + c.a + '>' + c.b); } else kH.push(c.a + '>' + c.b + ':' + (z ? z.derece : '-')); });
       __REG.ok('AÇIK: ' + kyn.length + ' kaynaklı çift derece 2 / 3 kalır, kaynak alanı dolu', kOk === kyn.length, kH.slice(0, 5).join(' | '));
       __REG.ok('AÇIK: kaynaklı adayların hepsinde sayısal fark (malt renk °L · hop alfa · maya zayıflama)', sOk === kyn.length, kH.slice(0, 5).join(' | '));
-      B.muadil = false; B.uygula(); STOK.length = 0; JSON.parse(yedek).forEach(x => STOK.push(x));
+      sent.forEach(a => { delete MUADIL_ESKI[a]; delete MUADIL[a]; }); B.muadil = false; B.uygula(); STOK.length = 0; JSON.parse(yedek).forEach(x => STOK.push(x));
+      __REG.ok('sentetik kayıtlar geri alındı, tablo başlangıçla birebir', JSON.stringify(MUADIL) === t00);
       return __REG.al();
     })
   },
