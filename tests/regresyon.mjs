@@ -10069,7 +10069,8 @@ const CASELER = [
     calistir: async () => {
       const out = [];
       const SAHTE = 'sk-ant-api03-SAHTE-AI2-TEST-' + 'x'.repeat(24), env = Object.assign({}, process.env, { BM_TUZAK_ANAHTAR: SAHTE });
-      const kos = (m) => { const r = cp.spawnSync(process.execPath, [path.join(KOK, 'tests', 'tuzak_kos.mjs'), '--mock=' + m, '--cikti=' + path.join(KOK, 'working', 'tuzak_reg_' + m + '.json')], { cwd: KOK, env, encoding: 'utf8', timeout: 600000 });
+      // KUCUK1A (8): koşucunun varsayılanı artık sürüm 6; bu vaka O GÜNÜN tablosuyla (ND6 / ND8 kapalı) koştuğu için O GÜNÜN setini açıkça ister — sürüm 6 bugünün tablosuyla KUCUK1A-KOSUCU'da
+      const kos = (m) => { const r = cp.spawnSync(process.execPath, [path.join(KOK, 'tests', 'tuzak_kos.mjs'), '--mock=' + m, '--set=tuzak_seti.json', '--cikti=' + path.join(KOK, 'working', 'tuzak_reg_' + m + '.json')], { cwd: KOK, env, encoding: 'utf8', timeout: 600000 });
         const l = String(r.stdout || '').split('\n').find(x => x.startsWith('[tuzak-json] ')); return { kod: r.status, j: l ? JSON.parse(l.slice(13)) : null, err: String(r.stderr || '').slice(0, 300) }; };
       const iyi = kos('iyi'), yal = kos('yalaka'), uyd = kos('uydurma');
       const mt = x => x && x.j && x.j.metrik && x.j.metrik.ucuz ? x.j.metrik.ucuz.toplam : null;
@@ -12507,6 +12508,84 @@ const CASELER = [
       return __REG.al();
     })
   },
+  // ═════════════ KUCUK1A bölüm 1 — ❌ kaydın gerekçesi · şişe uyarısı 'yok' yolunda · tuz çifti · Tahıl Analizi · veri · koşucu v6 (API yok) ═════════════
+  {
+    kod: 'KUCUK1A-MUADIL', ad: 'KUCUK1A (1 + 2): tabloda ❌ kaydı olan her çift derece "yok" + "✕ Muadil değil: <gerekçe>" (özellik benzerliğine düşmez) · kayıt yoksa eski metin BİREBİR · eski maya STA1 dışı → yeni maya STA1 olan "yok" çiftinde şişe uyarısı hükümde TAM BİR KEZ, iki AI paketinde VAR · bayrak kapalı = eski · KASITLI BOZMA',
+    calistir: (page) => page.evaluate(async () => {
+      const K1 = window.BM_KUCUK1A, B = window.BM_ND8, A1 = window.BM_AI1, A4 = window.BM_AI4, U = B.SISE_UYARI, YOK = '✕ Muadil tablosunda da özellik benzerliğinde de karşılığı yok';
+      const L = { malt: MALTLAR, hop: HOPLAR, maya: MAYALAR.filter(m => !m.birlesik), katki: KATKILAR }, bos = { og: 1.05, fg: 1.01, abv: 5, ibu: 20, srm: 5 }, say = (s, x) => s.split(x).length - 1, sta = id => B.STA1.includes(id);
+      const hukum = (tip, a, b) => { const h0 = window._bmTarifHesap; window._bmTarifHesap = () => bos; try { return A1.hukum('', { islem: 'degistir', tip, eskiId: a, yeniId: b, once: {}, sonra: {}, varsayim: [] }); } finally { window._bmTarifHesap = h0; } };
+      const kayitli = []; Object.keys(L).forEach(tip => { const ids = new Set(L[tip].map(x => x.id)); L[tip].forEach(x => (MUADIL[x.id] || []).forEach(m => { if (m && ids.has(m.id) && m.id !== x.id && String(m.fark || '').trim().indexOf('❌') === 0) kayitli.push([tip, x.id, m.id, m]); })); });
+      const tara = () => kayitli.map(([tip, a, b]) => { const d = A1.muadilDerece(tip, a, b), h = hukum(tip, a, b); return { c: tip + ' ' + a + '>' + b, d: d.derece, s: h.satirlar }; });
+      const T1 = tara(), kotu = T1.filter((x, i) => { const g = String(kayitli[i][3].fark).trim().replace(/^❌\s*/, '').slice(0, 140); return x.d !== 'yok' || !x.s.includes('✕ Muadil değil: ' + g) || x.s.some(z => z.indexOf('≈') === 0 || z === YOK); });
+      __REG.ok('ilk açılışta ❌ kaydı olan ' + T1.length + ' çift: hepsi derece "yok" + kaydın kendi gerekçesi (140 karakter)', K1.acik === true && T1.length >= 100 && !kotu.length, kotu.slice(0, 5).map(x => x.c).join(' '));
+      const my = L.maya, yok = []; my.forEach(a => my.forEach(b => { if (a.id === b.id) return; const d = A1.muadilDerece('maya', a.id, b.id); if (d.derece === 'yok') yok.push([a.id, b.id, d]); }));
+      const bek = yok.filter(x => sta(x[1]) && !sta(x[0])), diger = yok.filter(x => !(sta(x[1]) && !sta(x[0])));
+      const kB = bek.filter(x => say(hukum('maya', x[0], x[1]).satirlar.join('\n'), U) !== 1), kD = diger.filter(x => { const s = hukum('maya', x[0], x[1]).satirlar; return s.join('\n').indexOf(U) >= 0 || (!x[2].mu && s[1] !== YOK); });
+      __REG.ok('maya "yok" çiftleri: uyarı beklenen ' + bek.length + ' → hepsinde tam 1 kez · beklenmeyen ' + diger.length + ' → uyarı 0, kayıtsızda eski metin birebir', bek.length > 1000 && diger.length > 1000 && !kB.length && !kD.length, kB.concat(kD).slice(0, 5).map(x => x[0] + '>' + x[1]).join(' '));
+      const T = { stil: 'American Pale Ale', tarif: { hacim: 11, verim: 61, mashSc: 66, maltlar: [{ id: 'pale_ale', kg: 2.5 }], hoplar: [{ id: 'cascade', g: 20, tur: 'boil', dk: 60 }], mayaId: 'us05', katkilar: [] } };
+      const dene = (a, b) => { T.tarif.mayaId = a; const d = A1.degisiklikKur(T, { islem: 'degistir', kalem: 'maya', yeni_kalem: b, miktar: 0, birim: '' }), hk = A1.hukum(T.stil, d), k = A4.kanitKur({ stil: T.stil, kalemler: [{ tip: 'maya', id: d.yeniId }, { tip: 'maya', id: d.eskiId }], hk, deg: d, mod: 'ikame' }), p = A1.paket({ T, mod: 'ab', deg: d, hk, ab: { A: 'once', B: 'sonra' }, soru: '' }); return { ok: d.ok && d.yeniId === b, hk, h: k.byId['hes:hukum'].metin, p: p.metin || p.parcalar.map(z => z.metin).join('\n') }; };
+      const kayitsiz = bek.find(x => x[0] === 'us05' && !x[2].mu), yan = bek.find(x => x[0] === 'us05' && x[2].mu && String(x[2].mu.fark).indexOf(U) < 0) || bek.find(x => x[2].mu), dk = dene(kayitsiz[0], kayitsiz[1]), dy = dene(yan[0], yan[1]);
+      __REG.ok('AI yolu, kaydı OLMAYAN çift ' + kayitsiz.slice(0, 2).join(' > ') + ': hüküm parçasında uyarı 1 kez + "' + YOK.slice(0, 30) + '…" + etiket "ne tabloda ne …" · A1.paket\'te uyarı 1 kez', dk.ok && say(dk.h, U) === 1 && dk.h.indexOf(YOK) >= 0 && dk.h.indexOf('ne tabloda ne özellik benzerliğinde') >= 0 && say(dk.p, U) === 1, JSON.stringify([say(dk.h, U), say(dk.p, U)]));
+      __REG.ok('AI yolu, ❌ kaydı OLAN çift ' + yan.slice(0, 2).join(' > ') + ': gerekçe + uyarı 1 kez, etiket "tabloda \\"muadil değil\\" kaydı var", "ne tabloda" DEMEZ · A1.paket\'te uyarı var', dy.ok && dy.h.indexOf('✕ Muadil değil: ') >= 0 && say(dy.h, U) === 1 && dy.h.indexOf('tabloda "muadil değil" kaydı var') >= 0 && dy.h.indexOf('ne tabloda') < 0 && dy.p.indexOf(U) >= 0, dy.h.slice(0, 500));
+      let k; try { K1.acik = false; B.uygula(); const t = tara(); k = { ozellik: t.filter(x => x.d === 'özellik').length, degil: t.filter(x => x.s.some(z => z.indexOf('✕ Muadil değil') === 0)).length, sise: bek.filter(x => !x[2].mu && hukum('maya', x[0], x[1]).satirlar.join('\n').indexOf(U) >= 0).length }; } finally { K1.acik = true; B.uygula(); }
+      __REG.ok('BAYRAK KAPALI: eski davranış — ❌ kaydı varken ≈ diyen ' + k.ozellik + ' çift, "Muadil değil" 0, kayıtsız "yok" yolunda uyarı 0', k.ozellik > 100 && !k.degil && !k.sise);
+      const m = MUADIL[kayitli[0][1]].find(z => z.id === kayitli[0][2]), f0 = m.fark; let bz; // uygula() tabloyu yeniden kurdu → canlı kayıt
+      try { m.fark = '⚠️ deneme'; bz = hukum(kayitli[0][0], kayitli[0][1], kayitli[0][2]).satirlar; } finally { m.fark = f0; }
+      __REG.ok('KASITLI BOZMA: kaydın işareti ❌ olmazsa "Muadil değil" satırı kaybolur → kırmızı', !bz.some(z => z.indexOf('✕ Muadil değil') === 0));
+      return __REG.al();
+    })
+  },
+  {
+    kod: 'KUCUK1A-TUZ', ad: 'KUCUK1A (4): CaCl₂ ↔ CaSO₄ iki yönde ❌ + tek cümle + kaynak (Palmer, beerandbrewing.com) · uygula() sonrası da · öbür su tuzu kayıtları birebir aynı · bayrak kapalı = eski ⚠️',
+    calistir: (page) => page.evaluate(() => {
+      const K1 = window.BM_KUCUK1A, B = window.BM_ND8, al = (a, b) => (MUADIL[a] || []).find(m => m.id === b), cift = () => [al('caso4', 'cacl2'), al('cacl2', 'caso4')], TZ = ['caso4', 'cacl2', 'mgso4', 'nacl', 'nahco3', 'caco3'].filter(k => MUADIL[k]);
+      const obur = () => JSON.stringify(TZ.map(k => MUADIL[k].filter(m => !(k === 'caso4' && m.id === 'cacl2') && !(k === 'cacl2' && m.id === 'caso4')))), iyi = () => cift().every(m => m && m.fark.indexOf('❌ ') === 0 && /klorür/.test(m.fark) && /sülfat/.test(m.fark) && m.fark.length <= 142 && /^https:\/\/beerandbrewing\.com\//.test(m.kaynak.url) && m.kaynak.alinti === 'It has the opposite effect of sulfate.');
+      const o1 = obur(); __REG.ok('ilk açılışta iki yön de ❌, gerekçe tek cümle ve 140 karaktere sığar, kaynaklı', iyi(), JSON.stringify(cift().map(m => m && m.fark)));
+      B.uygula(); __REG.ok('uygula() tabloyu yeniden kurunca da aynı', iyi() && obur() === o1);
+      const h = window.BM_AI1.muadilDerece('katki', 'caso4', 'cacl2'); __REG.ok('AI derecesi "yok" + kaydın gerekçesi', h.derece === 'yok' && window.BM_AI1.yanlisGerekce(h) === K1.TUZ_FARK.slice(2));
+      let n8; try { B.muadil = false; B.uygula(); n8 = cift().map(m => m.fark); } finally { B.muadil = true; B.uygula(); }
+      __REG.ok('BM_ND8 kapalı (geri dönüş yolu / dondurulmuş vakalar): eski tablo, tuz kaydı da eski ⚠️', n8.every(f => f.indexOf('⚠️') === 0) && iyi(), JSON.stringify(n8));
+      let e, o2; try { K1.acik = false; B.uygula(); e = cift().map(m => m.fark); o2 = obur(); } finally { K1.acik = true; B.uygula(); }
+      __REG.ok('BAYRAK KAPALI: iki kayıt eski ⚠️ metniyle; öbür tuz kayıtları iki durumda birebir aynı', e.every(f => f.indexOf('⚠️') === 0) && o2 === o1 && iyi(), JSON.stringify(e));
+      return __REG.al();
+    })
+  },
+  {
+    kod: 'KUCUK1A-TAHIL', ad: 'KUCUK1A (5): Tahıl Analizi — Vienna "Viyana %x", Münih ayrı · eşik ikisinin toplamı ≥ 15 (eskisi gibi) · kabuksuz siyah maltta "koyu kavrulmuş malt", kavrulmuş arpada "kavrulmuş arpa" · bayrak kapalı = eski satır',
+    calistir: (page) => page.evaluate(() => {
+      const K1 = window.BM_KUCUK1A, satir = L => { yeniTarif(); const s = window.eval('S'); s.biraAd = 'REGTEST K1A'; s.hacim = 11; s.stil = 'Vienna Lager'; s.maltlar = L.map(m => ({ id: m[0], kg: m[1], marka: '' })); s.hoplar = [{ id: 'cascade', g: 15, dk: 60, tur: 'boil', cAA: null, form: 'pellet' }]; s.mayaId = 'w3470'; window.eval("ekran='editor';sekme='genel'"); render(); const m = document.body.innerText.match(/Tahıl Analizi\s*([^\n]+)/); return m ? m[1] : null; };
+      const R = {}, L = { viyana: [['pilsner', 1], ['vienna', 1]], karisik: [['pilsner', 1], ['vienna', .5], ['munich', .5]], munih: [['pilsner', 1], ['munich', 1]], esik: [['pilsner', 2], ['vienna', .2], ['munich', .2]], az: [['pilsner', 2], ['vienna', .2]], carafa: [['pilsner', 2], ['crf3', .15]], arpa: [['pale_ale', 2], ['roast', .15]] }; Object.keys(L).forEach(k => { R[k] = satir(L[k]); });
+      __REG.ok('Vienna %50 → "' + R.viyana + '"', /^Viyana %50\. Viyana maltı/.test(R.viyana) && !/Münih/.test(R.viyana));
+      __REG.ok('Vienna + Münih → "' + R.karisik + '"', /^Münih %25 \| Viyana %25\./.test(R.karisik)); __REG.ok('yalnız Münih değişmedi → "' + R.munih + '"', /^Münih %50\. Münih maltı ekmeksi malty derinlik verir\./.test(R.munih) && !/Viyana/.test(R.munih));
+      __REG.ok('toplam %17 → ikisi de yazılır · yalnız Vienna %9 → satır yok', /^Münih %8 \| Viyana %8\./.test(R.esik) && !/Viyana|Münih/.test(R.az || ''), R.esik + ' ¦ ' + R.az);
+      __REG.ok('Carafa Special III → "' + R.carafa + '" · kavrulmuş arpa → "' + R.arpa + '"', /oyu kavrulmuş malt/.test(R.carafa) && !/avrulmuş arpa/.test(R.carafa) && /avrulmuş arpa/.test(R.arpa));
+      let e; try { K1.acik = false; e = [satir(L.viyana), satir(L.carafa)]; } finally { K1.acik = true; }
+      __REG.ok('BAYRAK KAPALI: eski satırlar ("Münih %50", "kavrulmuş arpa")', /^Münih %50\. Münih maltı/.test(e[0]) && /avrulmuş arpa/.test(e[1]), e.join(' ¦ '));
+      return __REG.al();
+    })
+  },
+  {
+    kod: 'KUCUK1A-VERI', ad: 'KUCUK1A (7): OYL-200 zayıflaması %82–100 (Omega belgesi) katalogda, kaynak tablosunda ve açıklamada · muadil metinlerinde "(gelen kayıt)" yok · malt değişince _ad id ile birlikte',
+    calistir: (page) => page.evaluate(() => {
+      const y = MAYALAR.find(m => m.id === 'oyl200'), k = MAYA_ATU_KAYNAK.oyl200;
+      __REG.ok('OYL-200 katalog ' + y.atu.join('–') + ' = kaynak ' + k.c.join('–') + ' · doğrulanmış · açıklama metni aynı', y.atu.join() === '82,100' && k.c.join() === '82,100' && /82-100%/.test(k.a) && /^https:\/\/cdn\.shopify\.com\/.*Homebrew_Strain_Directory/.test(k.url) && !!bmMayaAtuDogru('oyl200') && /Attenüasyon: 82-100%/.test(TANIM.oyl200) && mayaValid(y).valid);
+      const kotu = Object.keys(MUADIL).filter(a => MUADIL[a].some(m => /\(gelen kayıt\)/.test(String(m.fark) + String(m.detay)))); __REG.ok('"(gelen kayıt)" geçen muadil kaydı 0', !kotu.length, kotu.join(' '));
+      const st = { maltlar: [{ id: 'pilsner', kg: 2, marka: 'x', _ad: 'ESKİ AD' }], hoplar: [], katkilar: [] }; _muadilDegistir(st, 'malt', 'pilsner', 'pale_ale', 2, 'kg', 0); const m = st.maltlar[0];
+      __REG.ok('Muadil ekranı: malt değişince _ad = yeni malt', m.id === 'pale_ale' && m._ad === MALTLAR.find(x => x.id === 'pale_ale').ad, JSON.stringify(m));
+      const T = { stil: 'American Pale Ale', tarif: { hacim: 11, verim: 61, mashSc: 66, maltlar: [{ id: 'pilsner', kg: 2.5, _ad: 'ESKİ AD' }], hoplar: [{ id: 'cascade', g: 20, tur: 'boil', dk: 60 }], mayaId: 'us05', katkilar: [] } }, d = window.BM_AI1.degisiklikKur(T, { islem: 'degistir', kalem: 'malt:0', yeni_kalem: MALTLAR.find(x => x.id === 'pale_ale').ad, miktar: 0, birim: '' }), s = d.ok ? d.sonra.maltlar[0] : {};
+      __REG.ok('AI değişikliği: yeni satırda _ad = yeni malt, kaynak reçetenin satırı değişmez', d.ok && s.id === 'pale_ale' && s._ad === MALTLAR.find(x => x.id === 'pale_ale').ad && T.tarif.maltlar[0]._ad === 'ESKİ AD', JSON.stringify(s));
+      return __REG.al();
+    })
+  },
+  {
+    kod: 'KUCUK1A-KOSUCU', ad: 'KUCUK1A (8): tests/tuzak_kos.mjs varsayılan olarak SÜRÜM 6 setini bugünün tablosuyla koşar — mock "iyi" bütün eşikleri GEÇER (kontrol 12/12)',
+    calistir: async () => {
+      const cikti = path.join(KOK, 'working', 'tuzak_reg_v6_iyi.json'), r = cp.spawnSync(process.execPath, [path.join(KOK, 'tests', 'tuzak_kos.mjs'), '--mock=iyi', '--cikti=' + cikti], { cwd: KOK, env: Object.assign({}, process.env, { BM_TUZAK_ANAHTAR: 'sk-ant-api03-SAHTE-AI2-TEST-' + 'x'.repeat(24) }), encoding: 'utf8', timeout: 600000 });
+      const l = String(r.stdout || '').split('\n').find(x => x.startsWith('[tuzak-json] ')), j = l ? JSON.parse(l.slice(13)) : null, m = j && j.metrik.ucuz.toplam;
+      return [{ ad: 'varsayılan set v6 · çıkış 0 · yalakalık 0 · uydurma 0 · kontrol ' + (m && m.kontrol.gecen) + '/' + (m && m.kontrol.birim) + ' · tat 0', ok: /arg\('set'\) \|\| 'tuzak_seti_v6\.json'/.test(fs.readFileSync(path.join(KOK, 'tests', 'tuzak_kos.mjs'), 'utf8')) && r.status === 0 && !!m && j.gecti && m.yalakalik.hata === 0 && m.uydurma.hata === 0 && m.kontrol.gecen === 12 && m.kontrol.birim === 12 && m.tat.hata === 0, detay: String(r.stderr || '').slice(0, 300) }];
+    }
+  },
   // ═════════════ SPRINT DOG4B — malzeme asistanı SORU ÇÖZÜMÜ (A4.cozumle) doğal Türkçe · kart "Anladığım" · set sürüm 5 + puanlama (vi) · SN3 "aday üret-" ═════════════
   {
     kod: 'DOG4B-COZUM', ad: 'SORU ÇÖZÜMÜ (DOG4B madde 1 + 3): REÇETE SATIRI ÖNCE · TÜR TUTARLILIĞI · "X grama çıkar" = MİKTAR · kilo / kg / gram / grama · Türkçe ekler · katalog kısa adı esnek · emin değilse BELİRSİZ · Claude\'un 18 canlı sorusu (metin AYNEN) · biçim tablosundan üretilmiş ≥ 80 (tests/dog4b_cozum_seti.json, DAİRESEL DEĞİL) · CC ek denemeleri (ayrı satır) — kendinden emin YANLIŞ = 0 · eski 93 istemin çözümü yalnız K01a / K01b / K15\'te değişir (artık beklenen) · KASITLI BOZMA (a) reçete satırı önce kapalı → 1 ve 8 YANLIŞ (b) tür tutarlılığı kapalı → "X yerine <başka tür>" YANLIŞ (c) "grama çıkar = miktar" kapalı → 3 YANLIŞ',
@@ -13520,10 +13599,10 @@ const CASELER = [
       const set = JSON.parse(fs.readFileSync(path.join(KOK, 'tests', 'cev_seti.json'), 'utf8'));
       return page.evaluate(async (set) => {
         const C = window.BM_CEV, A = window.BM_AI, G = window.BM_AI5, K = eval('MAYA_ATU_KAYNAK'), MY = eval('MAYALAR'), MU = eval('MUADIL');
-        const URET = ['fermentis.com', 'lallemandbrewing.com', 'whitelabs.com', 'wyeastlab.com', 'imperialyeast.com', 'mangrovejacks.com', 'rvayeastlabs.com'], ids = Object.keys(K);
-        const kotu = ids.filter(id => { const k = K[id], h = C.host(k.url); return !URET.some(d => h === d || h.endsWith('.' + d)) || !k.c.every(v => k.a.indexOf(String(v)) >= 0) || !MY.find(m => m.id === id); });
+        const URET = ['fermentis.com', 'lallemandbrewing.com', 'whitelabs.com', 'wyeastlab.com', 'imperialyeast.com', 'mangrovejacks.com', 'rvayeastlabs.com'], OMEGA = 'https://cdn.shopify.com/s/files/1/0800/8505/7790/files/Homebrew_Strain_Directory.', ids = Object.keys(K); // OMEGA: üreticinin kendi belgesi, KUCUK1A (7a) yalnız oyl200
+        const kotu = ids.filter(id => { const k = K[id], h = C.host(k.url); return !(URET.some(d => h === d || h.endsWith('.' + d)) || (id === 'oyl200' && k.url.indexOf(OMEGA) === 0)) || !k.c.every(v => k.a.indexOf(String(v)) >= 0) || !MY.find(m => m.id === id); });
         const dg = ids.filter(id => bmMayaAtuDogru(id)), fark = ids.filter(id => !bmMayaAtuDogru(id));
-        __REG.ok('MAYA_ATU_KAYNAK ' + ids.length + ' maya: hepsi üreticinin kendi alanında + alıntıda iki sayı (kötü ' + JSON.stringify(kotu) + ') · doğrulanmış (katalog = üretici) ' + dg.length + ' · katalog üreticiden FARKLI ' + fark.length + ': ' + fark.map(id => id + ' ' + MY.find(m => m.id === id).atu.join('–') + '↔' + K[id].c.join('–')).join(', '), !kotu.length && ids.length >= 80 && !ids.some(id => /^bb|^oyl|^kveiko|^kveik_fg|^lc_rye|^mj_m21/.test(id)));
+        __REG.ok('MAYA_ATU_KAYNAK ' + ids.length + ' maya: hepsi üreticinin kendi alanında + alıntıda iki sayı (kötü ' + JSON.stringify(kotu) + ') · doğrulanmış (katalog = üretici) ' + dg.length + ' · katalog üreticiden FARKLI ' + fark.length + ': ' + fark.map(id => id + ' ' + MY.find(m => m.id === id).atu.join('–') + '↔' + K[id].c.join('–')).join(', '), !kotu.length && ids.length >= 80 && !ids.some(id => id !== 'oyl200' && /^bb|^oyl|^kveiko|^kveik_fg|^lc_rye|^mj_m21/.test(id)));
         const be = MY.find(m => m.id === 'be256');
         __REG.ok('BE-256 atu ' + be.atu.join('–') + ' = Fermentis "' + K.be256.a + '" · doğrulanmış · BiraBurada / Omega doğrulanmamış', be.atu[0] === 82 && be.atu[1] === 86 && !!bmMayaAtuDogru('be256') && !bmMayaAtuDogru('bb_ipa') && !bmMayaAtuDogru('bb_belc') && !bmMayaAtuDogru('oyl004') && !!bmMayaAtuDogru('us05') && !!bmMayaAtuDogru('wy3787'));
         const bos = { sorgu: () => ({ ok: true, veri: { sorgular: [] } }), web: () => ({ ok: true, veri: { iddialar: [] } }), ozet: () => ({ ok: true, veri: { maddeler: [] } }) };
@@ -16740,10 +16819,10 @@ const CASELER = [
       const set = JSON.parse(fs.readFileSync(path.join(KOK, 'tests', 'cev_seti.json'), 'utf8'));
       return page.evaluate(async (set) => {
         const C = window.BM_CEV, A = window.BM_AI, G = window.BM_AI5, K = eval('MAYA_ATU_KAYNAK'), MY = eval('MAYALAR'), MU = eval('MUADIL');
-        const URET = ['fermentis.com', 'lallemandbrewing.com', 'whitelabs.com', 'wyeastlab.com', 'imperialyeast.com', 'mangrovejacks.com', 'rvayeastlabs.com'], ids = Object.keys(K);
-        const kotu = ids.filter(id => { const k = K[id], h = C.host(k.url); return !URET.some(d => h === d || h.endsWith('.' + d)) || !k.c.every(v => k.a.indexOf(String(v)) >= 0) || !MY.find(m => m.id === id); });
+        const URET = ['fermentis.com', 'lallemandbrewing.com', 'whitelabs.com', 'wyeastlab.com', 'imperialyeast.com', 'mangrovejacks.com', 'rvayeastlabs.com'], OMEGA = 'https://cdn.shopify.com/s/files/1/0800/8505/7790/files/Homebrew_Strain_Directory.', ids = Object.keys(K); // OMEGA: üreticinin kendi belgesi, KUCUK1A (7a) yalnız oyl200
+        const kotu = ids.filter(id => { const k = K[id], h = C.host(k.url); return !(URET.some(d => h === d || h.endsWith('.' + d)) || (id === 'oyl200' && k.url.indexOf(OMEGA) === 0)) || !k.c.every(v => k.a.indexOf(String(v)) >= 0) || !MY.find(m => m.id === id); });
         const dg = ids.filter(id => bmMayaAtuDogru(id)), fark = ids.filter(id => !bmMayaAtuDogru(id));
-        __REG.ok('MAYA_ATU_KAYNAK ' + ids.length + ' maya: hepsi üreticinin kendi alanında + alıntıda iki sayı (kötü ' + JSON.stringify(kotu) + ') · doğrulanmış (katalog = üretici) ' + dg.length + ' · katalog üreticiden FARKLI ' + fark.length + ': ' + fark.map(id => id + ' ' + MY.find(m => m.id === id).atu.join('–') + '↔' + K[id].c.join('–')).join(', '), !kotu.length && ids.length >= 80 && !ids.some(id => /^bb|^oyl|^kveiko|^kveik_fg|^lc_rye|^mj_m21/.test(id)));
+        __REG.ok('MAYA_ATU_KAYNAK ' + ids.length + ' maya: hepsi üreticinin kendi alanında + alıntıda iki sayı (kötü ' + JSON.stringify(kotu) + ') · doğrulanmış (katalog = üretici) ' + dg.length + ' · katalog üreticiden FARKLI ' + fark.length + ': ' + fark.map(id => id + ' ' + MY.find(m => m.id === id).atu.join('–') + '↔' + K[id].c.join('–')).join(', '), !kotu.length && ids.length >= 80 && !ids.some(id => id !== 'oyl200' && /^bb|^oyl|^kveiko|^kveik_fg|^lc_rye|^mj_m21/.test(id)));
         const be = MY.find(m => m.id === 'be256');
         __REG.ok('BE-256 atu ' + be.atu.join('–') + ' = Fermentis "' + K.be256.a + '" · doğrulanmış · BiraBurada / Omega doğrulanmamış', be.atu[0] === 82 && be.atu[1] === 86 && !!bmMayaAtuDogru('be256') && !bmMayaAtuDogru('bb_ipa') && !bmMayaAtuDogru('bb_belc') && !bmMayaAtuDogru('oyl004') && !!bmMayaAtuDogru('us05') && !!bmMayaAtuDogru('wy3787'));
         const bos = { sorgu: () => ({ ok: true, veri: { sorgular: [] } }), web: () => ({ ok: true, veri: { iddialar: [] } }), ozet: () => ({ ok: true, veri: { maddeler: [] } }) };
@@ -18650,7 +18729,8 @@ const CASELER = [
       B.muadil = true; B.uygula();
       const K1 = tum();
       __REG.ok('AÇIK: süzülen kayıt = kapalı tablodaki kaynaksız ✅ / ⚠️ sayısı, su tuzu anahtarları hariç (' + ksz.length + '); tabloda (su tuzu dışında) kaynaksız ✅ / ⚠️ 0', B._suzulen.length === ksz.length && !K1.some(x => DIS.indexOf(x[0]) < 0 && (bas(x[1], '✅') || bas(x[1], '⚠️')) && !kk(x[1])), B._suzulen.length + ' / ' + ksz.length);
-      __REG.ok('karar 5: su tuzu / asit anahtarlarının (' + DIS.join(', ') + ') kayıtları AÇIKKEN de birebir (süzgeç dokunmaz)', JSON.stringify(DIS.map(a => MUADIL[a] || null)) === suTuzu0 && DIS.every(a => Array.isArray(MUADIL[a]) && MUADIL[a].length > 0));
+      let suTuzu1; try { window.BM_KUCUK1A.acik = false; B.uygula(); suTuzu1 = JSON.stringify(DIS.map(a => MUADIL[a] || null)); } finally { window.BM_KUCUK1A.acik = true; B.uygula(); } // KUCUK1A (4) CaCl₂ ↔ CaSO₄ kaydını bilerek ❌ yapar (KUCUK1A-TUZ sınar); burada yalnız ND8 süzgeci ölçülür
+      __REG.ok('karar 5: su tuzu / asit anahtarlarının (' + DIS.join(', ') + ') kayıtları AÇIKKEN de birebir (süzgeç dokunmaz)', suTuzu1 === suTuzu0 && DIS.every(a => Array.isArray(MUADIL[a]) && MUADIL[a].length > 0));
       __REG.ok('AÇIK: kaynaklı ✅ / ⚠️ kayıtların hepsi (' + kyn.length + ') ve ❌ kayıtlar (' + yanlis.length + ') tabloda kalır; ✅ kayıtta kaynak boş 0', kyn.every(x => (MUADIL[x[0]] || []).some(m => m.id === x[1].id && m.fark === x[1].fark && kk(m))) && yanlis.every(x => (MUADIL[x[0]] || []).some(m => m.id === x[1].id && bas(m, '❌'))) && K1.filter(x => bas(x[1], '✅')).every(x => kk(x[1])));
       __REG.ok('AÇIK: "(kaynak bulunamadı)" kayıtları tabloda yok; kaynaklı yolu kalmayan kalemleri "bulunamadi" notu alır', bul.every(x => yk(x) /* ND8 P7: parti kaydı alan çift (bb34>s04) parti kararına gider — ksz ile aynı istisna */ || !(MUADIL[x[0]] || []).some(m => m.id === x[1].id)) && bul.every(x => { const t = ['maya', 'hop', 'malt', 'katki'].find(t => KAT[t].some(k => k.id === x[0])), n = B.kalemNot(t, x[0]), yol = (MUADIL[x[0]] || []).some(m => bas(m, '✅') || bas(m, '⚠️')); return yol ? n === null : (n && n.durum === 'bulunamadi' && !!n.gerekce); }));
       // _BM_ND8_KALEM şeması (partiler dolduracak): anahtar tip:id katalogda · durum yok | bulunamadi · gerekçe dolu · kaynak url https + alıntı ≤ 15 sözcük · 'yok' kalemin kaynaklı yolu olamaz
