@@ -2,7 +2,7 @@
 
 Claude, 2026-12-22. KUCUK1 üçe bölündü: **1A** (bu dosya: kullanıcının gördüğü yanlışlar) → **1B** (gorevler/KUCUK1.md madde 1–4: ekran kilidi, hata sınıfı, çağrı kaydı, BJCP dosyaları) → FB1 → **1C** (köpük kuralı kaynakla yeniden + Brewday kullanım turu). 1B ve 1C'ye bu görevde DOKUNULMAZ.
 Tek bayrak: `BM_KUCUK1A` (varsayılan AÇIK; kapalıyken davranış eski). Madde 7 ve 8 veri / test düzeltmesidir, bayraksız olabilir.
-**İki oturumda yapılır, her biri kendi yayınıyla:** Bölüm 1 = madde 1, 2, 4, 5, 7, 8 · Bölüm 2 = madde 3 ve 6. Bölüm 1 oturumunda madde 3 ve 6'ya DOKUNULMAZ.
+**Üç oturumda yapılır, her biri kendi yayınıyla:** Bölüm 1 = madde 1, 2, 4, 5, 7, 8 (**YAYINDA**, 45c4331, SW v131-549) · **Bölüm 2 = madde 9–14** (muadil gösterimi ve güvenlik) · Bölüm 3 = madde 3 ve 6. Bölüm 2 oturumunda madde 3 ve 6'ya DOKUNULMAZ.
 
 ## Maddeler
 1. **AI asistanı ❌ kaydı görmezden geliyor.** A1.muadilDerece, tabloda ❌ kayıt varken özellik benzerliğine düşüp "≈ Tabloda kayıt yok" diyor (CC ölçümü: 131 çift). Uygulamanın kendi ikame motoru aynı çifti hiç önermiyor (ND6 (3)). Düzeltme: ❌ kayıt varsa derece 'yok' olur, hüküm satırı kaydın gerekçesini söyler ("✕ Muadil değil: <fark, işaretsiz, 140 karakter>"). ≈ satırındaki "Tabloda kayıt yok" yalnız gerçekten kayıt yoksa yazılır.
@@ -16,6 +16,16 @@ Tek bayrak: `BM_KUCUK1A` (varsayılan AÇIK; kapalıyken davranış eski). Madde
 6. **Arama noktalamayı yok saysın** (Claude kararı 2026-11-13): 'mt hood' → Mt. Hood, 'k97' → K-97, 'w3470' → W-34/70. _bmKatEsles ve type-ahead. _bmTrNorm'u değiştirmeden önce çağıranlarını listele; tarif okuyucunun ve AI soru çözücünün sonucu DEĞİŞMEMELİ (gerekirse aramaya ayrı yardımcı).
 7. **Veri:** (a) oyl200 zayıflaması katalogda %75–80; Omega'nın güncel Strain Directory belgesi %82–100 (ND8 kayıtlarında adres var) → katalog + MAYA_ATU_KAYNAK + açıklama metni. Belgeyi aç, değeri kendin gör. (b) mel > thracian_ruby metninden "(gelen kayıt)" ifadesi çıkar. (c) Malt satırında `_ad`, id değişince güncellenmiyor: malzeme değiştiren bütün yollarda id ile birlikte yazılır; açılışta id ile uyuşmayan `_ad` YALNIZ gösterimde düzeltilir, kullanıcının kayıtlı reçetesi topluca yeniden yazılmaz.
 8. **tests/tuzak_kos.mjs** sürüm 6 setini okur.
+9. **❌ kayıtta "Bunu Kullan" olmasın (BÖLÜM 2; Bölüm 1 doğrulayıcısının bulgusu, Claude kodda doğruladı).** Stok Durumu & Muadiller listesinde ❌ kayıtlar hem küçük çipte (onclick muadilSec, ≈ satır 13598) hem ayrıntı panelinde ("→ Bunu Kullan", ≈ 13640) tek dokunuşla uygulanabiliyor. İkisinden de çıkar: ❌ kayıt çip olarak gösterilmez; panelde en sonda "Muadil değil" başlığıyla, gerekçesiyle ve DÜĞMESİZ durur. ✅ / ⚠️ sırası ve düğmeleri değişmez. Etkilenen kayıt sayısını raporla.
+10. **OYL-200 metni (BÖLÜM 2):** `enzim:true` KALIR (Omega "Diastatic Yes"). C.mayaSatiri'nda diastaticus mayada "enzim içerir" yerine "dekstrin yiyen enzimi kendi üretir" yazar; HA-18 metni BİREBİR kalır. Donmuş imza ya da set çıktısı değişirse yapma, raporla.
+   Not (madde 9): liste stile göre sıralanıp ilk 3'ü çip yapıyor (≈ 13573–13580); ❌ kayıt ilk 3'e girebiliyor. Önce ❌ ayrılır, sonra sıralanır. muadilSec'e başka ekrandan ❌ kayıt gelebiliyor mu, onu da listele.
+11. **Açıklamalardaki "Yerine:" tabloyla çelişiyor (BÖLÜM 2).** TANIM metinlerindeki sabit "Yerine: …" ND8 tablosundan eski. Claude ad eşleştirmesiyle saydı: "Yerine:" geçen 154 açıklamada, tabloda ❌ olan 47 öneri (ör. oyl200 → Imperial A38, wy3068 → WB-06, be134 → WY3711, ha18 → US-05). Sayıyı id ile kendin yeniden ölç.
+    - TANIM VERİSİ DEĞİŞMEZ (stil eşleştirmesi "Stiller:" satırını okuyor); yalnız GÖSTERİM değişir, bütün gösterim yerleri tek yardımcıdan geçer (≈ 13490, 17216, 18365, 18493, 18819; listeyi kendin çıkar).
+    - "Yerine:" parçası metinden çıkarılır, yerine tablodan üretilir: önce ✅, sonra ⚠️, en çok 3 ad; ⚠️ olanın yanında "(yakın, farklı)". Tabloda ✅ / ⚠️ yoksa "Yerine:" hiç yazılmaz. STA1 mayası, STA1 olmayan mayanın yerine öneriliyorsa adın yanında "(şişelemede dikkat)".
+    - Metnin kalanı bayt bayt aynı kalır; bunu bütün kayıtlarda ölç.
+12. **❌ gerekçesi kesiliyor (BÖLÜM 2).** Şişe uyarısıyla başlayan 11 ❌ kayıtta A1.yanlisGerekce'nin 140 karakterinin 111'ini uyarı yiyor, asıl gerekçe "Davranış belirgin farklı — z" diye kesiliyor. Uyarı gerekçeden ayrılır: "✕ Muadil değil: <uyarısız gerekçe, 140 karakter, kelime ortasından kesilmez>" + ayrı "⚠️ <uyarı>" satırı. Uyarı iki kez yazılmaz; diğer 281 ❌ kaydın satırı yalnız kelime ortasından kesilme yüzünden değişebilir.
+13. **Vienna'ya "Münih maltı" diyen iki metin (BÖLÜM 2):** renk nedeni (≈ 22617) ve gövde etkisi (≈ 21381). Payın çoğu Vienna ise "Viyana maltı", karışıksa "Münih / Viyana maltı". _munPct ve eşikler değişmez.
+14. **Geliştirme asistanının stoktan maya adayı (BÖLÜM 2):** URET.maya (≈ 36381) OYL-200 doğrulandığı için artık onu da önerebilir. STA1 olmayan mayadan STA1 mayasına geçişte BM_ND8.SISE_UYARI kartta görünüyor mu, sentetik stokla ölç; görünmüyorsa ekle. G seti imzası (4615b7b9/3414) ve donmuş çıktılar değişmez.
 
 ## Kurallar
 - Üç donmuş imza AYNI: 2c9ebd9f-32461 · 92f59a3c-5776 · 6d7e6c6e-35582.
