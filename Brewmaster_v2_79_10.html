@@ -18594,7 +18594,7 @@ function rEditorMalt(og, ogHesap, ogKaynak, srm, topMalt, rk, seciMalt, uy){
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin-top:4px">
           <label style="flex:1;min-width:72px;display:flex;flex-direction:column;gap:3px">Öncesi (L)<input id="bmBoOnce" type="number" class="inp" min="0" step="0.1"></label>
           <label style="flex:1;min-width:72px;display:flex;flex-direction:column;gap:3px">Sonrası (L)<input id="bmBoSonra" type="number" class="inp" min="0" step="0.1"></label>
-          <label style="flex:1;min-width:72px;display:flex;flex-direction:column;gap:3px">Dakika<input id="bmBoDk" type="number" class="inp" min="1" step="1" value="${S.kaynatmaSure||60}"></label>
+          <label style="flex:1;min-width:72px;display:flex;flex-direction:column;gap:3px">Dakika<input id="bmBoDk" type="number" class="inp" min="1" step="1" value="${+S.kaynatmaSure||60}"></label>
           <button class="btn" style="padding:9px 12px;border:1.5px solid var(--altin);background:var(--sa);color:var(--bakir);font-weight:700" onclick="bmBoilOffOlcUygula()">Hesapla</button>
         </div>
       </details>`:''}
