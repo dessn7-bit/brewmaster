@@ -10,6 +10,25 @@ FB1, KUCUK1 1B'den ÖNCE yapılır. İki ayrı oturum:
 Satır numaraları kaymıştır; a4d8005'te: syncUrl ≈ 40373, syncGonder ≈ 40398, syncAl ≈ 40471, _aktar url() ≈ 39810, _syncTaniHTML ≈ 40670, syncKaydetVeBaslat ≈ 40748, bir çağıran daha ≈ 40600. Numaraya değil ada güven.
 Bölüm A bitince eski yol HÂLÂ açıktır; raporda "kilit Bölüm B'de" diye açıkça yaz.
 
+## KARAR (Claude, 2026-12-24) — GEÇİŞ = BİREBİR KOPYA, birleştirme tasarımı YOK
+**Kök neden Claude'un görev maddesi:** madde 2'deki "yeni yol boşsa yerel veriyi gönder, eski yoldan OKUMA YAPMA" cümlesi yeni yolu sıfırdan ve üç ayrı cihazdan doldurtuyordu; güncel stoğun ezilmesi buradan çıktı. O cümlenin gerekçesi (eski yol kapanacak) Bölüm A'da geçerli değil: eski yol Bölüm B'ye kadar açık. Madde 2'nin "İlk açılışta göç" kısmı İPTAL; yerine şu:
+
+Eşitleme mantığı (syncAl, syncGonder, birleştirme, ts karşılaştırması) DEĞİŞMEZ. Bulut belgesi eski yoldan yeni yola birebir taşınır; ts aynı kaldığı ve cihazlar son ts'yi sakladığı için (bm_sync_ts_v1) her cihaz kaldığı yerden sürer.
+1. Yeni sürüm açılır, odaToken var, bu cihaz henüz geçmemiş (`syncCfg.fbGoc` yok): polling başlamadan önce GET yeni yol.
+2. Yeni yol BOŞSA: GET eski yol → gövde aynen (yeniden kurulmadan, ts dahil) yeni yola yazılır. Yazma koşullu: `if-match: null_etag` (Firebase REST belgesi, "Conditional Requests"); 412 = başka cihaz önce kopyalamış, sorun değil. Tarayıcıdan bu başlığın CORS ile geçtiğini belgeden / sahte sunucuyla göster; geçmiyorsa GET + PUT + GET ile doğrula ve raporla. _aktar düğümü kopyalanmaz (kısa ömürlü).
+3. Yeni yol DOLUYSA: hiçbir şey yazılmaz.
+4. Yeni yolun okunup dolu olduğu görülünce `fbGoc` kaydedilir, olağan eşitleme yeni yolda başlar. Ağ hatasında, eski yol da boşken ya da yazma başarısızken: geçiş yapılmaz, sonraki açılışta / 5 sn'lik turda yeniden denenir; bu sırada hiçbir yola yazılmaz ve yerel düzenleme normal kaydedilir, "eşitleme bekliyor" görünür. Eski yol gerçekten boşsa (yeni kurulum) olağan ilk gönderim yapılır.
+5. Yerel yedek: geçişten hemen önce KR + STOK + silme izleri tek anahtara YALNIZ YAZILIR (`bm_fb1_yedek_v1`, bir kez, üstüne yazılmaz). Yazılamazsa geçiş yapılmaz. **Geri yükleme düğmesi YOK** (kusurluydu, çıkar); gerekirse Claude / CC PC'deki bulut yedeğinden geri yükler. Eski bulut düğümü de Bölüm B'ye kadar dokunulmadan durur.
+6. Tanı ekranındaki maskeli son 4 karakter Bölüm B'nin şartıdır: üç cihazda AYNI olmalı (oda token'ı farklı cihaz başka yola yazar). Tanıya "geçiş: yapıldı / bekliyor" satırı eklenir.
+
+**Bilinen artık risk:** kopyadan sonra eski sürümle açık kalan cihazda yapılan değişiklik eski yola gider. Kaan'a kural: üç cihaz da yeni sürümü açana kadar stok / reçete düzenleme.
+
+**Ölçüt:** CC'nin mevcut canlandırma düzeneğiyle (hızlı ağ, yavaş ağ, 5 sn arayla açılış, kesinti, saat farkı; geçiş sırasında düzenlemeler dahil) kopya yolu, AYNI tohumlarla canlı sürümden daha fazla kayıp vermemeli. Bir koşuda bile fazlaysa DUR, yayınlama, nedenini yaz; yeni birleştirme mantığı yazma.
+
+**Sıra:**
+- **A1 (yayınlanır):** madde 2b + 8 + madde 2'nin yorum temizliği (gerçek adres / oda adı yorumları). Eşitleme yolu ve davranışı aynı kalır. Bayrak 2b için ayrı: `BM_FB1.denetim` açık, `BM_FB1.yol` kapalı.
+- **A2 (YAYINLANMAZ, dala gönderilir):** yukarıdaki kopya geçişi + yol türetme + maske + kural dosyası + testler, main'in A1 sonrası hâlinden açılan `fb1-a2` dalında, `BM_FB1.yol` açık. Claude dalı bulutta tam testle doğrular, sonra yayın kararı verilir. `fb1-bolumA-bekliyor` dalından yalnız gereken parçalar alınır; üçüncü tasarımın cihaz listesi / kalem birleştirmesi ALINMAZ.
+
 ## Durum (Claude ölçtü, 2026-11-07)
 - Eşitleme isteklerinde kimlik yok:
   - `syncUrl()` ≈ satır 39477 yolu kuruyor: `<url>/brewmaster_<oda>.json`.
@@ -62,7 +81,7 @@ Değişiklikten ÖNCE mevcut veritabanının tamamını, eski yol dahil, kimliks
   - Buluta YAZMA, OKUMA da.
   - Sade Türkçe uyarı: "Eşitleme için önce Oda token üret ya da diğer cihazdan kopyala".
 - Tanı ekranı (`_syncTaniHTML`, ≈ 39775) ve her hata ya da log kaydı yolu MASKELİ gösterir: `brewmaster_<oda>_••••<son 4>`.
-- İlk açılışta göç (bir kez):
+- **(İPTAL 2026-12-24, bkz. en üstteki KARAR)** İlk açılışta göç (bir kez):
   - Yeni yol boşsa, yerel veriyi mevcut birleştirme mantığıyla gönder (`syncGonder`). Eski yoldan OKUMA YAPMA, çünkü kurallardan sonra eski yol kapanacak; yerel veri esas.
   - Cihazlar arası birleştirme mevcut ts / silme izi mantığıyla aynen.
 - `sw.js` ≈ 364 yorumundaki gerçek adresi `https://<proje>-default-rtdb.firebaseio.com` biçiminde örnekle değiştir.
