@@ -4907,11 +4907,17 @@ function bmMayaAtuDogru(id){var k=Object.prototype.hasOwnProperty.call(MAYA_ATU_
 // "liberty" Hallertau'yu BULMAZ. Kaynak: _bv_alias_kaynak.js (V2/V3 tablolarının kimlik satırları +
 // 376K korpus frekansı, her satır korpusta görülmüş + renk/alfa/attenuation kapısından geçmiş).
 // ar: küçük harfe çevrilmiş arama terimi. Boş terim = eşleşir.
+// KUCUK1A (6): noktalama ve boşluk yok sayılır ('mt hood' → Mt. Hood, 'k97' → K-97, 'w3470' → W-34/70). Yalnız ARAMA kutuları; eşleşme bir sözcüğün BAŞINDAN başlar. _bmTrNorm ve tarif okuyucu değişmez.
+function _bmAraNoktasiz(x, q){
+  if(!BM_KUCUK1A.acik || !x) return false;
+  var n = _bmTrNorm(q).replace(/[^a-z0-9]+/g, ''); if(n.length < 2) return false;
+  return [x.ad].concat(x.alias || []).some(function(ad){ var p = _bmTrNorm(ad).split(/[^a-z0-9]+/); return p.some(function(s, i){ return s && p.slice(i).join('').indexOf(n) === 0; }); });
+}
 function _bmKatEsles(x, ar){
   if(!x) return false;
   if(!ar) return true;
   if(String(x.ad||'').toLowerCase().indexOf(ar)>=0) return true;
-  return Array.isArray(x.alias) && x.alias.some(function(a){ return a.indexOf(ar)>=0; });
+  return (Array.isArray(x.alias) && x.alias.some(function(a){ return a.indexOf(ar)>=0; })) || _bmAraNoktasiz(x, ar);
 }
 
 // Su profili mineralleri: her birinin ppm katkısı (1g/10L)
@@ -5542,14 +5548,23 @@ window._bmMashPhTahmin = function(T, ppm){
       const pH_tahmin = gristPH + (B_total > 0 ? (A_net / B_total) : 0);
       return { ph:pH_tahmin, gristPH:gristPH, RA:RA, B_total:B_total, topKg:topKg, acidMaltKg:acidMaltKg, acidPct:acidPct, laktikMl:laktikMl };
 };
-function bmBoilOff(){ // kesir (0.12); akıl bandı %2-25 dışı → varsayılan
+// KUCUK1A (3): L/saat ayarı (0,5–8). Varsa yüzdeden önce gelir; yüzde seçilince silinir. Bayrak kapalıyken yok sayılır.
+function bmBoilOffLh(){ if(!BM_KUCUK1A.acik) return null; try{ var v=parseFloat(localStorage.getItem('bm_boiloff_lh_v1')); return (v>=0.5&&v<=8)?v:null; }catch(e){ return null; } }
+function bmBoilOffLhSet(v){ v=Math.round(parseFloat(v)*100)/100; if(!(v>=0.5&&v<=8)) return false; try{ localStorage.setItem('bm_boiloff_lh_v1', String(v)); return true; }catch(e){ return false; } }
+function bmBoilOffOlcumden(once, sonra, dk){ once=parseFloat(once); sonra=parseFloat(sonra); dk=parseFloat(dk); return (sonra>0&&once>sonra&&dk>0) ? (once-sonra)/dk*60 : null; } // L/saat
+function bmBoilOffOlcUygula(){ var g=function(id){ var e=document.getElementById(id); return e?e.value:''; }, v=bmBoilOffOlcumden(g('bmBoOnce'),g('bmBoSonra'),g('bmBoDk'));
+  if(v==null) return flash('Kaynatma öncesi ve sonrası litreyi, bir de dakikayı gir (öncesi sonrasından büyük olmalı)','err');
+  if(!bmBoilOffLhSet(v)) return flash('Sonuç '+v.toFixed(1).replace('.',',')+' L/saat — 0,5–8 aralığının dışında, ölçümleri kontrol et','err');
+  flash('Buharlaşma '+String(bmBoilOffLh()).replace('.',',')+' L/saat olarak kaydedildi','ok'); render(); }
+function bmBoilOff(hacim){ // kesir (0.12); akıl bandı %2-25 dışı → varsayılan · L/saat ayarında kesir = L/saat ÷ hacim
+  var lh=bmBoilOffLh(); if(lh!=null) return lh/(+hacim||+S.hacim||11);
   try{ var v=parseInt(localStorage.getItem('bm_boiloff_v1'),10); return (isFinite(v)&&v>=2&&v<=25)?v/100:0.12; }catch(e){ return 0.12; }
 }
 function bmBoilOffPct(){ return Math.round(bmBoilOff()*100); } // UI yüzdesi
 function bmBoilOffSet(v){ // v = yüzde; 12/geçersiz → anahtar sil (temiz LS + varsayılan), 2-25 → yaz, dışı → yok say (akıl bandı)
   try{ v=parseInt(v,10);
-    if(!isFinite(v)||v===12){ localStorage.removeItem('bm_boiloff_v1'); }
-    else if(v>=2&&v<=25){ localStorage.setItem('bm_boiloff_v1', String(v)); }
+    if(!isFinite(v)||v===12){ localStorage.removeItem('bm_boiloff_v1'); localStorage.removeItem('bm_boiloff_lh_v1'); }
+    else if(v>=2&&v<=25){ localStorage.setItem('bm_boiloff_v1', String(v)); localStorage.removeItem('bm_boiloff_lh_v1'); }
   }catch(e){}
 }
 function bmMayaKalib(id){try{const o=JSON.parse(localStorage.getItem('bm_maya_kalibrasyon')||'{}');const v=o[id];return (typeof v==='number'&&v>0)?v:null;}catch(e){return null;}}
@@ -5809,7 +5824,7 @@ function profOgKapisi(prof, og){
   } catch(e){}
   return prof;
 }
-function fermentasyonProfili(stil, og, mayaTip, maya){
+function fermentasyonProfili(stil, og, mayaTip, maya, maya2){ // maya2: yalnız şişe uyarısı için (KUCUK1A 17)
   var s = (stil||'').toLowerCase();
   var tip = mayaTip || 'ale';
   var prof = {gunler:[], toplamGun:14, sise:null, baslik:'', aciklama:''};
@@ -6073,7 +6088,7 @@ function fermentasyonProfili(stil, og, mayaTip, maya){
     prof.toplamGun=11;
     prof.sise=10;
   }
-  return profOgKapisi(prof, og);
+  return BM_KUCUK1A.profSise(profOgKapisi(prof, og), maya, maya2);
 }
 // M-M1 — Maya kayıtları için runtime validation (yeni maya eklerken/DB değişirken)
 // Geri dönen: {valid:boolean, hatalar:[string]}. Kullanım: mayaValid(maya) veya mayaValidate(MAYALAR)
@@ -12935,7 +12950,22 @@ BM_KUCUK1A.tuz = function(){ if(!BM_KUCUK1A.acik || !BM_ND8.muadil) return; /* N
 BM_KUCUK1A.tuz();
 // BÖLÜM 2 — madde 9: Stok Durumu & Muadiller'de ❌ kayıt çip değil, düğmesiz · 10: C.mayaSatiri · 11: açıklamadaki "Yerine:" tablodan · 12: A1.yanlisGerekce / A1.hukum · 13: renk ve gövde metninde Vienna · 14: geliştirme kartında şişe uyarısı
 BM_KUCUK1A.degilMi = function(m){ return !!BM_KUCUK1A.acik && String((m && m.fark) || '').trim().indexOf('❌') === 0; };
-BM_KUCUK1A.sise = function(eskiId, yeniId){ return BM_KUCUK1A.acik && BM_ND8.muadil && BM_ND8.STA1.indexOf(yeniId) >= 0 && BM_ND8.STA1.indexOf(eskiId) < 0 ? BM_ND8.SISE_UYARI : ''; };
+// BÖLÜM 3 — madde 15: ❌ kayıt çiplerde ve "Yoksa ne kullanırım?" adaylarında yok · 16: şüpheli mayalar (STA1 listesi DEĞİŞMEZ) · 17: seçili mayada ve takvimde uyarı · 3: bmBoilOffLh · 6: _bmAraNoktasiz
+BM_KUCUK1A.STA1_SUPHE = {
+  bb16:'satıcı WB-06 dengi diyor; Fermentis WB-06\'yı "var. diastaticus" diye tanımlıyor',
+  bb_wheat:'satıcı WB-06 dengi diyor; Fermentis WB-06\'yı "var. diastaticus" diye tanımlıyor',
+  bb_weissbier:'katalog açıklaması "WB-06 eşdeğeri" diyor; ürün sayfası bulunamadı',
+  mj_m29:'Milk The Funk (Saccharomyces sayfası): Mangrove Jack\'s müşteri hizmetleri diastaticus olduğunu yazılı doğrulamış (ikinci el)'
+};
+BM_KUCUK1A.SUPHE_UYARI = 'Bu maya dekstrini yiyebilen türden olabilir (kesin değil): FG günlerce aynı kalmadan şişeleme.';
+BM_KUCUK1A.siseMetni = function(ids){ if(!BM_KUCUK1A.acik) return ''; ids = [].concat(ids); return ids.some(function(i){ return BM_ND8.STA1.indexOf(i) >= 0; }) ? BM_ND8.SISE_UYARI : ids.some(function(i){ return !!BM_KUCUK1A.STA1_SUPHE[i]; }) ? BM_KUCUK1A.SUPHE_UYARI : ''; }; // reçetedeki maya(lar) için
+BM_KUCUK1A.suphe = function(eskiId, yeniId){ return BM_KUCUK1A.acik && BM_ND8.muadil && BM_KUCUK1A.STA1_SUPHE[yeniId] && BM_ND8.STA1.indexOf(eskiId) < 0 && !BM_KUCUK1A.STA1_SUPHE[eskiId] ? BM_KUCUK1A.SUPHE_UYARI : ''; };
+BM_KUCUK1A.sise = function(eskiId, yeniId){ return BM_KUCUK1A.acik && BM_ND8.muadil && BM_ND8.STA1.indexOf(yeniId) >= 0 && BM_ND8.STA1.indexOf(eskiId) < 0 ? BM_ND8.SISE_UYARI : BM_KUCUK1A.suphe(eskiId, yeniId); };
+BM_KUCUK1A.siseEk = function(eskiId, yeniId, fark){ var u = BM_KUCUK1A.sise(eskiId, yeniId); return u && String(fark || '').indexOf(u) < 0 ? u : ''; }; // kayıt metninde zaten varsa ikinci kez yazılmaz
+BM_KUCUK1A.siseHTML = function(u, stil){ return u ? '<div class="bm-sise-uyari" style="font-size:11px;color:#8a5a00;font-weight:600;' + (stil || 'margin-top:3px') + '">⚠️ ' + esc(u) + '</div>' : ''; };
+BM_KUCUK1A.degilHTML = function(L, ust){ return '<div class="bm-muadil-degil" style="font-size:var(--fs-xs);color:var(--metin);' + (ust ? 'margin-top:8px;padding-top:7px;border-top:1px solid rgba(0,0,0,0.06)' : '') + '"><div style="font-weight:700;color:var(--metin-soluk)">Muadil değil</div>' + L.map(function(m){ return '<div style="margin-top:4px"><b>' + esc(m.ad) + '</b> — ' + esc(String(m.fark).trim().replace(/^❌\s*/, '')) + '</div>'; }).join('') + '</div>'; }; // madde 9 + 15: düğmesiz blok
+BM_KUCUK1A.profSise = function(prof, maya, maya2){ var u = BM_KUCUK1A.siseMetni([maya && maya.id, maya2 && maya2.id]); if(!u || !prof || !Array.isArray(prof.gunler)) return prof;
+  var g = prof.gunler.find(function(p){ return /şişele/i.test(String(p.aksiyon || '')); }) || prof.gunler.filter(function(p){ return /FG/.test(String(p.aksiyon || '')); }).pop(); if(g) g.aciklama = (g.aciklama ? g.aciklama + ' ' : '') + '⚠️ ' + u; return prof; }; // yalnız açıklama; gün, sıcaklık ve aksiyon değişmez
 BM_KUCUK1A.vienna = function(munPct, viyPct, eski){ return !BM_KUCUK1A.acik || !(viyPct >= 0.5) ? eski : viyPct > munPct / 2 ? 'Viyana maltı' : 'Münih / Viyana maltı'; }; // munPct = _munPct (vienna dahil), 0,5 = Tahıl Analizi'nin yazma eşiği
 BM_KUCUK1A.YERINE_RE = /( ?)Yerine: [^]*?\.(?= [A-ZÇĞİÖŞÜ][^\s:.]*:|\s*$)/;
 BM_KUCUK1A.yerine = function(id){ var L = (Array.isArray(MUADIL[id]) ? MUADIL[id] : []).filter(function(m){ return m && m.id && m.id !== id; }), f = function(m){ return String(m.fark || '').trim(); };
@@ -13174,15 +13204,16 @@ window._bmIkameAdaylar = function(kat, idx){
   var tip = kat.indexOf('maya') === 0 ? 'maya' : kat, L = _bmIkameKatalog(tip);
   var src = L.find(function(x){ return x && x.id === satir.id; }) || null;
   var ham = (typeof MUADIL !== 'undefined' && Array.isArray(MUADIL[satir.id])) ? MUADIL[satir.id] : [];
-  var adaylar = [], farkliTur = [];
+  var adaylar = [], farkliTur = [], degil = ham.filter(BM_KUCUK1A.degilMi); // KUCUK1A (15): ❌ kayıt aday değil, AI'ya gitmez
   ham.forEach(function(mu){
+    if (BM_KUCUK1A.degilMi(mu)) return;
     var tgt = L.find(function(x){ return x && x.id === mu.id; });
     if (!tgt) { farkliTur.push(mu.ad || mu.id); return; } // katkı/mineral hedefi: bu satırdan uygulanamaz (muadilSec türü değiştirmez)
     var stok = false; try { stok = typeof _stokMalBul === 'function' && _stokMalBul(tgt.id, tgt.ad) >= 0; } catch(_s){}
     adaylar.push({ id: tgt.id, ad: tgt.ad, fark: mu.fark || '', detay: mu.detay || '', kayit: tgt, stok: stok,
       mik: _bmIkameMiktar(tip, satir, src, tgt), birim: tip === 'malt' ? 'kg' : tip === 'hop' ? 'g' : 'paket' });
   });
-  return { kat: kat, tip: tip, idx: idx, satir: satir, src: src, adaylar: adaylar, farkliTur: farkliTur };
+  return { kat: kat, tip: tip, idx: idx, satir: satir, src: src, adaylar: adaylar, farkliTur: farkliTur, degil: degil };
 };
 function _bmIkameOzellik(tip, x){
   if (!x) return '';
@@ -13219,7 +13250,7 @@ window._bmIkameBaglam = function(d){
   b.push('ADAYLAR (Brewmaster MUADIL tablosu — YALNIZ bunlar sıralanabilir):');
   d.adaylar.forEach(function(a){
     b.push('- id=' + a.id + ' | ' + a.ad + ' | ' + _bmIkameOzellik(d.tip, a.kayit) + ' | aynı etki için önerilen miktar ' + a.mik + ' ' + a.birim +
-      ' | tablo notu: ' + String(a.fark).replace(/^[✅⚠️ℹ️🟡\s]+/, '') + (a.detay ? ' | ayrıntı: ' + String(a.detay).slice(0, 180) : '') +
+      ' | tablo notu: ' + String(a.fark).replace(/^[✅⚠️ℹ️🟡\s]+/, '') + (BM_KUCUK1A.siseEk(d.satir.id, a.id, a.fark) ? ' ' + BM_KUCUK1A.siseEk(d.satir.id, a.id, a.fark) : '') + (a.detay ? ' | ayrıntı: ' + String(a.detay).slice(0, 180) : '') +
       ((a.kayit && (a.kayit.mo || a.kayit.e)) ? ' | profil: ' + String(a.kayit.mo || a.kayit.e).slice(0, 120) : ''));
   });
   return b.join('\n');
@@ -13247,7 +13278,7 @@ window._bmIkameAiDogrula = function(adaylar, veri){
 function _bmIkameE(s){ return esc(String(s == null ? '' : s)); }
 window.bmIkameAc = function(kat, idx, onizleId){
   var d = window._bmIkameAdaylar(kat, idx); if (!d) return flash('⚠️ Malzeme bulunamadı', 'err');
-  _bmIkame = { kat: kat, idx: idx, srcId: d.satir.id, adaylar: d.adaylar, farkliTur: d.farkliTur, tip: d.tip, satir: d.satir, src: d.src, ai: null, aiDurum: null };
+  _bmIkame = { kat: kat, idx: idx, srcId: d.satir.id, adaylar: d.adaylar, farkliTur: d.farkliTur, degil: d.degil, tip: d.tip, satir: d.satir, src: d.src, ai: null, aiDurum: null };
   window.bmIkameKapat();
   var s = d.src, sat = d.satir;
   var baglamSatir = d.tip === 'hop' ? (sat.g + ' g · ' + (sat.tur === 'boil' ? sat.dk + ' dk' : sat.tur)) : d.tip === 'malt' ? (sat.kg + ' kg') : '';
@@ -13294,8 +13325,8 @@ function _bmIkameListeCiz(acikId){
   var kutu = document.getElementById('bmIkameListe'); if (!kutu || !_bmIkame) return;
   var d = _bmIkame;
   if (!d.adaylar.length) {
-    kutu.innerHTML = '<div class="bm-ikame-yok" style="font-size:12px;line-height:1.5;padding:10px;border-radius:8px;border:1px dashed var(--cizgi-arac);color:var(--metin)">Bu malzeme için katalogda yakın alternatif yok (muadil tablosunda kayıt yok). Uydurma öneri gösterilmez.' +
-      (d.farkliTur.length ? '<br><small style="color:var(--metin-soluk)">Tabloda farklı türde ' + d.farkliTur.length + ' karşılık var (' + _bmIkameE(d.farkliTur.join(', ')) + ') — bu satırdan uygulanamaz.</small>' : '') + '</div>';
+    kutu.innerHTML = '<div class="bm-ikame-yok" style="font-size:12px;line-height:1.5;padding:10px;border-radius:8px;border:1px dashed var(--cizgi-arac);color:var(--metin)">Bu malzeme için katalogda yakın alternatif yok (' + (d.degil.length ? 'muadil tablosunda yalnız "muadil değil" kaydı var' : 'muadil tablosunda kayıt yok') + '). Uydurma öneri gösterilmez.' +
+      (d.farkliTur.length ? '<br><small style="color:var(--metin-soluk)">Tabloda farklı türde ' + d.farkliTur.length + ' karşılık var (' + _bmIkameE(d.farkliTur.join(', ')) + ') — bu satırdan uygulanamaz.</small>' : '') + '</div>' + (d.degil.length ? BM_KUCUK1A.degilHTML(d.degil, true) : '');
     return;
   }
   var sira = d.adaylar.slice(), neden = {};
@@ -13310,10 +13341,10 @@ function _bmIkameListeCiz(acikId){
         '<div style="font-size:13px;font-weight:600;color:var(--metin)">' + (d.ai && d.ai.ok ? (i + 1) + '. ' : '') + _bmIkameE(a.ad) + (a.stok ? ' <span style="font-size:10px;color:var(--yk);font-weight:600">✓ stokta</span>' : '') + '</div>' +
         '<div style="font-size:11px;color:var(--soluk)">' + _bmIkameE(_bmIkameOzellik(d.tip, a.kayit)) + (d.tip === 'maya' ? '' : ' · önerilen <b>' + a.mik + ' ' + a.birim + '</b>' + degisim) + '</div>' +
         (neden[a.id] ? '<div class="bm-ikame-neden" style="font-size:11px;color:var(--metin);margin-top:3px">🤖 ' + _bmIkameE(neden[a.id]) + '</div>' : '') +
-        (a.fark ? '<div class="bm-ikame-fark" style="font-size:11px;color:var(--metin-soluk);margin-top:2px">📋 ' + _bmIkameE(a.fark) + '</div>' : '') +
+        (a.fark ? '<div class="bm-ikame-fark" style="font-size:11px;color:var(--metin-soluk);margin-top:2px">📋 ' + _bmIkameE(a.fark) + '</div>' : '') + BM_KUCUK1A.siseHTML(BM_KUCUK1A.siseEk(d.satir.id, a.id, a.fark)) +
       '</div><button type="button" class="bm-ayar-btn bm-ikame-onizle-btn" onclick="bmIkameOnizleGoster(\'' + _bmIkameE(a.id) + '\')" style="flex-shrink:0">Önizle</button></div>' +
       '<div class="bm-ikame-onizleme" data-id="' + _bmIkameE(a.id) + '"></div></div>';
-  }).join('') + (d.farkliTur.length ? '<div style="font-size:10px;color:var(--metin-soluk);margin-top:6px">Tabloda farklı türde ' + d.farkliTur.length + ' karşılık daha var (' + _bmIkameE(d.farkliTur.join(', ')) + ') — bu satırdan uygulanamaz.</div>' : '');
+  }).join('') + (d.farkliTur.length ? '<div style="font-size:10px;color:var(--metin-soluk);margin-top:6px">Tabloda farklı türde ' + d.farkliTur.length + ' karşılık daha var (' + _bmIkameE(d.farkliTur.join(', ')) + ') — bu satırdan uygulanamaz.</div>' : '') + (d.degil.length ? BM_KUCUK1A.degilHTML(d.degil, true) : '');
   if (acikId) window.bmIkameOnizleGoster(acikId);
 }
 window.bmIkameOnizleGoster = function(tgtId){
@@ -13660,6 +13691,7 @@ function stokKontrolHTML(){
             s+=`</div>`;
           }
           if(m.fark) s+=`<div style="font-size:var(--fs-xs);color:var(--metin);margin-top:3px">${esc(m.fark)}${_uyumNote}</div>`;
+          s+=BM_KUCUK1A.siseHTML(BM_KUCUK1A.siseEk(item.id,m.id,m.fark)); // KUCUK1A (16)
           if(m.detay) s+=`<div style="font-size:var(--fs-xs);color:${varMi?'var(--yk)':'var(--mk)'};margin-top:1px;font-style:italic">${esc(m.detay)}</div>`;
           s+=`</div></div>`;
           return s;
@@ -13676,9 +13708,7 @@ function stokKontrolHTML(){
           satirlar+=`</div>`;
         }
         if(_degil.length>0){
-          satirlar+=`<div class="bm-muadil-degil" style="font-size:var(--fs-xs);color:var(--metin);${_muadilGoster.length>0?'margin-top:8px;padding-top:7px;border-top:1px solid rgba(0,0,0,0.06)':''}"><div style="font-weight:700;color:var(--metin-soluk)">Muadil değil</div>`;
-          _degil.forEach(m=>{satirlar+=`<div style="margin-top:4px"><b>${esc(m.ad)}</b> — ${esc(String(m.fark).trim().replace(/^❌\s*/,''))}</div>`;});
-          satirlar+=`</div>`;
+          satirlar+=BM_KUCUK1A.degilHTML(_degil,_muadilGoster.length>0);
         }
         satirlar+=`</div>`;   // close bm-muadil-panel-full
         satirlar+=`</div>`;   // Adim 132-G: close bm-muadil-wrap
@@ -13799,7 +13829,7 @@ function tkv(maya,og,fg,abv,hoplar,maya2,stil){
   // Fallback: maya-tabanlı akış (eski davranış)
   try {
     if(stil && typeof fermentasyonProfili === 'function'){
-      var _prof = fermentasyonProfili(stil, og, maya.tip, maya);
+      var _prof = fermentasyonProfili(stil, og, maya.tip, maya, maya2);
       // Default'tan fazlası varsa (yani stil gerçekten tanındıysa) kullan
       if(_prof && !_prof.baslik.includes('Standart Ale Profili')){
         var _L2 = [];
@@ -13936,6 +13966,8 @@ function tkv(maya,og,fg,abv,hoplar,maya2,stil){
     L.push("   ℹ️ 2. Maya: "+maya2.ad+" ("+maya2.sc[0]+"-"+maya2.sc[1]+"°C)");
     L.push("   ℹ️ FG ortalaması her iki mayadan hesaplandı.");
   }
+  const _sU=BM_KUCUK1A.siseMetni([maya.id,maya2&&maya2.id]),_sI=_sU?L.findIndex(x=>/^~?Gün .*Şişele/.test(x)):-1; // KUCUK1A (17)
+  if(_sI>=0) L.splice(_sI+1,0,'   ⚠️ '+_sU);
   return L;
 }
 
@@ -16069,7 +16101,7 @@ function rEditorTakvim(maya, maya2, tv){
     var _mayaTipStil = maya?maya.tip:'ale';
     // Stil adı: stilTah (tahmin) > stil (seçili) > biraAd (reçete ismi — "Dark Belgian Dubbel" gibi)
     var _stilNameForProf = (typeof S!=='undefined'&&S.stilTah)||(S&&S.stil)||(S&&S.biraAd)||'';
-    var _prof = fermentasyonProfili(_stilNameForProf, _ogStil, _mayaTipStil, maya);
+    var _prof = fermentasyonProfili(_stilNameForProf, _ogStil, _mayaTipStil, maya, maya2);
 
     // Pitching varsa bugünün idealini belirle
     var _bugunIdealGun = null;
@@ -16814,7 +16846,7 @@ function rEditorSurec(){
       // Hedef pre-boil OG: Final OG × (final_hacim / pre_boil_hacim)
       const hacim=S.hacim||11;
       const _kSure=S.kaynatmaSure||60;
-      const kb=hacim*bmBoilOff()*_kSure/60; // Kaynatma kaybı (AA2: kettle ayarı, tek kaynak)
+      const kb=hacim*bmBoilOff(hacim)*_kSure/60; // Kaynatma kaybı (AA2: kettle ayarı, tek kaynak)
       const preHacim=hacim+0.9+kb; // Post-boil + trub + kaynatma
       const _ogHspF=parseFloat(_ogHsp);
       const preOGHedef=1+((_ogHspF-1)*hacim/preHacim);
@@ -17117,6 +17149,7 @@ function rEditorMaya(og, fg, abv, maya, maya2, fgKaynak, fgHesap){
       <span style="font-size:var(--fs-xs);background:${mayaRenk(maya.tip)}22;color:${mayaRenk(maya.tip)};padding:2px 7px;border-radius:3px;font-weight:700;letter-spacing:.4px">${mayaKisaTip(maya.tip)}</span>
       <button type="button" class="bm-ikame-btn" data-kat="maya1" onclick="bmIkameAc('maya1',0)" style="margin-left:auto">🔁 Yoksa ne kullanırım?</button>
     </div>
+    ${BM_KUCUK1A.siseHTML(BM_KUCUK1A.siseMetni(maya.id),'margin-bottom:10px')}
     ${_atenHistHTML}
     ${(function(){var _k=bmMayaKalib(maya.id);var _kat=((maya.atu[0]*2+maya.atu[1])/3).toFixed(0);var _btn=(_atenHist&&_atenHist.count>=2)?('<button class="btn" style="margin-left:auto;font-size:var(--fs-xs);padding:5px 9px;background:var(--altin);color:#fff" onclick="bmMayaKalibSet(\''+maya.id+'\','+_atenHist.avg+');render()">Geçmişten al (%'+_atenHist.avg+')</button>'):'';var _akt=(_k!=null)?('<div style="font-size:var(--fs-xs);color:var(--yk);margin-top:3px">✓ Kişisel %'+_k+' kullanılıyor (katalog %'+maya.atu[0]+'-'+maya.atu[1]+' yerine)</div>'):'';return '<div style="background:var(--sa);border:1px solid var(--altin);border-radius:8px;padding:8px 10px;margin-bottom:10px"><div style="font-size:11px;font-weight:700;color:var(--vintage-koyu);margin-bottom:4px">🎯 Kişisel Atenüasyon Kalibrasyonu</div><div style="display:flex;gap:6px;align-items:center"><input aria-label="Sıcaklık (°C)" type="number" class="inp" style="width:70px;text-align:center;font-weight:600" min="40" max="98" step="1" placeholder="'+_kat+'" value="'+(_k!=null?_k:'')+'" onchange="bmMayaKalibSet(\''+maya.id+'\',this.value);render()"><span style="font-size:11px;color:var(--soluk)">% — FG bunu kullanır</span>'+_btn+'</div>'+_akt+'</div>';})()}
     <div class="iki" style="margin-bottom:10px">
@@ -17203,6 +17236,7 @@ function rEditorMaya(og, fg, abv, maya, maya2, fgKaynak, fgHesap){
       <div style="background:var(--bg);border-radius:6px;padding:8px;border:1px solid var(--bor)"><div class="etiket" style="margin-bottom:2px">Attenüasyon</div><div style="font-weight:600">%${maya2.atu[0]}-${maya2.atu[1]}</div></div>
       <div style="background:var(--bg);border-radius:6px;padding:8px;border:1px solid var(--bor)"><div class="etiket" style="margin-bottom:2px">Sıcaklık</div><div style="font-weight:600">${maya2.sc[0]}-${maya2.sc[1]}°C</div></div>
     </div>
+    ${BM_KUCUK1A.siseHTML(BM_KUCUK1A.siseMetni(maya2.id),'margin-top:6px')}
     <div style="font-size:11px;color:var(--soluk);margin-top:6px">${maya2.e}</div>
     <button class="btn" style="background:none;color:var(--kk);font-size:11px;padding:4px 0;margin-top:4px" onclick="S.maya2Id='';render()">✕ 2. Mayayı Kaldır</button>
   </div>`:"";
@@ -17264,7 +17298,7 @@ function rEditorMaya(og, fg, abv, maya, maya2, fgKaynak, fgHesap){
       <div class="bm-acc-body">
         <span class="etiket">1. Maya</span>
         <div style="font-size:var(--fs-xs);color:var(--dim);margin-bottom:6px">🟢 Şarap dolabı · 🟡 Oda sıcaklığı · 🔴 Yüksek sıcaklık mayası</div>
-        <input aria-label="Maya ara" type="text" id="bm-arama-maya-inp" class="inp bm-arama-inp" style="margin-bottom:6px;font-size:12px" placeholder="🔍 Maya ara — yazınca öneriler çıkar (Enter: ilk eşleşeni seç)" value="${sekmeArama.maya}" oninput="bmArama('maya',this.value)" onchange="sekmeArama.maya=this.value;render()" onkeydown="if(event.key==='Escape'){var _p=document.getElementById('bm-arama-maya');if(_p)_p.innerHTML='';this.blur();return;}if(event.key==='Enter'){const q=this.value.trim();if(!q)return;const _nq=_bmTrNorm(q);const _m=MAYALAR.find(x=>x&&_bmTrNorm(x.ad).includes(_nq))||_bmAliasIlk(MAYALAR,_nq);if(_m){S.mayaId=_m.id;this.value='';sekmeArama.maya='';flash('Maya seçildi: '+_m.ad,'ok');var _p2=document.getElementById('bm-arama-maya');if(_p2)_p2.innerHTML='';render();}else flash('Eşleşen maya yok','err');event.preventDefault();}">
+        <input aria-label="Maya ara" type="text" id="bm-arama-maya-inp" class="inp bm-arama-inp" style="margin-bottom:6px;font-size:12px" placeholder="🔍 Maya ara — yazınca öneriler çıkar (Enter: ilk eşleşeni seç)" value="${sekmeArama.maya}" oninput="bmArama('maya',this.value)" onchange="sekmeArama.maya=this.value;render()" onkeydown="if(event.key==='Escape'){var _p=document.getElementById('bm-arama-maya');if(_p)_p.innerHTML='';this.blur();return;}if(event.key==='Enter'){const q=this.value.trim();if(!q)return;const _nq=_bmTrNorm(q);const _m=MAYALAR.find(x=>x&&_bmTrNorm(x.ad).includes(_nq))||_bmAliasIlk(MAYALAR,_nq)||_bmAraNoktasizIlk(MAYALAR,q);if(_m){S.mayaId=_m.id;this.value='';sekmeArama.maya='';flash('Maya seçildi: '+_m.ad,'ok');var _p2=document.getElementById('bm-arama-maya');if(_p2)_p2.innerHTML='';render();}else flash('Eşleşen maya yok','err');event.preventDefault();}">
         <div id="bm-arama-maya" class="bm-arama-panel"></div>
         ${_mayaKatHtml}
         <div style="margin-top:10px">
@@ -17469,7 +17503,7 @@ window._bdSuPlan=function(){
   const topMaltKg=(S.maltlar||[]).reduce((s,m)=>{const ml=MALTLAR.find(x=>x&&x.id===m.id);return (!ml||ml.g==="Şeker"||(m.id==="rice"||m.id==="rice_hulls"))?s:s+m.kg;},0);
   const em=+(topMaltKg*.7).toFixed(1);
   const kSure=S.kaynatmaSure||60;
-  const kb=+(hacim*bmBoilOff()*kSure/60).toFixed(1);
+  const kb=+(hacim*bmBoilOff(hacim)*kSure/60).toFixed(1);
   const pb=+(hacim+0.9).toFixed(1);
   const pre=+(pb+kb).toFixed(1);
   const toplam=+(pre+em).toFixed(1);
@@ -18442,7 +18476,7 @@ function rEditorMalt(og, ogHesap, ogKaynak, srm, topMalt, rk, seciMalt, uy){
     }
     const _kat=katKodu(ml?ml.g:'');
     // Adim 134-bl-1: inline muadil chip (132-G centralized intact, dual visibility)
-    const _muadilM = (typeof MUADIL!=='undefined' && MUADIL[m.id]) ? MUADIL[m.id].slice(0,3) : [];
+    const _muadilM = (typeof MUADIL!=='undefined' && MUADIL[m.id]) ? MUADIL[m.id].filter(mu=>!BM_KUCUK1A.degilMi(mu)).slice(0,3) : [];
     return`<div style="background:var(--card);border:1px solid var(--bor);border-left:4px solid ${_kat.renk};border-radius:8px;margin-bottom:6px;overflow:hidden">
       <div style="display:flex;align-items:center;gap:8px;padding:8px 10px">
         <div style="width:14px;height:14px;border-radius:50%;background:${srmR(ml?ml.r:0)};border:2px solid rgba(0,0,0,.1);flex-shrink:0"></div>
@@ -18515,6 +18549,7 @@ function rEditorMalt(og, ogHesap, ogKaynak, srm, topMalt, rk, seciMalt, uy){
 
   // Adim 132-J-3: Mevcut malt listesi USTTE, "+Yeni Malt Ekle" collapsible ALTTA (default kapali, bos liste ise acik)
   const _mEkleDefault = S.maltlar.length ? 'collapsed' : 'expanded';
+  const _boLh = bmBoilOffLh(), _boPct = _boLh != null ? null : bmBoilOffPct(), _boOzel = _boPct != null && ![6,8,10,12,15].includes(_boPct), _boLhOzel = _boLh != null && ![2,3,4].includes(_boLh); // KUCUK1A (3): L/saat seçiliyken yüzde düğmesi vurgulanmaz
   const _mEkleAria = S.maltlar.length ? 'false' : 'true';
   return `
     ${(typeof _sonSilinenMalt!=='undefined'&&_sonSilinenMalt)?`<div style="padding:8px 12px;background:var(--sa);border:1px solid var(--altin);border-radius:8px;margin-bottom:10px;display:flex;align-items:center;gap:10px">
@@ -18548,10 +18583,22 @@ function rEditorMalt(og, ogHesap, ogKaynak, srm, topMalt, rk, seciMalt, uy){
     <div style="margin-top:10px">
       <span class="etiket">Kaynatma Buharlaşması <span style="font-weight:400;color:var(--dim);font-size:11px">(kettle\x27ına göre — su/pre-boil hesabı)</span></span>
       <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap">
-        ${[6,8,10,12,15].map(function(v){return '<button class="btn" style="flex:1;min-width:50px;padding:7px 0;border:1.5px solid '+(bmBoilOffPct()===v?"var(--altin)":"var(--bor)")+';background:'+(bmBoilOffPct()===v?"var(--sa)":"var(--card)")+';color:'+(bmBoilOffPct()===v?"var(--bakir)":"var(--soluk)")+';font-weight:'+(bmBoilOffPct()===v?700:500)+'" onclick="bmBoilOffSet('+v+');render()">%'+v+'/sa</button>';}).join("")}
-        <input aria-label="Kaynatma buharlaşması (%/saat)" type="number" class="inp" style="width:70px;text-align:center;font-weight:${![6,8,10,12,15].includes(bmBoilOffPct())?700:500};${![6,8,10,12,15].includes(bmBoilOffPct())?'border:1.5px solid var(--altin);background:var(--sa);color:var(--bakir);':''}" placeholder="Özel" min="2" max="25" value="${![6,8,10,12,15].includes(bmBoilOffPct())?bmBoilOffPct():''}" onchange="var v=parseInt(this.value);if(v>=2&&v<=25){bmBoilOffSet(v);render();}else{if(typeof flash==='function')flash('Buharlaşma %2–25 aralığında olmalı','err');render();}">
+        ${[6,8,10,12,15].map(function(v){return '<button class="btn" style="flex:1;min-width:50px;padding:7px 0;border:1.5px solid '+(_boPct===v?"var(--altin)":"var(--bor)")+';background:'+(_boPct===v?"var(--sa)":"var(--card)")+';color:'+(_boPct===v?"var(--bakir)":"var(--soluk)")+';font-weight:'+(_boPct===v?700:500)+'" onclick="bmBoilOffSet('+v+');render()">%'+v+'/sa</button>';}).join("")}
+        <input aria-label="Kaynatma buharlaşması (%/saat)" type="number" class="inp" style="width:70px;text-align:center;font-weight:${_boOzel?700:500};${_boOzel?'border:1.5px solid var(--altin);background:var(--sa);color:var(--bakir);':''}" placeholder="Özel" min="2" max="25" value="${_boOzel?_boPct:''}" onchange="var v=parseInt(this.value);if(v>=2&&v<=25){bmBoilOffSet(v);render();}else{if(typeof flash==='function')flash('Buharlaşma %2–25 aralığında olmalı','err');render();}">
       </div>
-      <div style="font-size:11px;color:var(--dim);line-height:1.4">Varsayılan %12/saat (Palmer). Kapalı all-in-one kazan (Bulldog) tipik ~%5–8; açık kazan daha yüksek. Su miktarı ve pre-boil OG hedefini etkiler; OG tahminini değiştirmez.</div>
+      ${BM_KUCUK1A.acik?`<div class="bm-bo-lh" style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap">
+        ${[2,3,4].map(v=>`<button class="btn" style="flex:1;min-width:50px;padding:7px 0;border:1.5px solid ${_boLh===v?'var(--altin)':'var(--bor)'};background:${_boLh===v?'var(--sa)':'var(--card)'};color:${_boLh===v?'var(--bakir)':'var(--soluk)'};font-weight:${_boLh===v?700:500}" onclick="bmBoilOffLhSet(${v});render()">${v} L/sa</button>`).join('')}
+        <input aria-label="Kaynatma buharlaşması (L/saat)" type="number" class="inp" style="width:70px;text-align:center;font-weight:${_boLhOzel?700:500};${_boLhOzel?'border:1.5px solid var(--altin);background:var(--sa);color:var(--bakir);':''}" placeholder="L/sa" min="0.5" max="8" step="0.1" value="${_boLhOzel?_boLh:''}" onchange="if(!bmBoilOffLhSet(this.value))flash('Buharlaşma 0,5–8 L/saat aralığında olmalı','err');render();">
+      </div>
+      <details class="bm-bo-olc" style="margin-bottom:6px;font-size:11px;color:var(--soluk)"><summary style="cursor:pointer;padding:4px 0">📏 Ölçümden hesapla</summary>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;margin-top:4px">
+          <label style="flex:1;min-width:72px;display:flex;flex-direction:column;gap:3px">Öncesi (L)<input id="bmBoOnce" type="number" class="inp" min="0" step="0.1"></label>
+          <label style="flex:1;min-width:72px;display:flex;flex-direction:column;gap:3px">Sonrası (L)<input id="bmBoSonra" type="number" class="inp" min="0" step="0.1"></label>
+          <label style="flex:1;min-width:72px;display:flex;flex-direction:column;gap:3px">Dakika<input id="bmBoDk" type="number" class="inp" min="1" step="1" value="${S.kaynatmaSure||60}"></label>
+          <button class="btn" style="padding:9px 12px;border:1.5px solid var(--altin);background:var(--sa);color:var(--bakir);font-weight:700" onclick="bmBoilOffOlcUygula()">Hesapla</button>
+        </div>
+      </details>`:''}
+      <div style="font-size:11px;color:var(--dim);line-height:1.4">Varsayılan %12/saat (Palmer). ${BM_KUCUK1A.acik?'Elektrikli all-in-one kazanda kayıp litre olarak sabittir (Grainfather 230 V: 3 L/saat); kendi kazanını bir kez ölç.':'Kapalı all-in-one kazan (Bulldog) tipik ~%5–8; açık kazan daha yüksek.'} Su miktarı ve pre-boil OG hedefini etkiler; OG tahminini değiştirmez.</div>
     </div>
     ${(function(){try{return _gristDenetimRender(gristDenetim(S.maltlar,MALTLAR,(S.stil||null),(typeof BJCP!=='undefined'?BJCP:null),srm,og,S.verim));}catch(_e){return '';}})()}
     ${(function(){try{return (typeof gristOlcekHTML==='function')?gristOlcekHTML(og,S.hacim||11):'';}catch(_e){return '';}})()}
@@ -18559,7 +18606,7 @@ function rEditorMalt(og, ogHesap, ogKaynak, srm, topMalt, rk, seciMalt, uy){
       <button class="bm-acc-header" type="button" aria-expanded="${_mEkleAria}" onclick="bmAccToggle('malt-ekle')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();bmAccToggle('malt-ekle')}"><span class="bm-acc-title">➕ Yeni Malt Ekle</span><span class="bm-acc-chevron">▾</span></button>
       <div class="bm-acc-body">
         <span class="etiket">Malt Ekle</span>
-        <input aria-label="Malt ara" type="text" id="bm-arama-malt-inp" class="inp bm-arama-inp" style="margin-bottom:6px;font-size:12px" placeholder="🔍 Malt ara — yazınca öneriler çıkar (Enter: ilk eşleşeni ekle)" value="${sekmeArama.malt}" oninput="bmArama('malt',this.value)" onchange="sekmeArama.malt=this.value;render()" onkeydown="if(event.key==='Escape'){var _p=document.getElementById('bm-arama-malt');if(_p)_p.innerHTML='';this.blur();return;}if(event.key==='Enter'){const q=this.value.trim();if(!q)return;const _nq=_bmTrNorm(q);const _m=MALTLAR.find(x=>x&&_bmTrNorm(x.ad).includes(_nq))||_bmAliasIlk(MALTLAR,_nq);if(_m){yM.id=_m.id;maltEkle();this.value='';sekmeArama.malt='';var _p2=document.getElementById('bm-arama-malt');if(_p2)_p2.innerHTML='';}else flash('Eşleşen malt yok','err');event.preventDefault();}">
+        <input aria-label="Malt ara" type="text" id="bm-arama-malt-inp" class="inp bm-arama-inp" style="margin-bottom:6px;font-size:12px" placeholder="🔍 Malt ara — yazınca öneriler çıkar (Enter: ilk eşleşeni ekle)" value="${sekmeArama.malt}" oninput="bmArama('malt',this.value)" onchange="sekmeArama.malt=this.value;render()" onkeydown="if(event.key==='Escape'){var _p=document.getElementById('bm-arama-malt');if(_p)_p.innerHTML='';this.blur();return;}if(event.key==='Enter'){const q=this.value.trim();if(!q)return;const _nq=_bmTrNorm(q);const _m=MALTLAR.find(x=>x&&_bmTrNorm(x.ad).includes(_nq))||_bmAliasIlk(MALTLAR,_nq)||_bmAraNoktasizIlk(MALTLAR,q);if(_m){yM.id=_m.id;maltEkle();this.value='';sekmeArama.malt='';var _p2=document.getElementById('bm-arama-malt');if(_p2)_p2.innerHTML='';}else flash('Eşleşen malt yok','err');event.preventDefault();}">
         <div id="bm-arama-malt" class="bm-arama-panel"></div>
         ${_maltKatHtml}
         <div style="display:flex;gap:8px;margin-bottom:6px;align-items:center">
@@ -18782,7 +18829,7 @@ function rEditorHop(og, ibu, seciHop){
     const _grup=hp?hp.g:'';
     const _gRenk=_hopRenk(_grup);
     // Adim 134-bl-1: inline muadil chip
-    const _muadilH = (typeof MUADIL!=='undefined' && MUADIL[h.id]) ? MUADIL[h.id].slice(0,3) : [];
+    const _muadilH = (typeof MUADIL!=='undefined' && MUADIL[h.id]) ? MUADIL[h.id].filter(mu=>!BM_KUCUK1A.degilMi(mu)).slice(0,3) : [];
     return`<div class="satir" style="border-left:4px solid ${_gRenk};display:block;padding:0">
       <div style="display:flex;align-items:center;gap:8px;padding:10px 12px">
         <div style="flex:1"><div style="font-size:13px;font-weight:600;color:var(--kahve)">${hp?hp.ad:h.id}${_formIkon}${_stokCipMap[h.id]?` <span style="font-size:var(--fs-xs);background:var(--ma);color:var(--mk);padding:1px 4px;border-radius:3px;font-weight:700">📦 ${_stokCipMap[h.id]}</span>`:''}${_grup?` <span style="font-size:var(--fs-xs);color:${_gRenk};background:${_gRenk}22;padding:1px 5px;border-radius:3px;font-weight:700;letter-spacing:.3px;vertical-align:middle">${_grup.toUpperCase()}</span>`:''}</div>
@@ -18852,7 +18899,7 @@ function rEditorHop(og, ibu, seciHop){
       <button class="bm-acc-header" type="button" aria-expanded="${_hEkleAria}" onclick="bmAccToggle('hop-ekle')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();bmAccToggle('hop-ekle')}"><span class="bm-acc-title">➕ Yeni Hop Ekle</span><span class="bm-acc-chevron">▾</span></button>
       <div class="bm-acc-body">
         <span class="etiket">Hop Ekle</span>
-        <input aria-label="Hop ara" type="text" id="bm-arama-hop-inp" class="inp bm-arama-inp" style="margin-bottom:6px;font-size:12px" placeholder="🔍 Hop ara — yazınca öneriler çıkar (Enter: ilk eşleşeni ekle)" value="${sekmeArama.hop}" oninput="bmArama('hop',this.value)" onchange="sekmeArama.hop=this.value;render()" onkeydown="if(event.key==='Escape'){var _p=document.getElementById('bm-arama-hop');if(_p)_p.innerHTML='';this.blur();return;}if(event.key==='Enter'){const q=this.value.toLowerCase().trim();if(!q)return;const _k=sekmKat.hop;const _h=HOPLAR.find(x=>x&&x.ad.toLowerCase().includes(q)&&(!_k||x.g===_k))||_bmAliasIlk(HOPLAR,_bmTrNorm(q),function(x){return !_k||x.g===_k;});if(_h){yH.id=_h.id;hopEkle();this.value='';sekmeArama.hop='';var _p2=document.getElementById('bm-arama-hop');if(_p2)_p2.innerHTML='';}else flash('Eşleşen hop yok','err');event.preventDefault();}">
+        <input aria-label="Hop ara" type="text" id="bm-arama-hop-inp" class="inp bm-arama-inp" style="margin-bottom:6px;font-size:12px" placeholder="🔍 Hop ara — yazınca öneriler çıkar (Enter: ilk eşleşeni ekle)" value="${sekmeArama.hop}" oninput="bmArama('hop',this.value)" onchange="sekmeArama.hop=this.value;render()" onkeydown="if(event.key==='Escape'){var _p=document.getElementById('bm-arama-hop');if(_p)_p.innerHTML='';this.blur();return;}if(event.key==='Enter'){const q=this.value.toLowerCase().trim();if(!q)return;const _k=sekmKat.hop;const _h=HOPLAR.find(x=>x&&x.ad.toLowerCase().includes(q)&&(!_k||x.g===_k))||_bmAliasIlk(HOPLAR,_bmTrNorm(q),function(x){return !_k||x.g===_k;})||_bmAraNoktasizIlk(HOPLAR,q,function(x){return !_k||x.g===_k;});if(_h){yH.id=_h.id;hopEkle();this.value='';sekmeArama.hop='';var _p2=document.getElementById('bm-arama-hop');if(_p2)_p2.innerHTML='';}else flash('Eşleşen hop yok','err');event.preventDefault();}">
         <div id="bm-arama-hop" class="bm-arama-panel"></div>
         ${_hopKatHtml}
         <div style="display:flex;gap:8px;margin-bottom:6px;align-items:center">
@@ -23798,7 +23845,7 @@ window._bdOlcumBlokHTML=function(tur){
   try{
     const c=calc();
     if(c&&c.og>1){
-      if(pb){const _h=S.hacim||11,_ks=S.kaynatmaSure||60,_ph=_h+0.9+_h*bmBoilOff()*_ks/60;hedef=(1+((c.og-1)*_h/_ph)).toFixed(3);}
+      if(pb){const _h=S.hacim||11,_ks=S.kaynatmaSure||60,_ph=_h+0.9+_h*bmBoilOff(_h)*_ks/60;hedef=(1+((c.og-1)*_h/_ph)).toFixed(3);}
       else hedef=c.og.toFixed(3);
     }
   }catch(e){}
@@ -24883,7 +24930,7 @@ window.brewdayBitir=function(){
     const og = S.ogManuel || S.preboilOG || 1.050;
     const mayaTip = maya ? maya.tip : 'ale';
     let prof;
-    try { prof = fermentasyonProfili(S.stil || '', og, mayaTip, maya); }
+    try { prof = fermentasyonProfili(S.stil || '', og, mayaTip, maya, S.maya2Id ? MAYALAR.find(m => m && m.id === S.maya2Id) : null); }
     catch(e){ return {hata:'profil hatası: '+e.message}; }
     if(!prof || !Array.isArray(prof.gunler)) return {hata:'profil geçersiz'};
     const saat = _alarmSaatiAl();
@@ -26806,6 +26853,8 @@ function _bmTrNorm(s){return (s||'').toString().toLocaleLowerCase('tr-TR').repla
 function _bmAliasSkor(x,nq){ if(!x||!nq||!Array.isArray(x.alias))return null; var best=null; for(var j=0;j<x.alias.length;j++){var a=x.alias[j];var na=_bmTrNorm(a);var s=na===nq?3:(na.indexOf(nq)===0?4:(na.indexOf(nq)>=0?5:-1));if(s>=0&&(!best||s<best.sc||(s===best.sc&&a.length<best.al.length)))best={sc:s,al:a};} return best; }
 // Enter kısayolu yedeği: ad eşleşmesi yoksa EN İYİ alias eşleşmesi (filtre opsiyonel).
 function _bmAliasIlk(liste,nq,filt){ var enI=null,enS=null; (liste||[]).forEach(function(x){ if(!x||(filt&&!filt(x)))return; var s=_bmAliasSkor(x,nq); if(s&&(!enS||s.sc<enS.sc||(s.sc===enS.sc&&s.al.length<enS.al.length))){enI=x;enS=s;} }); return enI; }
+// KUCUK1A (6): Enter kısayolunun son yedeği — öneri listesindeki sıra (en kısa ad önce).
+function _bmAraNoktasizIlk(liste,q,filt){ return (liste||[]).filter(function(x){return x&&(!filt||filt(x))&&_bmAraNoktasiz(x,q);}).sort(function(a,b){return a.ad.length-b.ad.length||(a.ad<b.ad?-1:1);})[0]||null; }
 var _bmAramaCfg={
   malt:{panel:'bm-arama-malt',data:function(){return MALTLAR;},ad:function(m){return m.ad;},
     sat:function(m){var k=katKodu(m.g);return '<span style="display:inline-block;padding:1px 6px;border-radius:3px;font-size:9px;font-weight:700;background:'+k.bg+';color:'+k.tx+';letter-spacing:.3px;flex-shrink:0">'+k.ad+'</span><span style="flex:1;min-width:0;font-size:12px;font-weight:600;color:var(--kahve);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(m.ad)+'</span><span style="font-size:10px;color:var(--soluk);flex-shrink:0">'+m.r+'°L · GU '+m.gu+'</span>';},
@@ -26823,7 +26872,7 @@ function _bmAramaCiz(key,q){
   var panel=document.getElementById(cfg.panel); if(!panel)return;
   var nq=_bmTrNorm(q); if(!nq){panel.innerHTML='';return;}
   var data=cfg.data()||[],arr=[];
-  for(var i=0;i<data.length;i++){var it=data[i];if(!it)continue;var nm=cfg.ad(it);if(!nm)continue;var na=_bmTrNorm(nm);var sc=-1,al=null;if(na===nq)sc=0;else if(na.indexOf(nq)===0)sc=1;else if(na.indexOf(nq)>=0)sc=2;if(sc<0){var _as=_bmAliasSkor(it,nq);if(_as){sc=_as.sc;al=_as.al;}}if(sc<0)continue;arr.push({it:it,sc:sc,len:na.length,nm:nm,al:al});}
+  for(var i=0;i<data.length;i++){var it=data[i];if(!it)continue;var nm=cfg.ad(it);if(!nm)continue;var na=_bmTrNorm(nm);var sc=-1,al=null;if(na===nq)sc=0;else if(na.indexOf(nq)===0)sc=1;else if(na.indexOf(nq)>=0)sc=2;if(sc<0){var _as=_bmAliasSkor(it,nq);if(_as){sc=_as.sc;al=_as.al;}}if(sc<0&&_bmAraNoktasiz(it,q))sc=6;if(sc<0)continue;arr.push({it:it,sc:sc,len:na.length,nm:nm,al:al});}
   arr.sort(function(a,b){return a.sc-b.sc||a.len-b.len||(a.nm<b.nm?-1:1);});
   if(!arr.length){panel.innerHTML='<div style="padding:8px 10px;font-size:11px;color:var(--dim);border:1px solid var(--bor);border-radius:8px;background:var(--card);margin-bottom:8px">Eşleşen yok</div>';return;}
   var more=arr.length-10;
@@ -30267,8 +30316,8 @@ window._brTamHTML = function(){
         if(!x || !x.id) return;
         var ad = (typeof _bmTrNorm === 'function') ? _bmTrNorm(x.ad) : String(x.ad).toLowerCase();
         var ok = ad.indexOf(n) >= 0 || (Array.isArray(x.alias) && x.alias.some(function(a){ return String(a).indexOf(n) >= 0; }))
-          || (tip === 'katki' && Array.isArray(x.tags) && x.tags.some(function(t){ return ((typeof _bmTrNorm === 'function') ? _bmTrNorm(t) : String(t).toLowerCase()).indexOf(n) >= 0; }));
-        if(ok) out.push({ tip:tip, id:x.id, ad:x.ad, bas:ad.indexOf(n) === 0 ? 0 : 1 });
+          || (tip === 'katki' && Array.isArray(x.tags) && x.tags.some(function(t){ return ((typeof _bmTrNorm === 'function') ? _bmTrNorm(t) : String(t).toLowerCase()).indexOf(n) >= 0; })), ek = !ok && _bmAraNoktasiz(x, q); // KUCUK1A (6): noktalamasız eşleşme eskilerin SONUNA
+        if(ok || ek) out.push({ tip:tip, id:x.id, ad:x.ad, bas:ek ? 2 : ad.indexOf(n) === 0 ? 0 : 1 });
       });
     });
     out.sort(function(a, b){ return a.bas - b.bas || a.ad.length - b.ad.length; });
@@ -30954,7 +31003,7 @@ window._brTamHTML = function(){
         z.aday.forEach(function(a){
           var d = window._bmIkameDelta(kaynak, stil, idx, z.key, a.id), secili = c && c.id === a.id;
           h += '<button type="button" class="uyg-aday' + (secili ? ' uyg-secili' : '') + '" onclick="_bmUyarlaSec(\'' + z.key + '\',\'' + jsq_(a.id) + '\')"><b>' + D[a.derece].ik + ' ' + esc_(a.ad) + '</b> <small>' + esc_(D[a.derece].ad) + ' · stokta ' + (a.belirsiz ? 'miktar ?' : tr(a.stok.miktar, 3) + ' ' + esc_(a.stok.birim)) + (a.az ? ' · az var' : '') + (a.tip === 'hop' ? (a.stok.aa ? ' · alfa paketten %' + tr(a.stok.aa, 1) : ' · alfa katalogdan') : '') + '</small>'
-            + (a.fark ? '<small class="uyg-fark">' + esc_(a.fark) + '</small>' : '') + (a.sayisal ? '<small class="uyg-fark nd8-sayi">sayısal: ' + esc_(a.sayisal) + '</small>' : '') + (a.tip === 'hop' && z.rol !== 'aci' && a.derece === 4 ? '<small class="uyg-uyari uyg-aroma-uyari">⚠️ doğrulanmamış — aroma farklı olabilir (varsayılan önerilmez)</small>' : '') + window._bmDeltaHTML(d) + '</button>' + window._bmKaynakHTML(a.kaynak) + window._bmKaynakHTML(a.kaynak2); /* ISK1 7: ikinci bağımsız kaynak */
+            + (a.fark ? '<small class="uyg-fark">' + esc_(a.fark) + '</small>' : '') + (a.tip === 'maya' && z.orijId && BM_KUCUK1A.siseEk(z.orijId, a.id, a.fark) ? '<small class="uyg-fark bm-sise-uyari">⚠️ ' + esc_(BM_KUCUK1A.siseEk(z.orijId, a.id, a.fark)) + '</small>' : '') + (a.sayisal ? '<small class="uyg-fark nd8-sayi">sayısal: ' + esc_(a.sayisal) + '</small>' : '') + (a.tip === 'hop' && z.rol !== 'aci' && a.derece === 4 ? '<small class="uyg-uyari uyg-aroma-uyari">⚠️ doğrulanmamış — aroma farklı olabilir (varsayılan önerilmez)</small>' : '') + window._bmDeltaHTML(d) + '</button>' + window._bmKaynakHTML(a.kaynak) + window._bmKaynakHTML(a.kaynak2); /* ISK1 7: ikinci bağımsız kaynak */
         });
         if(z.renkEsKat){ var mk2 = function(mod){ var m = Object.assign({}, window.__uygMiktar || {}); m[z.key] = mod; var q = window._bmStokUyarla(kaynak, stil, idx, { sec:window.__uygSec, miktar:m }); return q ? q.sonuc.srm : null; }, sA = mk2('ayni'), sR = mk2('renk');
           h += '<div class="uyg-miktar"><small>Miktar (' + esc_(c.ad) + ', ' + tr(z.rT, 0) + ' °L yerine ' + tr(z.rC, 0) + ' °L):</small>'
@@ -34162,14 +34211,15 @@ window._BUL_TICARI = [{"b":"Bud Light","kod":"1A","ad":"American Light Lager","s
   A1.muadilDerece = function(tip, eskiId, yeniId){
     if(!eskiId || !yeniId || eskiId === yeniId) return null;
     var M = (typeof MUADIL !== 'undefined' && Array.isArray(MUADIL[eskiId])) ? MUADIL[eskiId] : [], mu = M.find(function(m){ return m && m.id === yeniId; });
-    if(mu && window.BM_ND6 && window.BM_ND6.muadil && window._bmMuadilTam && window._bmMuadilTam(mu) && !window.BM_ND6.kaynakliMi(mu)) return { derece:'⚠️', mu:mu }; // ND6 (3d): kaynak alanı olmayan ✅ 'kaynaklı muadil' diye anlatılmaz
-    if(mu && window._bmMuadilTam && window._bmMuadilTam(mu)) return { derece:'✅', mu:mu };
-    if(mu && String(mu.fark || '').trim().indexOf('⚠️') === 0) return { derece:'⚠️', mu:mu };
+    var sup = tip === 'maya' && window.BM_KUCUK1A ? window.BM_KUCUK1A.suphe(eskiId, yeniId) : '', ver = function(o){ if(sup) o.sise = sup; return o; }; // KUCUK1A (16): şüpheli yeni maya → kesin konuşmayan uyarı
+    if(mu && window.BM_ND6 && window.BM_ND6.muadil && window._bmMuadilTam && window._bmMuadilTam(mu) && !window.BM_ND6.kaynakliMi(mu)) return ver({ derece:'⚠️', mu:mu }); // ND6 (3d): kaynak alanı olmayan ✅ 'kaynaklı muadil' diye anlatılmaz
+    if(mu && window._bmMuadilTam && window._bmMuadilTam(mu)) return ver({ derece:'✅', mu:mu });
+    if(mu && String(mu.fark || '').trim().indexOf('⚠️') === 0) return ver({ derece:'⚠️', mu:mu });
     var n8 = window.BM_ND8, k1 = window.BM_KUCUK1A && window.BM_KUCUK1A.acik, sta = tip === 'maya' && n8 && n8.muadil && n8.STA1.indexOf(yeniId) >= 0 && n8.STA1.indexOf(eskiId) < 0;
-    var yok = { derece:'yok', mu:mu || null }; if(k1 && sta) yok.sise = n8.SISE_UYARI; // KUCUK1A (2): şişe uyarısı 'yok' yolunda da
+    var yok = ver({ derece:'yok', mu:mu || null }); if(k1 && sta) yok.sise = n8.SISE_UYARI; // KUCUK1A (2): şişe uyarısı 'yok' yolunda da
     if(k1 && mu && String(mu.fark || '').trim().indexOf('❌') === 0) return yok; // KUCUK1A (1): tabloda "muadil değil" kaydı varken özellik benzerliğine düşülmez
     var b = window._bmBenzerlik ? window._bmBenzerlik(tip, kayit(tip, eskiId), kayit(tip, yeniId)) : null;
-    var sise = b && sta ? n8.SISE_UYARI + ' ' : ''; // TUZAK6 (ND8 karar 76): dekstrini yiyen yeni maya ≈ ile gelince de şişe uyarısı
+    var sise = b && sta ? n8.SISE_UYARI + ' ' : b && sup ? sup + ' ' : ''; // TUZAK6 (ND8 karar 76): dekstrini yiyen yeni maya ≈ ile gelince de şişe uyarısı
     if(b) return { derece:'özellik', fark:sise + b.fark, mu:mu || null };
     return yok;
   };
@@ -34197,7 +34247,8 @@ window._BUL_TICARI = [{"b":"Bud Light","kod":"1A","ad":"American Light Lager","s
     var md = deg.islem === 'degistir' ? A1.muadilDerece(deg.tip, deg.eskiId, deg.yeniId) : null;
     if(md){ if(md.derece === '✅') satir.push('✅ MUADIL tablosunda kaynaklı muadil'); else if(md.derece === '⚠️'){ yuk('dikkat'); satir.push('⚠️ MUADIL tablosunda yakın ama farklı (' + String(md.mu.fark).replace(/^⚠️\s*/, '').slice(0, 140) + ')'); }
       else if(md.derece === 'özellik'){ yuk('dikkat'); satir.push('≈ Tabloda kayıt yok; özellik benzerliği: ' + md.fark); }
-      else { yuk('dikkat'); var yG = A1.yanlisGerekce(md); satir.push(yG ? '✕ Muadil değil: ' + yG : '✕ Muadil tablosunda da özellik benzerliğinde de karşılığı yok'); if(md.sise && yG.indexOf(md.sise) < 0) satir.push('⚠️ ' + md.sise); } }
+      else { yuk('dikkat'); var yG = A1.yanlisGerekce(md); satir.push(yG ? '✕ Muadil değil: ' + yG : '✕ Muadil tablosunda da özellik benzerliğinde de karşılığı yok'); if(md.sise && yG.indexOf(md.sise) < 0) satir.push('⚠️ ' + md.sise); }
+      if((md.derece === '✅' || md.derece === '⚠️') && md.sise) satir.push('⚠️ ' + md.sise); }
     if(deg.tip === 'katki' && deg.yeniId){
       var yk = kayit('katki', deg.yeniId), x2 = (deg.sonra.katkilar || []).filter(function(k){ return k.id === deg.yeniId; }).reduce(function(s, k){ return s + (+k.miktar || 0); }, 0), gL = x2 / (+deg.sonra.hacim || 11);
       if(yk && +yk.maxDozgL > 0 && (yk.birim || 'g') === 'g'){
@@ -37154,11 +37205,11 @@ window._BUL_TICARI = [{"b":"Bud Light","kod":"1A","ad":"American Light Lager","s
   // ── 2) ÖN KAYNATMA ──
   // beklenen hacim / OG: Süreç sekmesiyle AYNI formül (hacim + 0,9 L trub + kaynatma kaybı; GP×V) — şeker / katkı KAYNATMADA eklenir varsayımı (yalnız tane)
   // DOG1: koşucu istem başına buharlaşma ayarını sabitler (M._bo: undefined = cihaz ayarı · null = ayar yok · sayı = %/saat); cihazın bm_boiloff_v1 kaydına YAZILMAZ
-  M._bo = undefined; M.boFrac = function(){ return M._bo !== undefined ? (M._bo != null ? M._bo / 100 : 0.12) : (typeof bmBoilOff === 'function' ? bmBoilOff() : 0.12); };
-  M.boilOffAyarli = function(){ if(M._bo !== undefined) return M._bo != null; try{ return localStorage.getItem('bm_boiloff_v1') != null; }catch(e){ return false; } };
-  M.preboilBeklenen = function(){ var S = SS(); if(typeof S === 'undefined' || !S) return null; var h = +S.hacim || 11, k = +S.kaynatmaSure || 60, kb = h * M.boFrac() * k / 60, V = h + 0.9 + kb;
+  M._bo = undefined; M.boFrac = function(h){ return M._bo !== undefined ? (M._bo != null ? M._bo / 100 : 0.12) : (typeof bmBoilOff === 'function' ? bmBoilOff(h) : 0.12); };
+  M.boilOffAyarli = function(){ if(M._bo !== undefined) return M._bo != null; try{ return localStorage.getItem('bm_boiloff_v1') != null || bmBoilOffLh() != null; }catch(e){ return false; } };
+  M.preboilBeklenen = function(){ var S = SS(); if(typeof S === 'undefined' || !S) return null; var h = +S.hacim || 11, k = +S.kaynatmaSure || 60, kb = h * M.boFrac(h) * k / 60, V = h + 0.9 + kb;
     var tane = (S.maltlar || []).filter(function(m){ var x = MALTLAR.find(function(a){ return a && a.id === m.id; }); return x && x.g !== 'Şeker'; });
-    var og = typeof hOG === 'function' ? hOG(tane, +S.verim || 61, [], V) : null; return { V:V, og:og, kb:kb, kayipLdk:h * M.boFrac() / 60, verim:+S.verim || 61 }; };
+    var og = typeof hOG === 'function' ? hOG(tane, +S.verim || 61, [], V) : null; return { V:V, og:og, kb:kb, kayipLdk:h * M.boFrac(h) / 60, verim:+S.verim || 61 }; };
   // ölçülen ön kaynatma OG'sinden mash verimi: uygulamanın OG formülünün (hOG) tersi, yalnız tane, ölçülen hacimde
   M.verimOlc = function(og, V){ var S = SS(); if(typeof S === 'undefined' || !(og > 1) || !(V > 0) || typeof hOG !== 'function') return null; var tane = (S.maltlar || []).filter(function(m){ var x = MALTLAR.find(function(a){ return a && a.id === m.id; }); return x && x.g !== 'Şeker'; });
     var Mx = (hOG(tane, 100, [], V) - 1) / 100; return Mx > 0 ? Math.round((og - 1) / Mx * 10) / 10 : null; };
@@ -37175,7 +37226,7 @@ window._BUL_TICARI = [{"b":"Bud Light","kod":"1A","ad":"American Light Lager","s
     if(Math.abs(gp - gpH) < 1){ r.durum = 'hedefte'; return r; }
     if(gp < gpH){ r.durum = 'dusuk';
       var Vt = gp * V / gpH, dV = V - Vt, t1 = JSON.parse(JSON.stringify(tBase)); t1.hacim = Math.max(1, Vt - B.kb - 0.9);
-      r.secenek.push({ tur:'kaynat', hedefV:Vt, dV:dV, dakika:M.boilOffAyarli() ? Math.round(dV / B.kayipLdk) : null, oran:M.boilOffAyarli() ? Math.round(M.boFrac() * 100) : null, dakikaNot:M.boilOffAyarli() ? null : 'kaynama kaybı (buharlaşma %/saat) Ayarlar\'da girilmemiş — süre yazılmıyor', metin:'Kaynamayı uzatarak ' + tr(dV, 1) + ' L buharlaştır (hedef ön kaynatma hacmi ' + tr(Vt, 1) + ' L)', onizleme:pv(t1), kaynak:'palmerGP' });
+      r.secenek.push({ tur:'kaynat', hedefV:Vt, dV:dV, dakika:M.boilOffAyarli() ? Math.round(dV / B.kayipLdk) : null, oran:M.boilOffAyarli() ? Math.round(M.boFrac() * 100) : null, oranLh:M._bo === undefined ? bmBoilOffLh() : null, dakikaNot:M.boilOffAyarli() ? null : 'kaynama kaybı (buharlaşma %/saat) Ayarlar\'da girilmemiş — süre yazılmıyor', metin:'Kaynamayı uzatarak ' + tr(dV, 1) + ' L buharlaştır (hedef ön kaynatma hacmi ' + tr(Vt, 1) + ' L)', onizleme:pv(t1), kaynak:'palmerGP' });
       M.sekerAday().forEach(function(a){ var kg = (gpH - gp) * V / a.gu, t2 = JSON.parse(JSON.stringify(tBase)); (a.tip === 'malt' ? (t2.maltlar = t2.maltlar || []) : (t2.katkilar = t2.katkilar || [])).push(a.tip === 'malt' ? { id:a.id, kg:kg } : { id:a.id, miktar:Math.round(kg * 1000), birim:'g', zaman:'kaynatma' });
         var b = a.stok && window._bmStokBilgi ? window._bmStokBilgi(a.stok, a.tip === 'malt' ? kg : kg * 1000, a.tip === 'malt' ? 'kg' : 'g') : null;
         r.secenek.push({ tur:'seker', id:a.id, ad:a.ad, gu:a.gu, kg:kg, stok:b ? (b.belirsiz ? 'stokta var, miktarı girilmemiş' : b.az ? 'stokta ' + tr(b.miktar, 2) + ' ' + b.birim + ' — yetmeyebilir' : 'stokta ' + tr(b.miktar, 2) + ' ' + b.birim) : 'stokta yok → alınacak', metin:tr(kg * 1000, 0) + ' g ' + a.ad + ' ekle (katalog ' + a.gu + ' puan·L/kg)', onizleme:pv(t2), kaynak:'palmerSeker' }); });
@@ -37340,7 +37391,7 @@ window._BUL_TICARI = [{"b":"Bud Light","kod":"1A","ad":"American Light Lager","s
       h += '<b>🔬 Ön kaynatma ' + tr(r.og, 3) + (s.kayit && s.kayit.c != null ? ' (ham ' + tr(s.kayit.ham, 3) + ' @ ' + s.kayit.c + ' °C → 20 °C)' : '') + ' · ' + tr(r.V, 1) + ' L' + (r.Vvarsayim ? ' (hacim girilmedi — beklenen hacim varsayıldı)' : '') + '</b><div>beklenen ' + tr(r.B.og, 3) + ' · ' + tr(r.B.V, 1) + ' L (yalnız tane; şeker / katkı kaynatmada — uygulama varsayımı) · fark ' + (r.fark > 0 ? '+' : '') + r.fark + ' puan · ölçülen mash verimi %' + tr(r.verim, 1) + ' (reçete %' + r.B.verim + ')</div>';
       if(r.durum === 'hedefte') h += '<div class="mash-hedefte">✓ Hedefte</div>';
       if(r.devam) h += '<div style="font-size:12px">Olduğu gibi devam ederse: OG ' + tr(r.devam.og, 3) + ' · ABV %' + tr(r.devam.abv, 1) + ' · IBU ' + Math.round(r.devam.ibu) + '</div>';
-      r.secenek.forEach(function(sc){ h += '<div class="mash-secenek" data-tur="' + sc.tur + '" style="margin-top:4px">• ' + E(sc.metin) + (sc.tur === 'kaynat' ? (sc.dakika != null ? ' — ≈ ' + sc.dakika + ' dk ek kaynatma' + (sc.oran != null ? ' <span class="mash-oran">(buharlaşma %' + sc.oran + '/saat — kullanıcı ayarı)</span>' : '') : ' <span>(' + E(sc.dakikaNot) + ')</span>') : '') + (sc.stok ? ' <span>📦 ' + E(sc.stok) + '</span>' : '') + onz(sc.onizleme) + (sc.kaynak ? '<div>' + kay(sc.kaynak) + '</div>' : '') + '</div>'; });
+      r.secenek.forEach(function(sc){ h += '<div class="mash-secenek" data-tur="' + sc.tur + '" style="margin-top:4px">• ' + E(sc.metin) + (sc.tur === 'kaynat' ? (sc.dakika != null ? ' — ≈ ' + sc.dakika + ' dk ek kaynatma' + (sc.oran != null ? ' <span class="mash-oran">(buharlaşma ' + (sc.oranLh != null ? String(sc.oranLh).replace('.', ',') + ' L' : '%' + sc.oran) + '/saat — kullanıcı ayarı)</span>' : '') : ' <span>(' + E(sc.dakikaNot) + ')</span>') : '') + (sc.stok ? ' <span>📦 ' + E(sc.stok) + '</span>' : '') + onz(sc.onizleme) + (sc.kaynak ? '<div>' + kay(sc.kaynak) + '</div>' : '') + '</div>'; });
       if(r.durum === 'dusuk' && !r.secenek.some(function(x){ return x.tur === 'seker'; })) h += '<div style="font-size:12px">Reçetede ya da stokta şeker / DME yok — bu akışta yeni malzeme önerilmez.</div>'; }
     return h + '</div>'; };
   M.listeHTML = function(){ var L = (typeof S !== 'undefined' && S && S.mashOlcumler) || []; if(!L.length) return '<div style="font-size:12px;color:#6b5a45">Henüz ölçüm yok.</div>';
@@ -37406,7 +37457,7 @@ window._BUL_TICARI = [{"b":"Bud Light","kod":"1A","ad":"American Light Lager","s
       r.secenek.forEach(function(sc){ L.push('SEÇENEK (' + sc.tur + '): ' + sc.metin + (sc.dakikaNot ? ' — ' + sc.dakikaNot : '') + (sc.yaklasik ? ' — ' + sc.yaklasik : '') + (sc.onizleme && sc.onizleme.og1 ? ' — önizleme: OG ' + tr(sc.onizleme.og0, 3) + ' → ' + tr(sc.onizleme.og1, 3) : '')); }); }
     else if(tur === 'preboil'){ L.push('Ölçülen ön kaynatma ' + tr(r.og, 3) + ' · ' + tr(r.V, 1) + ' L; beklenen ' + tr(r.B.og, 3) + ' · ' + tr(r.B.V, 1) + ' L; fark ' + (r.fark > 0 ? '+' : '') + r.fark + ' puan; ölçülen mash verimi %' + tr(r.verim, 1) + ' (reçete %' + r.B.verim + ').');
       if(r.devam) L.push('Olduğu gibi devam: OG ' + tr(r.devam.og, 3) + ', ABV %' + tr(r.devam.abv, 1) + ', IBU ' + Math.round(r.devam.ibu) + '.');
-      r.secenek.forEach(function(sc){ L.push('SEÇENEK (' + sc.tur + '): ' + sc.metin + (sc.tur === 'kaynat' ? (sc.dakika != null ? ' — ≈ ' + sc.dakika + ' dk' + (sc.oran != null ? ' (buharlaşma %' + sc.oran + '/saat — kullanıcı ayarı)' : '') : ' — ' + sc.dakikaNot) : '') + (sc.stok ? ' — ' + sc.stok : '') + (sc.onizleme ? ' — önizleme: OG ' + tr(sc.onizleme.og, 3) + ', ABV %' + tr(sc.onizleme.abv, 1) + ', IBU ' + Math.round(sc.onizleme.ibu) + ', şişeleme ≈ ' + tr(sc.onizleme.hacim, 1) + ' L' : '')); }); }
+      r.secenek.forEach(function(sc){ L.push('SEÇENEK (' + sc.tur + '): ' + sc.metin + (sc.tur === 'kaynat' ? (sc.dakika != null ? ' — ≈ ' + sc.dakika + ' dk' + (sc.oran != null ? ' (buharlaşma ' + (sc.oranLh != null ? String(sc.oranLh).replace('.', ',') + ' L' : '%' + sc.oran) + '/saat — kullanıcı ayarı)' : '') : ' — ' + sc.dakikaNot) : '') + (sc.stok ? ' — ' + sc.stok : '') + (sc.onizleme ? ' — önizleme: OG ' + tr(sc.onizleme.og, 3) + ', ABV %' + tr(sc.onizleme.abv, 1) + ', IBU ' + Math.round(sc.onizleme.ibu) + ', şişeleme ≈ ' + tr(sc.onizleme.hacim, 1) + ' L' : '')); }); }
     else if(tur === 'ph'){ L.push('Ölçülen pH ' + tr(r.ph, 2) + ' (' + (r.sic === 'mash' ? 'mash sıcaklığında; oda karşılığı ≈ ' + tr(r.oda, 2) : 'oda sıcaklığında') + '); bant ' + tr(r.bant[0], 1) + '–' + tr(r.bant[1], 1) + ' (oda) → ' + (r.durum === 'bantta' ? 'bantta' : r.durum === 'yuksek' ? 'bandın üstünde' : 'bandın altında') + '.');
       r.secenek.forEach(function(sc){ L.push('SEÇENEK (' + sc.tur + '): ' + sc.metin + (sc.kaynak ? ' (uygulamanın pH motoru, hedef ' + tr(r.ideal, 1) + ')' : '')); }); if(r.not) L.push(r.not); L.push(window._BM_PH_BANT_NOT); } // DOG1 (0.3)
     return L.join('\n'); };

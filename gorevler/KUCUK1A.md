@@ -2,7 +2,7 @@
 
 Claude, 2026-12-22. KUCUK1 üçe bölündü: **1A** (bu dosya: kullanıcının gördüğü yanlışlar) → **1B** (gorevler/KUCUK1.md madde 1–4: ekran kilidi, hata sınıfı, çağrı kaydı, BJCP dosyaları) → FB1 → **1C** (köpük kuralı kaynakla yeniden + Brewday kullanım turu). 1B ve 1C'ye bu görevde DOKUNULMAZ.
 Tek bayrak: `BM_KUCUK1A` (varsayılan AÇIK; kapalıyken davranış eski). Madde 7 ve 8 veri / test düzeltmesidir, bayraksız olabilir.
-**Üç oturumda yapılır, her biri kendi yayınıyla:** Bölüm 1 = madde 1, 2, 4, 5, 7, 8 (**YAYINDA**, 45c4331, SW v131-549) · Bölüm 2 = madde 9–14 (**YAYINDA**, ffd4fb2, SW v131-550) · **Bölüm 3 = madde 3, 6, 15, 16, 17, 18** (son bölüm). Sıra: önce 15–17 (güvenlik), sonra 3, 6, 18.
+**Üç oturumda yapılır, her biri kendi yayınıyla:** Bölüm 1 = madde 1, 2, 4, 5, 7, 8 (**YAYINDA**, 45c4331, SW v131-549) · Bölüm 2 = madde 9–14 (**YAYINDA**, ffd4fb2, SW v131-550) · **Bölüm 3 = madde 3, 6, 15, 16, 17, 18** (son bölüm; **YAPILDI** 2026-12-23, SW v131-551). Sıra: önce 15–17 (güvenlik), sonra 3, 6, 18.
 
 ## Maddeler
 1. **AI asistanı ❌ kaydı görmezden geliyor.** A1.muadilDerece, tabloda ❌ kayıt varken özellik benzerliğine düşüp "≈ Tabloda kayıt yok" diyor (CC ölçümü: 131 çift). Uygulamanın kendi ikame motoru aynı çifti hiç önermiyor (ND6 (3)). Düzeltme: ❌ kayıt varsa derece 'yok' olur, hüküm satırı kaydın gerekçesini söyler ("✕ Muadil değil: <fark, işaretsiz, 140 karakter>"). ≈ satırındaki "Tabloda kayıt yok" yalnız gerçekten kayıt yoksa yazılır.
