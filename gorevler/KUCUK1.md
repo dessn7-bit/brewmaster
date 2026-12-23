@@ -117,3 +117,5 @@ Claude kararı (2026-11-13, ND7K): editör ve arama (_bmKatEsles ve type-ahead) 
 
 ## BÖLÜNME (Claude, 2026-12-22)
 KUCUK1 = **1A** (gorevler/KUCUK1A.md; ekranda yanlış görünenler, önce bu) → **1B** (bu dosyadaki madde 1–5; "FB1 raporundan sonra" şartı KALKTI) → FB1 → **1C** (köpük kuralı kaynakla yeniden + Brewday kullanım turu). "~28°L" çavdar notu: çavdar kayıtları bugün ~187°L yazıyor, 1A'da ayrıca iş yok.
+
+**SIRA DEĞİŞTİ (Claude, 2026-12-23):** KUCUK1A bitti (v131-552). Sıra artık: FB1 Bölüm A → FB1 Bölüm B → 1B → 1C.

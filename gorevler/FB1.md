@@ -2,6 +2,14 @@
 
 Claude, 2026-11-09. Kaynak: dis_kaynak/arastirma_2026-11-07/RAPOR_dis_arac_taramasi.md, öncelik 1.
 
+## GÜNCELLEME (Claude, 2026-12-23) — SIRA DEĞİŞTİ, İKİ BÖLÜM
+FB1, KUCUK1 1B'den ÖNCE yapılır. İki ayrı oturum:
+- **Bölüm A (kod, yayın; Kaan'dan iş istemez):** madde 1, 2, 2b, 3 (yalnız dosya, DEPLOY YOK), 5, 6'nın bu kısımla ilgili bölümü, 7'ye "Bölüm A yapıldı" kaydı ve madde 8.
+- **Bölüm B (kilit; Kaan'ın 3 cihazı açması ve Google girişi gerekir):** madde 4, 4.5 doğrulaması, eski yolun silinmesi, 6 ve 7'nin kalanı. Bölüm A oturumunda madde 4'ün hiçbir adımı YAPILMAZ.
+
+Satır numaraları kaymıştır; a4d8005'te: syncUrl ≈ 40373, syncGonder ≈ 40398, syncAl ≈ 40471, _aktar url() ≈ 39810, _syncTaniHTML ≈ 40670, syncKaydetVeBaslat ≈ 40748, bir çağıran daha ≈ 40600. Numaraya değil ada güven.
+Bölüm A bitince eski yol HÂLÂ açıktır; raporda "kilit Bölüm B'de" diye açıkça yaz.
+
 ## Durum (Claude ölçtü, 2026-11-07)
 - Eşitleme isteklerinde kimlik yok:
   - `syncUrl()` ≈ satır 39477 yolu kuruyor: `<url>/brewmaster_<oda>.json`.
@@ -61,6 +69,14 @@ Değişiklikten ÖNCE mevcut veritabanının tamamını, eski yol dahil, kimliks
 - HTML ≈ 39481 yorumundaki oda adını `<oda>` yap.
 - Git geçmişi temizlenmez; kurallar bunu etkisiz kılar.
 
+**2b. Dışarıdan gelen kaydın doğrulanması (Bölüm A; bayrak aynı).**
+Eşitlemeden, dosyadan (yedek geri yükleme, içe aktarma) ve _aktar'dan gelen reçete / stok kaydı ekrana girmeden önce tek bir yardımcıdan geçer.
+- Sayı olması gereken alan (hacim, verim, kaynatmaSure, kg, g, dk, cAA, miktar, ölçümler…) sayıya çevrilir; çevrilemiyorsa alanın mevcut varsayılanı. Alan listesini BOS şablonundan ve yazma yollarından çıkar, raporda ver.
+- id alanları ve olay niteliği (onclick vb.) içine yazılan değerler: beklenen biçim dışındaysa kayıt alınmaz, sade bir uyarı gösterilir.
+- Serbest metin (ad, not, marka) DEĞİŞTİRİLMEZ; ekrana yazıldığı yerde kaçırılır. Kaçışsız yazılan yerleri tara (≈ 17584 çevresi hacim, Süreç "Kaynatma süresi" kutusu, Su Hesabı kartı, malt satırında marka bilinen örnekler; liste tam değil) ve düzelt.
+- Bozulmama: sentetik ve fixture'lı vakalarda temiz kaydın yardımcıdan geçişi derin eşit olmalı (fark 0). Kaan'ın gerçek kaydından alan düşerse DUR.
+- Rapora yalnız sayılar yazılır; tarif ayrıntısı, örnek girdi ya da saldırı anlatımı public repoya YAZILMAZ.
+
 **3. Kurallar dosyası (repoda, gizli değer içermez).**
 `database.rules.json`:
 - Kök `.read` / `.write` false.
@@ -111,6 +127,12 @@ Raporda alt ajanın bulguları ayrı bölüm olur. Uyuşmazlık varsa önce çö
 **7. Kayıt.**
 - CLAUDE.md "Açık / askıda" satırında "Firebase RTDB güvenliği" → "FB1 YAPILDI (tarih, SW sürümü)".
 - Ayrıntı `gorevler/SPRINT_GECMISI.md` sonuna.
+
+**8. Küçük ek (Bölüm A): üç Mangrove Jack's mayası kesin listeye.** Claude kararı 2026-12-23. Üreticinin "Yeast Range" PDF'i M29, M31 ve M41 için "Saccharomyces cerevisiae var. diastaticus" yazıyor (help.mangrovejacks.com …/13551379984785/Mangrove_Jack_s_Yeast_Range.pdf; CC indirdi, Claude arama sonucunda ayrıca gördü). Başka kitapçıklarının "S. cerevisiae" demesi çelişki değil, daha geneldir.
+- mj_m29, mj_m31, mj_m41 → BM_ND8.STA1; mj_m29 STA1_SUPHE'den çıkar. Kaynak P9.json "diastaticus" bölümüne aynı biçimde eklenir.
+- Bu üç mayaya ❌ / ⚠️ kayıtların derecesi DEĞİŞMEZ; yalnız uyarı metni. Çift taraması: farkın tamamı bu üç mayayı içermeli.
+- Tuzak v6 parmak izleri (7447d9ec/11233, 432c4c72/15208), G seti ve üç imza AYNI kalmalı; değişiyorsa DUR, hangi istem, raporla.
+- Grainfather notu kapandı: 3 L/saat, üreticinin iki yardım sayfasında ve G30 teknik sayfasında Claude tarafından arama sonucunda görüldü; ekrandaki cümle kalır.
 
 ## Sonra
 Claude kontrolü:
